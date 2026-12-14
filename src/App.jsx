@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, Target, Layers, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin } from 'lucide-react';
+import { Activity, Target, Layers, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ShoppingCart, ChevronDown } from 'lucide-react';
 import teamsData from './data/teams_2027.json';
 import poolData from './data/auction_pool_2027.json';
 import venuesData from './data/venues_2027.json';
@@ -60,6 +60,7 @@ export default function App() {
   const [venueWeight, setVenueWeight] = useState(() => loadUi().venueWeight ?? 0.5);
   const [compareIds, setCompareIds] = useState([]);
   const [profileId, setProfileId] = useState(null);
+  const [showNote, setShowNote] = useState(() => typeof window === 'undefined' || window.innerWidth >= 768);
 
   // Live auction: apply every logged sale to purses, slots and rosters. Everything downstream uses liveTeams.
   const liveTeams = useMemo(() => applySales(TEAMS, sales, POOL_BY_ID), [sales]);
@@ -70,7 +71,7 @@ export default function App() {
     return new Set(Object.entries(last).filter(([, t]) => !t).map(([id]) => id));
   }, [sales]);
 
-  const team = liveTeams.find((t) => t.id === teamId);
+  const team = useMemo(() => liveTeams.find((t) => t.id === teamId), [liveTeams, teamId]);
   const cart = useMemo(() => (carts[teamId] || []).filter((c) => !soldSet.has(c.player.id)), [carts, teamId, soldSet]);
   const st = teamState(team, cart);
 
@@ -178,27 +179,27 @@ export default function App() {
   const budgetMax = Math.max(1, Math.ceil(st.maxSingleBidL / 100));
 
   return (
-    <div className="mx-auto max-w-[1500px] px-4 pb-16 pt-5 sm:px-6">
+    <div className="mx-auto max-w-[1600px] px-3 pb-16 pt-4 sm:px-5 sm:pt-5 lg:px-6">
       {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-xl border border-pitch/40 bg-pitch/10">
+      <header className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center sm:h-11 sm:w-11 rounded-xl border border-pitch/40 bg-pitch/10">
             <Gavel className="text-pitch" size={22} />
           </div>
-          <div>
-            <h1 className="text-lg font-black tracking-tight text-white sm:text-xl">
+          <div className="min-w-0">
+            <h1 className="text-base font-black leading-tight tracking-tight text-white sm:text-xl">
               IPL 2027 Auction Squad &amp; Scouting Strategist
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">
               TATA IPL 2027 Mini-Auction · 16 Dec 2026 · {poolData._meta.auction.venue} · {pool.length} eligible of {poolData._meta.auction.shortlisted} shortlisted · data as of {teamsData._meta.asOf}
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid gap-2 sm:grid-cols-2 xl:flex xl:items-center xl:gap-3">
         <PlayerSearchBox players={POOL} onOpen={setProfileId} />
-        <label className="flex items-center gap-2">
-          <span className="label">Franchise</span>
-          <select className="field !w-80 font-semibold" value={teamId} onChange={(e) => setTeamId(e.target.value)}>
+        <label className="flex min-w-0 items-center gap-2">
+          <span className="label hidden sm:inline">Franchise</span>
+          <select className="field min-w-0 font-semibold xl:!w-80" aria-label="Franchise" value={teamId} onChange={(e) => setTeamId(e.target.value)}>
             {liveTeams.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.id} — {t.name} ({fmtL(Math.round(t.remainingPurseCr * 100))})
@@ -211,16 +212,40 @@ export default function App() {
 
       <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber/30 bg-amber/5 px-3 py-2 text-xs text-amber/90">
         <Database size={14} className="mt-0.5 shrink-0" />
+        {!showNote ? (
+          <button className="flex flex-1 items-center justify-between text-left" onClick={() => setShowNote(true)}>
+            <span>Data: Cricsheet ball-by-ball to Dec 2026 · {ESTIMATED} of {POOL.length} players have no T20 data</span>
+            <ChevronDown size={14} />
+          </button>
+        ) : (
         <span>
           Rosters, purses and base prices reflect published Dec 2026 reports. Stats are real men's ball-by-ball numbers from Cricsheet (to Dec 2026), pooled across IPL, Full-Member T20Is, SMAT and the BBL, CPL, SA20, Hundred, ILT20, MLC, Blast, PSL, BPL and LPL. Hover a card's source tag for the per-league split.{' '}
           All {POOL.length} shortlisted players are included. <b>{ESTIMATED} have no match in any of these sources</b> and are rated as a T20 role average, tagged on each card. Rates from small samples are shrunk toward a T20 average before ranking.
         </span>
+        )}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[340px_1fr] xl:grid-cols-[340px_1fr_320px]">
-        {/* Left column */}
-        <aside className="space-y-5">
+      {/* Phone / tablet: sticky purse summary */}
+      <div className="sticky top-0 z-30 -mx-3 mt-3 border-b border-ink-700 bg-ink-950/90 px-3 py-2 backdrop-blur sm:-mx-5 sm:px-5 lg:hidden">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="h-3 w-1.5 shrink-0 rounded-full" style={{ background: team.color }} />
+            <b className="text-white">{team.id}</b>
+            <span className="stat text-pitch">{fmtL(st.purseL)}</span>
+            <span className="text-slate-400">· {st.slotsLeft} slots · {st.ovsLeft} OS</span>
+          </span>
+          <a href="#cart" className="flex shrink-0 items-center gap-1 rounded-lg border border-ink-600 px-2 py-1 text-slate-200">
+            <ShoppingCart size={13} /> {cart.length}
+          </a>
+        </div>
+      </div>
+
+      {/* Phones/tablets: one column (team, main, cart, settings). Laptops: sidebar + main. Wide screens: three columns. */}
+      <div className="layout-grid mt-4 grid items-start gap-4 sm:gap-5 lg:mt-5">
+        <div className="min-w-0 [grid-area:team]">
           <TeamPanel team={team} cart={cart} />
+        </div>
+        <aside className="min-w-0 space-y-5 [grid-area:side]">
           <section className="panel p-4">
             <h2 className="flex items-center gap-2 text-sm font-bold text-white">
               <SlidersHorizontal size={16} className="text-pitch" /> Global constraints
@@ -255,16 +280,16 @@ export default function App() {
         </aside>
 
         {/* Main column */}
-        <main className="min-w-0 space-y-5">
-          <div className="panel flex p-1">
+        <main className="min-w-0 space-y-4 [grid-area:main] sm:space-y-5">
+          <div className="panel grid grid-cols-2 gap-1 p-1 sm:grid-cols-4">
             {[
               ['A', Target, 'Role Deep-Dive'],
-              ['B', Layers, 'Scenario Builder'],
+              ['B', Layers, 'Scenarios'],
               ['C', Radio, `Live Auction${sales.length ? ` (${sales.length})` : ''}`],
-              ['D', Shirt, 'Best XI & Depth'],
+              ['D', Shirt, 'Best XI'],
             ].map(([m, Icon, label]) => (
-              <button key={m} onClick={() => setMode(m)} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-sm font-semibold transition ${mode === m ? 'bg-pitch text-ink-950' : 'text-slate-400 hover:text-white'}`}>
-                <Icon size={16} /> <span className="truncate">{label}</span>
+              <button key={m} onClick={() => setMode(m)} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-[13px] font-semibold transition sm:text-sm ${mode === m ? 'bg-pitch text-ink-950' : 'text-slate-400 hover:text-white'}`}>
+                <Icon size={16} className="shrink-0" /> <span className="truncate">{label}</span>
               </button>
             ))}
           </div>
@@ -336,7 +361,7 @@ export default function App() {
         </main>
 
         {/* Right column */}
-        <aside className="lg:col-span-2 xl:col-span-1">
+        <aside id="cart" className="min-w-0 scroll-mt-14 [grid-area:cart]">
           <div className="xl:sticky xl:top-5">
             <Cart team={team} cart={cart} onRemove={removeFromCart} onBidChange={changeBid} onClear={() => setCart([])} makeDoc={makeSquadDoc} onToast={setToast} />
           </div>
@@ -360,7 +385,7 @@ export default function App() {
         />
       )}
       <ComparePanel items={compareItems} team={team} onRemove={toggleCompare} onClear={() => setCompareIds([])} />
-      {compareItems.length > 0 && <div className="h-72" />}
+      {compareItems.length > 0 && <div className="h-16 lg:h-72" />}
 
       {toast && (
         <div className={`fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl border px-4 py-2.5 text-sm font-semibold shadow-2xl ${toast.tone === 'ok' ? 'border-pitch/40 bg-ink-900 text-pitch' : 'border-amber/40 bg-ink-900 text-amber'}`}>

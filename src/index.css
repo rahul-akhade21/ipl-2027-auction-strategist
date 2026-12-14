@@ -38,3 +38,15 @@ body {
 @utility btn-ghost { @apply btn border border-ink-600 bg-ink-850 text-slate-200 hover:border-slate-400; }
 @utility stat { @apply font-mono tabular-nums; }
 input[type="range"] { accent-color: var(--color-pitch); }
+
+/* Responsive page layout. Order on small screens: team, main, cart, settings. */
+.layout-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "team" "main" "cart" "side"; }
+@media (min-width: 1024px) {
+  .layout-grid { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "team main" "cart main" "side main"; grid-template-rows: auto auto 1fr; }
+}
+@media (min-width: 1280px) {
+  .layout-grid { grid-template-columns: 300px minmax(0, 1fr) 300px; grid-template-areas: "team main cart" "side main cart"; grid-template-rows: auto 1fr; }
+}
+@media (min-width: 1536px) {
+  .layout-grid { grid-template-columns: 340px minmax(0, 1fr) 330px; }
+}
