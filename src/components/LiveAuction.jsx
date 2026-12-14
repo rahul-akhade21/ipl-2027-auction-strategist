@@ -56,8 +56,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
             {soldCount} sold · {sales.length - soldCount} unsold · {fmtL(spentL)} spent · {lotPool.length} still to come
           </span>
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_180px_130px]">
-          <label className="block">
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-[1fr_180px_130px]">
+          <label className="col-span-2 block md:col-span-1">
             <span className="label">Player on the block</span>
             <input className="field mt-1" list="lot-players" placeholder="Start typing a name…" value={query} onChange={(e) => pick(e.target.value)} />
             <datalist id="lot-players">
@@ -88,7 +88,7 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
               <Columns3 size={16} /> Compare
             </button>
           )}
-          <label className="ml-auto flex cursor-pointer items-center gap-2 text-xs text-slate-400">
+          <label className="flex w-full cursor-pointer items-center gap-2 text-xs text-slate-400 sm:ml-auto sm:w-auto">
             <input type="checkbox" className="accent-[#22e39a]" checked={includeUnsold} onChange={(e) => setIncludeUnsold(e.target.checked)} />
             Unsold players back in the pool (accelerated round)
           </label>
@@ -98,10 +98,10 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
         {query && !player && <p className="mt-2 text-xs text-slate-500">Pick a name from the list. Players already sold or retained aren't offered.</p>}
 
         {player && mine && (
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
+          <div className="mt-4 grid gap-4 [&>*]:min-w-0 2xl:grid-cols-[1fr_1fr]">
             <div>
               <div className="label mb-1">{player.name} · for {team.id}</div>
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3 text-sm">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3 text-sm sm:grid-cols-3">
                 <div><div className="label">Base</div><div className="stat font-bold">{fmtL(player.basePriceLakh)}</div></div>
                 <div><div className="label">Our range</div><div className="stat font-bold text-pitch">{mine.affordable ? `${fmtL(mine.minL)} – ${fmtL(mine.maxL)}` : 'Out of reach'}</div></div>
                 <div><div className="label">Impact</div><div className="stat font-bold">{mine.impact}</div></div>
@@ -113,8 +113,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
                   <ol className="space-y-1 text-xs">
                     {backups.map((b, i) => (
                       <li key={b.player.id} className="flex justify-between rounded-md bg-ink-850 px-2 py-1">
-                        <span className="text-slate-200">{i + 1}. {b.player.name} <span className="text-slate-500">({b.player.country}, impact {b.impact})</span></span>
-                        <span className="stat text-pitch">{fmtL(b.minL)} – {fmtL(b.maxL)}</span>
+                        <span className="min-w-0 truncate text-slate-200">{i + 1}. {b.player.name} <span className="text-slate-500">({b.player.country}, impact {b.impact})</span></span>
+                        <span className="stat shrink-0 pl-2 text-pitch">{fmtL(b.minL)} – {fmtL(b.maxL)}</span>
                       </li>
                     ))}
                   </ol>
@@ -123,7 +123,7 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
             </div>
             <div>
               <div className="label mb-1">Who can bid, and how high</div>
-              <RivalBids rows={rivals} currentId={team.id} />
+              <div className="overflow-x-auto"><RivalBids rows={rivals} currentId={team.id} /></div>
             </div>
           </div>
         )}

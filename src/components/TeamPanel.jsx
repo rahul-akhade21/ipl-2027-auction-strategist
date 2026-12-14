@@ -4,7 +4,7 @@ import { fmtL, teamState, teamProfile } from '../lib/engine';
 
 function Kpi({ Icon, label, value, sub, tone = 'text-white' }) {
   return (
-    <div className="rounded-xl border border-ink-700 bg-ink-850/70 p-3">
+    <div className="min-w-0 rounded-xl border border-ink-700 bg-ink-850/70 p-2.5 sm:p-3">
       <div className="flex items-center gap-1.5 text-slate-400">
         <Icon size={14} />
         <span className="label">{label}</span>

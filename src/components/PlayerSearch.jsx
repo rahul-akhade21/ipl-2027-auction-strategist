@@ -21,7 +21,7 @@ export function PlayerSearchBox({ players, onOpen }) {
   }, [q, players]);
   const pick = (p) => { onOpen(p.id); setQ(''); setOpen(false); };
   return (
-    <div className="relative w-72">
+    <div className="relative w-full min-w-0 xl:w-72">
       <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
       <input
         className="field !pl-9"
@@ -72,11 +72,12 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
   for (const [k, n] of Object.entries(p.bowlingStats?.competitions || {})) comps[k] = (comps[k] || 0) + n;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-black/70 p-4 backdrop-blur-sm" onClick={onClose}>
-      <article className="panel my-6 w-full max-w-4xl p-5" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`${p.name} profile`}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-black text-white">{p.name} {p.nationality === 'Overseas' && <span className="text-sky">✈</span>}</h2>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-auto bg-black/70 p-2 backdrop-blur-sm sm:p-4" onClick={onClose}>
+      <article className="panel relative my-2 w-full max-w-4xl p-4 sm:my-6 sm:p-5" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`${p.name} profile`}>
+        <button className="absolute right-3 top-3 rounded-lg p-1 text-slate-400 hover:bg-ink-800 hover:text-white" onClick={onClose} aria-label="Close profile"><X size={20} /></button>
+        <div className="flex flex-wrap items-start justify-between gap-3 pr-8">
+          <div className="min-w-0">
+            <h2 className="text-lg font-black text-white sm:text-xl">{p.name} {p.nationality === 'Overseas' && <span className="text-sky">✈</span>}</h2>
             <div className="mt-1 text-sm text-slate-400">{p.primaryRole} · {p.country} · age {p.age}{p.cricsheetName && p.cricsheetName !== p.name ? ` · Cricsheet: ${p.cricsheetName}` : ''}</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {roleTags(p).map((t) => <span key={t} className="chip border-ink-600 bg-ink-850 text-slate-300">{t}</span>)}
@@ -89,7 +90,6 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
               <div className="stat text-3xl font-black text-white">{v.impact}</div>
               <div className="text-[10px] text-slate-500">{v.badge}{v.hiddenGem ? ' · Hidden Gem' : ''}</div>
             </div>
-            <button className="text-slate-400 hover:text-white" onClick={onClose} aria-label="Close profile"><X size={20} /></button>
           </div>
         </div>
 
@@ -134,7 +134,7 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
           {v.venueNote && <p className="mt-1 flex items-center gap-1 text-xs text-slate-400"><MapPin size={12} /> {v.venueNote}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {available && onAdd && (
-              <button className="btn-primary" disabled={inCart || !!addErr} title={addErr || ''} onClick={() => onAdd(v)}>
+              <button className="btn-primary max-sm:w-full" disabled={inCart || !!addErr} title={addErr || ''} onClick={() => onAdd(v)}>
                 <Plus size={16} /> {inCart ? 'In cart' : `Add to ${team.id} cart at ${fmtL(v.expectedL)}`}
               </button>
             )}
@@ -145,10 +145,10 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
           {addErr && !inCart && <p className="mt-1 text-xs text-amber">{addErr}</p>}
         </div>
 
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div className="mt-4 grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
           <div>
             <div className="label mb-1 flex items-center gap-1"><Users size={12} /> Who can bid, and how high</div>
-            <RivalBids rows={rivals} currentId={team.id} />
+            <div className="overflow-x-auto"><RivalBids rows={rivals} currentId={team.id} /></div>
           </div>
           <div>
             <div className="label mb-1 flex items-center gap-1"><GitBranch size={12} /> Backup chain for {team.id}</div>
@@ -157,8 +157,8 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
                 {backups.map((x, i) => (
                   <li key={x.player.id}>
                     <button className="flex w-full justify-between rounded-md bg-ink-850 px-2 py-1.5 text-left hover:bg-ink-800" onClick={() => onOpen(x.player.id)}>
-                      <span className="text-slate-200">{i + 1}. {x.player.name} <span className="text-slate-500">({x.player.country}, impact {x.impact})</span></span>
-                      <span className="stat text-pitch">{fmtL(x.minL)} – {fmtL(x.maxL)}</span>
+                      <span className="min-w-0 truncate text-slate-200">{i + 1}. {x.player.name} <span className="text-slate-500">({x.player.country}, impact {x.impact})</span></span>
+                      <span className="stat shrink-0 pl-2 text-pitch">{fmtL(x.minL)} – {fmtL(x.maxL)}</span>
                     </button>
                   </li>
                 ))}

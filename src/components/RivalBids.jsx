@@ -9,8 +9,8 @@ export default function RivalBids({ rows, currentId, max = 10 }) {
           <th className="py-1 pr-2">Team</th>
           <th className="py-1 pr-2">Status</th>
           <th className="py-1 pr-2 text-right">Need</th>
-          <th className="py-1 pr-2 text-right">Venue</th>
-          <th className="py-1 text-right">Likely ceiling</th>
+          <th className="hidden py-1 pr-2 text-right sm:table-cell">Venue</th>
+          <th className="py-1 text-right">Ceiling</th>
         </tr>
       </thead>
       <tbody>
@@ -24,7 +24,7 @@ export default function RivalBids({ rows, currentId, max = 10 }) {
               {r.blocked ? <span className="text-slate-500">Out: {r.blocked}</span> : r.likely ? <span className="font-semibold text-amber">Likely bidder</span> : <span className="text-slate-400">Can afford</span>}
             </td>
             <td className="stat py-1.5 pr-2 text-right text-slate-300">×{r.need}</td>
-            <td className="stat py-1.5 pr-2 text-right text-slate-400">×{r.venueFactor}</td>
+            <td className="stat hidden py-1.5 pr-2 text-right text-slate-400 sm:table-cell">×{r.venueFactor}</td>
             <td className="stat py-1.5 text-right font-bold text-slate-100">{r.blocked ? '—' : fmtL(r.ceilingL)}</td>
           </tr>
         ))}

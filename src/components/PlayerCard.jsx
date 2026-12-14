@@ -101,17 +101,17 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
   const showBat = p.batting && p.primaryRole !== 'Bowler';
   const showBowl = p.bowlingStats && (p.primaryRole === 'Bowler' || p.primaryRole === 'All-Rounder');
   return (
-    <article className="panel group relative overflow-hidden p-4 transition hover:border-ink-600">
+    <article className="panel group relative overflow-hidden p-3 transition hover:border-ink-600 sm:p-4">
       <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-pitch/80 to-sky/40 opacity-60" />
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-2 sm:gap-3">
           {rank != null && (
             <div className="stat grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-ink-600 bg-ink-850 text-sm font-bold text-slate-300">
               {rank}
             </div>
           )}
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <h3 className="text-base font-bold text-white">{onOpen ? <button className="hover:text-pitch hover:underline" onClick={() => onOpen(p.id)} title="Open full profile">{p.name}</button> : p.name}</h3>
               <span className={`chip ${badge.cls}`}>
                 <badge.Icon size={12} /> {v.badge}
@@ -132,10 +132,10 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
             </div>
           </div>
         </div>
-        <div className="text-right">
+        <div className="shrink-0 text-right">
           <div className="label">Impact</div>
           <div className="stat text-2xl font-black text-white">{v.impact}</div>
-          <div className="text-[10px] text-slate-500">
+          <div className="hidden text-[10px] text-slate-500 sm:block">
             scarcity ×{v.scarcity} · need ×{v.need}
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
         {showBowl && <BowlingStats b={p.bowlingStats} />}
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3">
+      <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3 sm:grid-cols-3">
         <div>
           <div className="label">Base price</div>
           <div className="stat text-sm font-bold text-slate-100">{fmtL(p.basePriceLakh)}</div>
@@ -157,7 +157,7 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
             {fmtL(v.minL)} – {fmtL(v.maxL)}
           </div>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <div className="label">% of purse (max)</div>
           <div className={`stat text-sm font-bold ${v.pctOfPurse > 40 ? 'text-flare' : v.pctOfPurse > 20 ? 'text-amber' : 'text-slate-100'}`}>
             {v.pctOfPurse.toFixed(1)}%
@@ -165,14 +165,14 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p className="max-w-2xl text-sm text-slate-300">
           <span className="font-semibold text-slate-100">Fit: </span>
           {v.rationale}
         </p>
         {onAdd && (
           <button
-            className={inCart ? 'btn-ghost' : 'btn-primary'}
+            className={`${inCart ? 'btn-ghost' : 'btn-primary'} max-sm:w-full`}
             disabled={inCart || !!addError}
             title={addError || ''}
             onClick={() => onAdd(v)}
@@ -184,12 +184,12 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         {v.venueNote && (
-          <span className={`chip ${v.venueFactor >= 1 ? 'border-pitch/40 text-pitch' : 'border-amber/40 text-amber'}`} title={v.venueNote}>
+          <span className={`chip max-w-full whitespace-normal ${v.venueFactor >= 1 ? 'border-pitch/40 text-pitch' : 'border-amber/40 text-amber'}`} title={v.venueNote}>
             <MapPin size={12} /> Venue ×{v.venueFactor}: {v.venueNote}
           </span>
         )}
         {rivals && (
-          <span className="flex items-center gap-1 text-slate-400">
+          <span className="flex flex-wrap items-center gap-1 text-slate-400">
             <Users size={13} className="text-amber" />
             {rivals.length ? (
               <>Likely rivals: {rivals.map((r) => <span key={r.team.id} className="stat font-semibold" style={{ color: r.team.color }} title={r.rationale}>{r.team.id} ≤{fmtL(r.ceilingL)}</span>).reduce((a, b) => [a, ', ', b])}</>
@@ -198,14 +198,14 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
             )}
           </span>
         )}
-        <span className="ml-auto flex gap-1.5">
+        <span className="flex w-full gap-1.5 sm:ml-auto sm:w-auto">
           {getBackups && (
-            <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => setShowBackups(!showBackups)}>
+            <button className="btn-ghost !px-2 !py-1 text-xs max-sm:flex-1" onClick={() => setShowBackups(!showBackups)}>
               <GitBranch size={13} /> {showBackups ? 'Hide backups' : 'Backup chain'}
             </button>
           )}
           {onCompare && (
-            <button className={`btn-ghost !px-2 !py-1 text-xs ${inCompare ? '!border-sky text-sky' : ''}`} onClick={() => onCompare(p.id)}>
+            <button className={`btn-ghost !px-2 !py-1 text-xs max-sm:flex-1 ${inCompare ? '!border-sky text-sky' : ''}`} onClick={() => onCompare(p.id)}>
               <Columns3 size={13} /> {inCompare ? 'Comparing' : 'Compare'}
             </button>
           )}

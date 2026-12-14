@@ -16,7 +16,7 @@ export default function RivalTracker({ teams, currentId }) {
             <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500">
               <th className="py-1 pr-2">Team</th>
               <th className="py-1 pr-2 text-right">Purse</th>
-              <th className="py-1 pr-2 text-right">Spent</th>
+              <th className="hidden py-1 pr-2 text-right sm:table-cell">Spent</th>
               <th className="py-1 pr-2 text-right">Slots</th>
               <th className="py-1 pr-2 text-right">OS</th>
               <th className="py-1 text-right">Max bid</th>
@@ -33,7 +33,7 @@ export default function RivalTracker({ teams, currentId }) {
                     {t.bought?.length ? <span className="ml-1 text-slate-500">+{t.bought.length}</span> : null}
                   </td>
                   <td className="stat py-1.5 pr-2 text-right text-slate-100">{fmtL(st.purseL)}</td>
-                  <td className="stat py-1.5 pr-2 text-right text-slate-400">{fmtL(startL - st.purseL)}</td>
+                  <td className="stat hidden py-1.5 pr-2 text-right text-slate-400 sm:table-cell">{fmtL(startL - st.purseL)}</td>
                   <td className={`stat py-1.5 pr-2 text-right ${st.slotsLeft === 0 ? 'text-flare' : 'text-slate-200'}`}>{st.slotsLeft}</td>
                   <td className={`stat py-1.5 pr-2 text-right ${st.ovsLeft === 0 ? 'text-flare' : 'text-slate-200'}`}>{st.ovsLeft}</td>
                   <td className="stat py-1.5 text-right font-bold text-pitch">{fmtL(st.maxSingleBidL)}</td>
