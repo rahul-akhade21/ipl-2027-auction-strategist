@@ -25,7 +25,8 @@ export function PlayerSearchBox({ players, onOpen }) {
       <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
       <input
         className="field !pl-9"
-        placeholder={`Search ${players.length} auction players…`}
+        placeholder="Search players…"
+        title={`Search all ${players.length} auction players by name`}
         value={q}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
@@ -93,7 +94,7 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2">
           <Field label="Date of birth" value={p.dob ? new Date(p.dob).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : null} />
           <Field label="Status" value={p.nationality === 'Overseas' ? (p.capped ? 'Capped overseas' : 'Uncapped overseas') : p.capped ? 'Capped Indian' : 'Uncapped Indian'} />
           <Field label="State association" value={p.stateAssociation} />
@@ -124,7 +125,7 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
 
         <div className="mt-4 rounded-xl border border-ink-700 bg-ink-950/60 p-3">
           <div className="label mb-2">Valued for {team.name}</div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2">
             <Field label="Smart bid range" value={v.affordable ? `${fmtL(v.minL)} – ${fmtL(v.maxL)}` : 'Out of reach'} />
             <Field label="Team need" value={`×${v.need}`} />
             <Field label="Scarcity" value={`×${v.scarcity}`} />
@@ -156,9 +157,9 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
               <ol className="space-y-1 text-xs">
                 {backups.map((x, i) => (
                   <li key={x.player.id}>
-                    <button className="flex w-full justify-between rounded-md bg-ink-850 px-2 py-1.5 text-left hover:bg-ink-800" onClick={() => onOpen(x.player.id)}>
-                      <span className="min-w-0 truncate text-slate-200">{i + 1}. {x.player.name} <span className="text-slate-500">({x.player.country}, impact {x.impact})</span></span>
-                      <span className="stat shrink-0 pl-2 text-pitch">{fmtL(x.minL)} – {fmtL(x.maxL)}</span>
+                    <button className="flex items-start justify-between gap-2 w-full rounded-md bg-ink-850 px-2 py-1.5 text-left hover:bg-ink-800" onClick={() => onOpen(x.player.id)}>
+                      <span className="min-w-0 flex-1 break-words text-slate-200">{i + 1}. {x.player.name} <span className="text-slate-500">({x.player.country}, impact {x.impact})</span></span>
+                      <span className="stat shrink-0 text-pitch">{fmtL(x.minL)} – {fmtL(x.maxL)}</span>
                     </button>
                   </li>
                 ))}

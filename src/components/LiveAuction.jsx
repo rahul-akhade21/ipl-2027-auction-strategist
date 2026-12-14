@@ -56,8 +56,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
             {soldCount} sold · {sales.length - soldCount} unsold · {fmtL(spentL)} spent · {lotPool.length} still to come
           </span>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-[1fr_180px_130px]">
-          <label className="col-span-2 block md:col-span-1">
+        <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem] lg:grid-cols-[minmax(0,1fr)_minmax(11rem,13rem)_7.5rem]">
+          <label className="block sm:col-span-2 lg:col-span-1">
             <span className="label">Player on the block</span>
             <input className="field mt-1" list="lot-players" placeholder="Start typing a name…" value={query} onChange={(e) => pick(e.target.value)} />
             <datalist id="lot-players">
@@ -68,7 +68,7 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
             <span className="label">Bought by</span>
             <select className="field mt-1" value={buyer} onChange={(e) => setBuyer(e.target.value)}>
               <option value="">Choose team…</option>
-              {teams.map((t) => <option key={t.id} value={t.id}>{t.id} ({fmtL(teamState(t, []).purseL)} left)</option>)}
+              {teams.map((t) => <option key={t.id} value={t.id}>{t.id} · {fmtL(teamState(t, []).purseL)}</option>)}
             </select>
           </label>
           <label className="block">
@@ -101,7 +101,7 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
           <div className="mt-4 grid gap-4 [&>*]:min-w-0 2xl:grid-cols-[1fr_1fr]">
             <div>
               <div className="label mb-1">{player.name} · for {team.id}</div>
-              <div className="grid grid-cols-2 gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3 text-sm sm:grid-cols-3">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2 rounded-xl border border-ink-700 bg-ink-950/60 p-3 text-sm">
                 <div><div className="label">Base</div><div className="stat font-bold">{fmtL(player.basePriceLakh)}</div></div>
                 <div><div className="label">Our range</div><div className="stat font-bold text-pitch">{mine.affordable ? `${fmtL(mine.minL)} – ${fmtL(mine.maxL)}` : 'Out of reach'}</div></div>
                 <div><div className="label">Impact</div><div className="stat font-bold">{mine.impact}</div></div>
@@ -112,9 +112,9 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
                   <div className="label mb-1">If we miss out: backup chain</div>
                   <ol className="space-y-1 text-xs">
                     {backups.map((b, i) => (
-                      <li key={b.player.id} className="flex justify-between rounded-md bg-ink-850 px-2 py-1">
-                        <span className="min-w-0 truncate text-slate-200">{i + 1}. {b.player.name} <span className="text-slate-500">({b.player.country}, impact {b.impact})</span></span>
-                        <span className="stat shrink-0 pl-2 text-pitch">{fmtL(b.minL)} – {fmtL(b.maxL)}</span>
+                      <li key={b.player.id} className="flex items-start justify-between gap-2 rounded-md bg-ink-850 px-2 py-1">
+                        <span className="min-w-0 flex-1 break-words text-slate-200">{i + 1}. {b.player.name} <span className="text-slate-500">({b.player.country}, impact {b.impact})</span></span>
+                        <span className="stat shrink-0 text-pitch">{fmtL(b.minL)} – {fmtL(b.maxL)}</span>
                       </li>
                     ))}
                   </ol>
@@ -161,8 +161,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
               const p = poolById[s.playerId];
               const t = s.teamId ? teamById[s.teamId] : null;
               return (
-                <li key={s.id} className="flex items-center justify-between gap-2 rounded-md bg-ink-850 px-2 py-1.5">
-                  <span className="min-w-0 truncate">
+                <li key={s.id} className="flex items-start justify-between gap-2 rounded-md bg-ink-850 px-2 py-1.5">
+                  <span className="min-w-0 flex-1 break-words">
                     <span className="stat mr-2 text-slate-500">{sales.length - i}</span>
                     <span className="font-semibold text-slate-100">{p?.name}</span>
                     <span className="text-slate-500"> · {p?.primaryRole}</span>

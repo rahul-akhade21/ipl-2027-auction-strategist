@@ -11,8 +11,9 @@ export const MAX_OVERSEAS = 8;
 export const crToL = (cr) => Math.round(cr * 100);
 export const fmtL = (l) => {
   if (l == null || Number.isNaN(l)) return '—';
-  if (l >= 100) return `₹${(l / 100).toFixed(2).replace(/\.?0+$/, '')} Cr`;
-  return `₹${Math.round(l)} L`;
+  // non-breaking space keeps '₹1.2 Cr' on one line
+  if (l >= 100) return `₹${(l / 100).toFixed(2).replace(/\.?0+$/, '')}\u00a0Cr`;
+  return `₹${Math.round(l)}\u00a0L`;
 };
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

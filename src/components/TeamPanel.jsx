@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Wallet, Users, Globe2, ChevronDown, Info } from 'lucide-react';
 import { fmtL, teamState, teamProfile } from '../lib/engine';
 
-function Kpi({ Icon, label, value, sub, tone = 'text-white' }) {
+function Kpi({ Icon, label, value, sub, tone = 'text-white', wide = false }) {
   return (
-    <div className="min-w-0 rounded-xl border border-ink-700 bg-ink-850/70 p-2.5 sm:p-3">
+    <div className={`min-w-0 rounded-xl border border-ink-700 bg-ink-850/70 p-2.5 sm:p-3 ${wide ? 'col-span-2 sm:col-span-1 lg:col-span-2' : ''}`}>
       <div className="flex items-center gap-1.5 text-slate-400">
-        <Icon size={14} />
-        <span className="label">{label}</span>
+        <Icon size={14} className="shrink-0" />
+        <span className="label leading-tight">{label}</span>
       </div>
       <div className={`stat mt-1 whitespace-nowrap text-base font-black ${tone}`}>{value}</div>
       {sub && <div className="text-[11px] text-slate-500">{sub}</div>}
@@ -28,12 +28,12 @@ export default function TeamPanel({ team, cart }) {
         <div className="h-10 w-1.5 rounded-full" style={{ background: team.color }} />
         <div className="min-w-0 flex-1">
           <div className="label">Target franchise</div>
-          <h2 className="truncate text-lg font-bold text-white">{team.name}</h2>
+          <h2 className="text-lg font-bold leading-tight text-white">{team.name}</h2>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2">
-        <Kpi Icon={Wallet} label="Purse left" value={fmtL(st.purseL)} sub={`of ${fmtL(startL)}`} tone={st.purseL < 100 ? 'text-flare' : 'text-pitch'} />
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+        <Kpi wide Icon={Wallet} label="Purse left" value={fmtL(st.purseL)} sub={`of ${fmtL(startL)}`} tone={st.purseL < 100 ? 'text-flare' : 'text-pitch'} />
         <Kpi Icon={Users} label="Slots" value={st.slotsLeft} sub={`squad ${tp.size}/25`} />
         <Kpi Icon={Globe2} label="Overseas" value={st.ovsLeft} sub={`${tp.overseas}/8 used`} tone={st.ovsLeft === 0 ? 'text-flare' : 'text-white'} />
       </div>
@@ -48,7 +48,7 @@ export default function TeamPanel({ team, cart }) {
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-1.5 text-center text-[11px]">
+      <div className="mt-3 grid grid-cols-2 gap-1.5 text-center text-[11px] min-[380px]:grid-cols-4">
         {[
           ['Keepers', tp.wk],
           ['Pacers', tp.pace],
@@ -75,11 +75,11 @@ export default function TeamPanel({ team, cart }) {
       {open && (
         <ul className="mt-2 grid max-h-72 grid-cols-1 gap-1 overflow-auto pr-1 text-xs">
           {team.retained.map((r) => (
-            <li key={r.name} className="flex items-center justify-between rounded-md bg-ink-850 px-2 py-1">
-              <span className="truncate text-slate-200">
+            <li key={r.name} className="flex items-start justify-between gap-2 rounded-md bg-ink-850 px-2 py-1">
+              <span className="min-w-0 flex-1 break-words text-slate-200">
                 {r.name} {r.overseas && <span className="text-sky">✈</span>}
               </span>
-              <span className="ml-2 shrink-0 text-slate-500">{r.boughtL != null ? <span className="stat text-pitch">bought {fmtL(r.boughtL)}</span> : r.bowling || r.role}</span>
+              <span className="max-w-[55%] text-right text-slate-500">{r.boughtL != null ? <span className="stat text-pitch">bought {fmtL(r.boughtL)}</span> : r.bowling || r.role}</span>
             </li>
           ))}
         </ul>

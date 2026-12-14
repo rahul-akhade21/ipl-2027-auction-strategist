@@ -14,11 +14,11 @@ const SRC_LABEL = { retained: 'Retained', bought: 'Bought', plan: 'Mock plan' };
 
 function Row({ e, n }) {
   return (
-    <li className="flex items-center justify-between gap-2 rounded-md bg-ink-850 px-2 py-1.5 text-xs">
-      <span className="min-w-0 truncate">
+    <li className="flex items-start justify-between gap-2 rounded-md bg-ink-850 px-2 py-1.5 text-xs">
+      <span className="min-w-0 flex-1 break-words">
         <span className="stat mr-2 inline-block w-5 text-slate-500">{n}</span>
         <span className="font-semibold text-slate-100">{e.name}</span> {e.overseas && <span className="text-sky">✈</span>}
-        <span className="hidden text-slate-500 sm:inline"> · {e.role === 'Wicketkeeper-Batter' ? 'WK-Bat' : e.role}{e.bowling ? ` · ${e.bowling}` : ''}</span>
+        <span className="text-slate-500"> · {e.role === 'Wicketkeeper-Batter' ? 'WK-Bat' : e.role}{e.bowling ? ` · ${e.bowling}` : ''}</span>
       </span>
       <span className="flex shrink-0 items-center gap-1.5">
         {e.priceL != null && <span className="stat text-slate-400">{fmtL(e.priceL)}</span>}
@@ -47,7 +47,7 @@ export default function SquadView({ team, cart, poolById, venue, onFind, onToast
         <p className="mt-1 text-[11px] text-slate-500">
           Retained players are ranked in the order of the franchise's retention list (no stats in this app); auction buys and mock-cart picks use their impact score. Max 4 overseas. {overseas} overseas and {bowlOptions} bowling options in this XI.
         </p>
-        <div className="mt-3 grid gap-4 2xl:grid-cols-2">
+        <div className="mt-3 grid gap-4 2xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <ol className="space-y-1">
             {xi.map((e, i) => <Row key={e.name} e={e} n={i + 1} />)}
           </ol>

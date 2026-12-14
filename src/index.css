@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink-950: #07090f;
   --color-ink-900: #0c111c;
   --color-ink-850: #111827;
@@ -26,9 +26,19 @@ body {
 @utility panel { @apply rounded-2xl border border-ink-700 bg-ink-900/80 backdrop-blur; }
 @utility label { @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400; }
 @utility field {
-  @apply w-full rounded-lg border border-ink-600 bg-ink-850 px-3 py-2 text-sm text-slate-100
+  @apply w-full min-w-0 rounded-lg border border-ink-600 bg-ink-850 px-3 py-2 text-sm text-slate-100
          outline-none transition focus:border-pitch focus:ring-2 focus:ring-pitch/20;
 }
+/* Selects draw their own chevron inside a fixed right padding, so text never runs under the arrow. */
+select.field {
+  appearance: none;
+  padding-right: 2rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+select.field option { background: #111827; color: #f1f5f9; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium; }
 @utility btn {
   @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition

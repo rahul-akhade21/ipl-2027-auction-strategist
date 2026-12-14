@@ -202,7 +202,7 @@ export default function App() {
           <select className="field min-w-0 font-semibold xl:!w-80" aria-label="Franchise" value={teamId} onChange={(e) => setTeamId(e.target.value)}>
             {liveTeams.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.id} — {t.name} ({fmtL(Math.round(t.remainingPurseCr * 100))})
+                {t.id} · {t.name}
               </option>
             ))}
           </select>
@@ -289,7 +289,7 @@ export default function App() {
               ['D', Shirt, 'Best XI'],
             ].map(([m, Icon, label]) => (
               <button key={m} onClick={() => setMode(m)} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-[13px] font-semibold transition sm:text-sm ${mode === m ? 'bg-pitch text-ink-950' : 'text-slate-400 hover:text-white'}`}>
-                <Icon size={16} className="shrink-0" /> <span className="truncate">{label}</span>
+                <Icon size={16} className="shrink-0" /> <span className="min-w-0 text-center leading-tight">{label}</span>
               </button>
             ))}
           </div>
@@ -301,7 +301,7 @@ export default function App() {
                   <h2 className="flex items-center gap-2 text-sm font-bold text-white">
                     <Target size={16} className="text-pitch" /> Requirement filters
                   </h2>
-                  <label className="flex items-center gap-2 text-xs text-slate-400">
+                  <label className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-slate-400">
                     Show top
                     <select className="field !w-16 !py-1" value={limit} onChange={(e) => setLimit(Number(e.target.value))}>
                       {[5, 8, 10].map((n) => <option key={n}>{n}</option>)}

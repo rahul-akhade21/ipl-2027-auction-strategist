@@ -16,12 +16,12 @@ function Select({ label, value, onChange, options, disabled }) {
 
 const opts = (arr, anyLabel) => [{ v: '', label: anyLabel }, ...arr.map((a) => ({ v: a, label: a }))];
 
-export default function FilterFields({ f, set, compact = false }) {
+export default function FilterFields({ f, set }) {
   const up = (patch) => set({ ...f, ...patch });
   const natValue = f.nationality === 'Indian' && f.capped ? `Indian:${f.capped}` : f.nationality;
   const isBatOnly = f.role === 'Batter' || f.role === 'Wicketkeeper-Batter';
   return (
-    <div className={`grid gap-3 ${compact ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-2'}`}>
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-3">
       <Select
         label="Primary role"
         value={f.role}

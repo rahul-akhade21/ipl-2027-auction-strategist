@@ -1,7 +1,7 @@
 {
   "_meta": {
     "asOf": "2026-12-14",
-    "source": "Retention/trade lists & purses per team-wise retention wraps (newsdrum.in, crictracker, Dec 2026). PBKS purse uses the user-supplied Rs 25.60 Cr which assumes Marco Jansen's Rs 7 Cr is restored (pending/unconfirmed).",
+    "source": "Retention/trade lists & purses per team-wise retention wraps (newsdrum.in, crictracker, Dec 2026). PBKS purse uses the user-supplied Rs 25.60 Cr which assumes Marco Jansen's Rs 7 Cr is restored (pending/unconfirmed). Marco Jansen (PBKS) and Mitchell Marsh (LSG) have retired from the IPL and are not on any roster.",
     "rules": {
       "maxSquad": 25,
       "maxOverseas": 8,
@@ -504,11 +504,11 @@
       "name": "Lucknow Super Giants",
       "color": "#0057E2",
       "remainingPurseCr": 47.45,
-      "slotsLeft": 7,
-      "overseasSlotsLeft": 3,
-      "squadSize": 18,
-      "overseasInSquad": 5,
-      "notes": "Traded in Kuldeep Yadav (DC) & Sam Curran (RR); traded out Rishabh Pant, Mohammed Shami, M Siddharth. Released Avesh Khan, Nortje, Hasaranga.",
+      "slotsLeft": 8,
+      "overseasSlotsLeft": 4,
+      "squadSize": 17,
+      "overseasInSquad": 4,
+      "notes": "Traded in Kuldeep Yadav (DC) & Sam Curran (RR); traded out Rishabh Pant, Mohammed Shami, M Siddharth. Released Avesh Khan, Nortje, Hasaranga. Mitchell Marsh removed (retired from IPL, per user, 14 Dec); purse left unchanged until any refund of his Rs 3.4 Cr fee is confirmed.",
       "retained": [
         {
           "name": "Nicholas Pooran",
@@ -521,12 +521,6 @@
           "role": "Batter",
           "overseas": true,
           "bowling": "Finger-spin (Off-break)"
-        },
-        {
-          "name": "Mitchell Marsh",
-          "role": "All-Rounder",
-          "overseas": true,
-          "bowling": "Pace (Right-arm)"
         },
         {
           "name": "Josh Inglis",

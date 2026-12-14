@@ -4,6 +4,7 @@
 
 const ascii = (s) =>
   String(s ?? '')
+    .replace(/\u00a0/g, ' ')
     .replace(/₹/g, 'Rs ')
     .replace(/[–—]/g, '-')
     .replace(/[·•]/g, '|')

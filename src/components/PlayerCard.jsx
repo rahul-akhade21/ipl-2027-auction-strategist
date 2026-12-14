@@ -11,7 +11,7 @@ const BADGE = {
 function Stat({ label, value, hi }) {
   return (
     <div className="min-w-0 rounded-lg bg-ink-850 px-2 py-1.5">
-      <div className="truncate text-[10px] uppercase tracking-wider text-slate-500">{label}</div>
+      <div className="text-[10px] uppercase leading-tight tracking-wider text-slate-500">{label}</div>
       <div className={`stat text-sm font-semibold ${hi ? 'text-pitch' : 'text-slate-100'}`}>{value ?? '—'}</div>
     </div>
   );
@@ -217,8 +217,8 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
           {backups.length ? (
             <ol className="space-y-1 text-xs">
               {backups.map((b, i) => (
-                <li key={b.player.id} className="flex items-center justify-between gap-2 rounded-md bg-ink-850 px-2 py-1">
-                  <span className="min-w-0 truncate text-slate-200">
+                <li key={b.player.id} className="flex items-start justify-between gap-2 rounded-md bg-ink-850 px-2 py-1">
+                  <span className="min-w-0 flex-1 break-words text-slate-200">
                     {i + 1}. {b.player.name} <span className="text-slate-500">({b.player.country}, age {b.player.age}, impact {b.impact})</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
