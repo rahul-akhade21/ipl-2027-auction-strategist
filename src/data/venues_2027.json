@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "source": "Scoring numbers (runs per over, boundary %, balls per wicket) are computed from Cricsheet IPL ball-by-ball, seasons 2023-2026, all matches at each ground. 'assist' (pace / spin / neutral) and 'size' are editorial tags from widely reported pitch behaviour; edit them freely.",
+    "leagueAvg": { "rpo": 9.5, "boundaryPct": 21.2 }
+  },
+  "venues": {
+    "CSK": { "name": "MA Chidambaram Stadium, Chennai", "matches": 31, "rpo": 8.67, "boundaryPct": 17.6, "ballsPerWkt": 19.6, "assist": "spin", "size": "medium", "note": "slow, turning surface" },
+    "MI": { "name": "Wankhede Stadium, Mumbai", "matches": 28, "rpo": 9.87, "boundaryPct": 22.7, "ballsPerWkt": 19.6, "assist": "pace", "size": "small", "note": "true bounce, short boundaries, early swing" },
+    "RCB": { "name": "M Chinnaswamy Stadium, Bengaluru", "matches": 24, "rpo": 9.76, "boundaryPct": 21.8, "ballsPerWkt": 19.8, "assist": "neutral", "size": "small", "note": "small ground, high scoring" },
+    "KKR": { "name": "Eden Gardens, Kolkata", "matches": 28, "rpo": 9.79, "boundaryPct": 22.7, "ballsPerWkt": 19.4, "assist": "neutral", "size": "medium", "note": "flat, high scoring, some help for wrist-spin" },
+    "DC": { "name": "Arun Jaitley Stadium, Delhi", "matches": 26, "rpo": 9.76, "boundaryPct": 22.5, "ballsPerWkt": 20.9, "assist": "neutral", "size": "small", "note": "small square boundaries" },
+    "SRH": { "name": "Rajiv Gandhi International Stadium, Hyderabad", "matches": 26, "rpo": 9.74, "boundaryPct": 21.9, "ballsPerWkt": 21.0, "assist": "neutral", "size": "medium", "note": "flat batting deck" },
+    "RR": { "name": "Sawai Mansingh Stadium, Jaipur", "matches": 21, "rpo": 9.78, "boundaryPct": 21.7, "ballsPerWkt": 23.7, "assist": "spin", "size": "large", "note": "big ground, grip for spinners" },
+    "GT": { "name": "Narendra Modi Stadium, Ahmedabad", "matches": 34, "rpo": 9.46, "boundaryPct": 20.6, "ballsPerWkt": 18.7, "assist": "pace", "size": "large", "note": "huge ground, bounce and carry for seamers" },
+    "LSG": { "name": "BRSABV Ekana Cricket Stadium, Lucknow", "matches": 29, "rpo": 8.84, "boundaryPct": 18.6, "ballsPerWkt": 20.1, "assist": "spin", "size": "large", "note": "slow, low surface" },
+    "PBKS": { "name": "Maharaja Yadavindra Singh Stadium, Mullanpur", "matches": 17, "rpo": 9.54, "boundaryPct": 20.8, "ballsPerWkt": 18.4, "assist": "pace", "size": "large", "note": "seam and bounce, wickets fall quickly" }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ipl-2027-auction-strategist",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "import:csv": "node scripts/csv-to-pool.mjs",
+    "export:csv": "node scripts/pool-to-csv.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  },
+  "description": "IPL 2027 Mini-Auction scouting, valuation and mock-bidding strategist"
+}

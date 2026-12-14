@@ -1,0 +1,1235 @@
+{
+  "_meta": {
+    "asOf": "2026-12-14",
+    "source": "Retention/trade lists & purses per team-wise retention wraps (newsdrum.in, crictracker, Dec 2026). PBKS purse uses the user-supplied Rs 25.60 Cr which assumes Marco Jansen's Rs 7 Cr is restored (pending/unconfirmed).",
+    "rules": {
+      "maxSquad": 25,
+      "maxOverseas": 8,
+      "minBasePriceLakh": 30
+    }
+  },
+  "teams": [
+    {
+      "id": "CSK",
+      "name": "Chennai Super Kings",
+      "color": "#F9CD05",
+      "remainingPurseCr": 28.05,
+      "slotsLeft": 6,
+      "overseasSlotsLeft": 2,
+      "squadSize": 18,
+      "overseasInSquad": 6,
+      "notes": "Traded in Livingstone & Edwards (SRH); traded out Khaleel Ahmed & Nathan Ellis. MS Dhoni released (now mentor).",
+      "retained": [
+        {
+          "name": "Ruturaj Gaikwad",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sanju Samson",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Shivam Dube",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Ayush Mhatre",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Dewald Brevis",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Urvil Patel",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Kartik Sharma",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sarfaraz Khan",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Noor Ahmad",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Anshul Kamboj",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Gurjapneet Singh",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Mukesh Choudhary",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Shreyas Gopal",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Ramakrishna Ghosh",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Akeal Hosein",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Jamie Overton",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Liam Livingstone",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Jack Edwards",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        }
+      ]
+    },
+    {
+      "id": "DC",
+      "name": "Delhi Capitals",
+      "color": "#17449B",
+      "remainingPurseCr": 39.5,
+      "slotsLeft": 9,
+      "overseasSlotsLeft": 4,
+      "squadSize": 16,
+      "overseasInSquad": 4,
+      "notes": "Traded in Rishabh Pant (LSG) & Zeeshan Ansari (SRH); traded out Kuldeep Yadav & T Natarajan. Mitchell Starc released.",
+      "retained": [
+        {
+          "name": "Axar Patel",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "KL Rahul",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Rishabh Pant",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Tristan Stubbs",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "David Miller",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Kyle Jamieson",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Lungi Ngidi",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Mukesh Kumar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Ashutosh Sharma",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Auqib Nabi",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Madhav Tiwari",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Prithvi Shaw",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sameer Rizvi",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Tripurana Vijay",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Vipraj Nigam",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Zeeshan Ansari",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        }
+      ]
+    },
+    {
+      "id": "GT",
+      "name": "Gujarat Titans",
+      "color": "#1B2133",
+      "remainingPurseCr": 8.75,
+      "slotsLeft": 3,
+      "overseasSlotsLeft": 2,
+      "squadSize": 22,
+      "overseasInSquad": 6,
+      "notes": "Traded in Harshal Patel (SRH). Gurnoor Brar <-> Suryansh Shedge swap pending BCCI approval.",
+      "retained": [
+        {
+          "name": "Shubman Gill",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sai Sudharsan",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Jos Buttler",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Rashid Khan",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Mohammed Siraj",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Kagiso Rabada",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Prasidh Krishna",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Washington Sundar",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Rahul Tewatia",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Glenn Phillips",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Jason Holder",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Tom Banton",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Harshal Patel",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "R Sai Kishore",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Anuj Rawat",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Ashok Sharma",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Gurnoor Brar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Jayant Yadav",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Kumar Kushagra",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Manav Suthar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Mohd Arshad Khan",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Nishant Sindhu",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        }
+      ]
+    },
+    {
+      "id": "KKR",
+      "name": "Kolkata Knight Riders",
+      "color": "#3A225D",
+      "remainingPurseCr": 41.65,
+      "slotsLeft": 8,
+      "overseasSlotsLeft": 3,
+      "squadSize": 17,
+      "overseasInSquad": 5,
+      "notes": "No trades. Released Pathirana, Mustafizur, Rahane, Rachin Ravindra, Akash Deep, Umran Malik.",
+      "retained": [
+        {
+          "name": "Rinku Singh",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sunil Narine",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Varun Chakaravarthy",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Cameron Green",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Harshit Rana",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Finn Allen",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Rovman Powell",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Tim Seifert",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Angkrish Raghuvanshi",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Anukul Roy",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Kartik Tyagi",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Manish Pandey",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Prashant Solanki",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Ramandeep Singh",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Sarthak Ranjan",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Saurabh Dubey",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Vaibhav Arora",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        }
+      ]
+    },
+    {
+      "id": "LSG",
+      "name": "Lucknow Super Giants",
+      "color": "#0057E2",
+      "remainingPurseCr": 47.45,
+      "slotsLeft": 7,
+      "overseasSlotsLeft": 3,
+      "squadSize": 18,
+      "overseasInSquad": 5,
+      "notes": "Traded in Kuldeep Yadav (DC) & Sam Curran (RR); traded out Rishabh Pant, Mohammed Shami, M Siddharth. Released Avesh Khan, Nortje, Hasaranga.",
+      "retained": [
+        {
+          "name": "Nicholas Pooran",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Aiden Markram",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Mitchell Marsh",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Josh Inglis",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Kuldeep Yadav",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Sam Curran",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Ayush Badoni",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Abdul Samad",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Mayank Yadav",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Mohsin Khan",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Digvesh Rathi",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Shahbaz Ahmed",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Akash Singh",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Akshat Raghuvanshi",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Arjun Tendulkar",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Arshin Kulkarni",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Mukul Choudhary",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Prince Yadav",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        }
+      ]
+    },
+    {
+      "id": "MI",
+      "name": "Mumbai Indians",
+      "color": "#004BA0",
+      "remainingPurseCr": 30.25,
+      "slotsLeft": 9,
+      "overseasSlotsLeft": 2,
+      "squadSize": 16,
+      "overseasInSquad": 6,
+      "notes": "Traded in Arshdeep Singh (PBKS); Hardik Pandya traded to PBKS. Purse Rs 32.60 Cr at deadline, later reported Rs 30.25 Cr. Released Boult & Deepak Chahar.",
+      "retained": [
+        {
+          "name": "Rohit Sharma",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Suryakumar Yadav",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Jasprit Bumrah",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Tilak Varma",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Arshdeep Singh",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Quinton de Kock",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Ryan Rickelton",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Will Jacks",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Mitchell Santner",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Sherfane Rutherford",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Corbin Bosch",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Shardul Thakur",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Naman Dhir",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Ashwani Kumar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Raghu Sharma",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Raj Angad Bawa",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        }
+      ]
+    },
+    {
+      "id": "PBKS",
+      "name": "Punjab Kings",
+      "color": "#D71920",
+      "remainingPurseCr": 25.6,
+      "slotsLeft": 7,
+      "overseasSlotsLeft": 3,
+      "squadSize": 18,
+      "overseasInSquad": 5,
+      "notes": "UNCONFIRMED: Rs 25.60 Cr assumes BCCI restores Marco Jansen's Rs 7 Cr after his IPL retirement (reported retention-day purse Rs 18.60 Cr). Jansen removed from roster, freeing 1 slot + 1 overseas slot. Shedge/Brar swap pending.",
+      "retained": [
+        {
+          "name": "Shreyas Iyer",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Hardik Pandya",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Yuzvendra Chahal",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Marcus Stoinis",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Prabhsimran Singh",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Priyansh Arya",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Shashank Singh",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Azmatullah Omarzai",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Ben Dwarshuis",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Cooper Connolly",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Xavier Bartlett",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Harnoor Pannu",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Harpreet Brar",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Musheer Khan",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Suryansh Shedge",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Vishnu Vinod",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Vyshak Vijaykumar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Yash Thakur",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        }
+      ]
+    },
+    {
+      "id": "RR",
+      "name": "Rajasthan Royals",
+      "color": "#EA1A85",
+      "remainingPurseCr": 27.05,
+      "slotsLeft": 6,
+      "overseasSlotsLeft": 3,
+      "squadSize": 19,
+      "overseasInSquad": 5,
+      "notes": "Traded in Mohammed Shami & M Siddharth (LSG); Sam Curran traded to LSG. Released Hetmyer, Tushar Deshpande, Maphaka.",
+      "retained": [
+        {
+          "name": "Riyan Parag",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Yashasvi Jaiswal",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Dhruv Jurel",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Ravindra Jadeja",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Mohammed Shami",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Jofra Archer",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Ravi Bishnoi",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Vaibhav Sooryavanshi",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Sandeep Sharma",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Nandre Burger",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Dasun Shanaka",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Donovan Ferreira",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Lhuan-dre Pretorius",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Manimaran Siddharth",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Shubham Dubey",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Aman Rao Perala",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Brijesh Sharma",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Sushant Mishra",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Yash Raj Punja",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        }
+      ]
+    },
+    {
+      "id": "RCB",
+      "name": "Royal Challengers Bengaluru",
+      "color": "#EC1C24",
+      "remainingPurseCr": 14.15,
+      "slotsLeft": 5,
+      "overseasSlotsLeft": 1,
+      "squadSize": 20,
+      "overseasInSquad": 7,
+      "notes": "No trades. Released Jacob Bethell, Richard Gleeson, Swapnil Singh.",
+      "retained": [
+        {
+          "name": "Virat Kohli",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Rajat Patidar",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Phil Salt",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Josh Hazlewood",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Bhuvneshwar Kumar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Krunal Pandya",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Tim David",
+          "role": "Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Jitesh Sharma",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Devdutt Padikkal",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Venkatesh Iyer",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Romario Shepherd",
+          "role": "All-Rounder",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Yash Dayal",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Suyash Sharma",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Wrist-spin"
+        },
+        {
+          "name": "Jacob Duffy",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Jordan Cox",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Nuwan Thushara",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Rasikh Dar",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Abhinandan Singh",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Kanishk Chouhan",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Vicky Ostwal",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        }
+      ]
+    },
+    {
+      "id": "SRH",
+      "name": "Sunrisers Hyderabad",
+      "color": "#F26522",
+      "remainingPurseCr": 40.15,
+      "slotsLeft": 7,
+      "overseasSlotsLeft": 3,
+      "squadSize": 18,
+      "overseasInSquad": 5,
+      "notes": "Traded in T Natarajan (DC), Khaleel Ahmed & Nathan Ellis (CSK); traded out Livingstone, Edwards, Harshal Patel, Zeeshan Ansari. Travis Head opted out.",
+      "retained": [
+        {
+          "name": "Pat Cummins",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Abhishek Sharma",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Heinrich Klaasen",
+          "role": "Wicketkeeper-Batter",
+          "overseas": true,
+          "bowling": null
+        },
+        {
+          "name": "Ishan Kishan",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Nitish Kumar Reddy",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "T Natarajan",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Khaleel Ahmed",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Left-arm)"
+        },
+        {
+          "name": "Nathan Ellis",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Brydon Carse",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Eshan Malinga",
+          "role": "Bowler",
+          "overseas": true,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Harsh Dubey",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Aniket Verma",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Krains Fuletra",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Left-arm orthodox"
+        },
+        {
+          "name": "Praful Hinge",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Sakib Hussain",
+          "role": "Bowler",
+          "overseas": false,
+          "bowling": "Pace (Right-arm)"
+        },
+        {
+          "name": "Salil Arora",
+          "role": "Wicketkeeper-Batter",
+          "overseas": false,
+          "bowling": null
+        },
+        {
+          "name": "Shivang Kumar",
+          "role": "All-Rounder",
+          "overseas": false,
+          "bowling": "Finger-spin (Off-break)"
+        },
+        {
+          "name": "Smaran Ravichandran",
+          "role": "Batter",
+          "overseas": false,
+          "bowling": null
+        }
+      ]
+    }
+  ]
+}

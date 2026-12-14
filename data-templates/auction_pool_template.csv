@@ -1,0 +1,3 @@
+name,country,base_price_lakh,capped,primary_role,age,batting_hand,batting_order,bowl_type,bowl_arm,bowl_phase,spin_type,spin_variety,bat_matches,bat_balls,bat_runs,bat_avg,bat_sr,bat_boundary_pct,bat_pp_sr,bat_death_sr,bowl_matches,bowl_balls,bowl_wkts,bowl_econ,bowl_sr,bowl_dot_pct
+Ben Stokes,England,200,1,All-Rounder,35,Left,Middle Order,Pace,Right-arm,Middle overs,,,86,1143,1511,24,132.2,15.4,123.8,151.2,72,1259,51,8.58,24.7,35.3
+Tom Curran,England,200,1,All-Rounder,31,Right,Finisher,Pace,Right-arm,Death,,,43,163,191,17.4,117.2,11,,125.3,42,826,42,9.71,19.7,30.3

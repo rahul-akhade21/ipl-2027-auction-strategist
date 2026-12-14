@@ -1,0 +1,950 @@
+{
+  "_comment": "Auction-pool name -> name in Cricsheet data (e.g. 'BA Stokes'), shared by IPL, T20I and every league download. null = not in Cricsheet. If two people share a Cricsheet name, add \"id\": \"<cricsheet registry id>\". Edit, then re-run scripts/build_stats.py.",
+  "Ben Stokes": {
+    "cricsheet": "BA Stokes"
+  },
+  "Tom Curran": {
+    "cricsheet": "TK Curran"
+  },
+  "Dan Lawrence": {
+    "cricsheet": "DW Lawrence"
+  },
+  "Sonny Baker": {
+    "cricsheet": "S Baker"
+  },
+  "Trent Boult": {
+    "cricsheet": "TA Boult"
+  },
+  "Rachin Ravindra": {
+    "cricsheet": "R Ravindra"
+  },
+  "Daryl Mitchell": {
+    "cricsheet": "DJ Mitchell"
+  },
+  "Michael Bracewell": {
+    "cricsheet": "MG Bracewell"
+  },
+  "Adam Milne": {
+    "cricsheet": "AF Milne"
+  },
+  "Will O'Rourke": {
+    "cricsheet": "W O'Rourke"
+  },
+  "Bevon Jacobs": {
+    "cricsheet": "BJ Jacobs"
+  },
+  "Jake Fraser-McGurk": {
+    "cricsheet": "J Fraser-McGurk"
+  },
+  "Spencer Johnson": {
+    "cricsheet": "SH Johnson"
+  },
+  "Mahli Beardman": {
+    "cricsheet": "M Beardman"
+  },
+  "Anrich Nortje": {
+    "cricsheet": "A Nortje"
+  },
+  "Wiaan Mulder": {
+    "cricsheet": "PWA Mulder"
+  },
+  "Gerald Coetzee": {
+    "cricsheet": "G Coetzee"
+  },
+  "Matheesha Pathirana": {
+    "cricsheet": "M Pathirana"
+  },
+  "Wanindu Hasaranga": {
+    "cricsheet": "PWH de Silva"
+  },
+  "Shimron Hetmyer": {
+    "cricsheet": "SO Hetmyer"
+  },
+  "Shai Hope": {
+    "cricsheet": "SD Hope"
+  },
+  "Mujeeb Ur Rahman": {
+    "cricsheet": "Mujeeb Ur Rahman"
+  },
+  "Fazalhaq Farooqi": {
+    "cricsheet": "Fazalhaq Farooqi"
+  },
+  "Avesh Khan": {
+    "cricsheet": "Avesh Khan"
+  },
+  "Deepak Chahar": {
+    "cricsheet": "DL Chahar"
+  },
+  "Allah Mohammad Ghazanfar": {
+    "cricsheet": "AM Ghazanfar"
+  },
+  "Keemo Paul": {
+    "cricsheet": "KMA Paul"
+  },
+  "Riley Meredith": {
+    "cricsheet": "RP Meredith"
+  },
+  "Daniel Sams": {
+    "cricsheet": "DR Sams"
+  },
+  "David Wiese": {
+    "cricsheet": "D Wiese"
+  },
+  "Jayden Seales": {
+    "cricsheet": "JNT Seales"
+  },
+  "Richard Gleeson": {
+    "cricsheet": "RJ Gleeson"
+  },
+  "Matthew Forde": {
+    "cricsheet": "MW Forde"
+  },
+  "Billy Stanlake": {
+    "cricsheet": "B Stanlake"
+  },
+  "Akash Deep": {
+    "cricsheet": "Akash Deep"
+  },
+  "Jaydev Unadkat": {
+    "cricsheet": "JD Unadkat"
+  },
+  "Tushar Deshpande": {
+    "cricsheet": "TU Deshpande"
+  },
+  "Umesh Yadav": {
+    "cricsheet": "UT Yadav"
+  },
+  "Kusal Mendis": {
+    "cricsheet": "BKG Mendis"
+  },
+  "Maheesh Theekshana": {
+    "cricsheet": "M Theekshana"
+  },
+  "Dunith Wellalage": {
+    "cricsheet": "DN Wellalage"
+  },
+  "Dushmantha Chameera": {
+    "cricsheet": "PVD Chameera"
+  },
+  "Duan Jansen": {
+    "cricsheet": "D Jansen"
+  },
+  "Ottneil Baartman": {
+    "cricsheet": "OEG Baartman"
+  },
+  "Nathan Smith": {
+    "cricsheet": "NG Smith"
+  },
+  "Zak Foulkes": {
+    "cricsheet": "ZGF Foulkes"
+  },
+  "Matthew Fisher": {
+    "cricsheet": "MD Fisher"
+  },
+  "Blair Tickner": {
+    "cricsheet": "BM Tickner"
+  },
+  "Nikhil Chaudhary": {
+    "cricsheet": "Nikhil Chaudhary"
+  },
+  "Mohammad Nabi": {
+    "cricsheet": "Mohammad Nabi"
+  },
+  "Karun Nair": {
+    "cricsheet": "KK Nair"
+  },
+  "Deepak Hooda": {
+    "cricsheet": "DJ Hooda"
+  },
+  "Rahul Tripathi": {
+    "cricsheet": "RA Tripathi"
+  },
+  "Kuldeep Sen": {
+    "cricsheet": "KR Sen"
+  },
+  "Shivam Mavi": {
+    "cricsheet": "Shivam Mavi"
+  },
+  "Umran Malik": {
+    "cricsheet": "Umran Malik"
+  },
+  "Pathum Nissanka": {
+    "cricsheet": "P Nissanka"
+  },
+  "Sineth Jayawardena": {
+    "cricsheet": "Sineth Jayawardena"
+  },
+  "Dilshan Madushanka": {
+    "cricsheet": "D Madushanka"
+  },
+  "Dian Forrester": {
+    "cricsheet": "D Forrester"
+  },
+  "Connor Esterhuizen": {
+    "cricsheet": "C Esterhuizen"
+  },
+  "Nqobani Mokoena": {
+    "cricsheet": "N Mokoena"
+  },
+  "Eathan Bosch": {
+    "cricsheet": "E Bosch"
+  },
+  "Jason Smith": {
+    "cricsheet": "JF Smith"
+  },
+  "Kwena Maphaka": {
+    "cricsheet": "KT Maphaka"
+  },
+  "Lizaad Williams": {
+    "cricsheet": "LB Williams"
+  },
+  "Shamar Springer": {
+    "cricsheet": "SK Springer"
+  },
+  "Roston Chase": {
+    "cricsheet": "RL Chase"
+  },
+  "Shamar Joseph": {
+    "cricsheet": "S Joseph"
+  },
+  "James Coles": {
+    "cricsheet": "JM Coles"
+  },
+  "Matthew Potts": {
+    "cricsheet": "MJ Potts"
+  },
+  "Reece Topley": {
+    "cricsheet": "RJW Topley"
+  },
+  "Will Sutherland": {
+    "cricsheet": "W Sutherland"
+  },
+  "Chris Green": {
+    "cricsheet": "CJ Green"
+  },
+  "Arab Gul": {
+    "cricsheet": "Arab Gul"
+  },
+  "Blessing Muzarabani": {
+    "cricsheet": "B Muzarabani"
+  },
+  "Nitish Rana": {
+    "cricsheet": "N Rana"
+  },
+  "Ishant Sharma": {
+    "cricsheet": "I Sharma"
+  },
+  "Divansh Rawat": {
+    "cricsheet": null
+  },
+  "Andries Gous": {
+    "cricsheet": "AGS Gous"
+  },
+  "Paul Walter": {
+    "cricsheet": "PI Walter"
+  },
+  "Jordan Thompson": {
+    "cricsheet": "JA Thompson"
+  },
+  "Mahipal Lomror": {
+    "cricsheet": "MK Lomror"
+  },
+  "Abishek Porel": {
+    "cricsheet": "Abishek Porel"
+  },
+  "Jakeem Pollard": {
+    "cricsheet": "JJ Pollard"
+  },
+  "Amshi de Silva": {
+    "cricsheet": "Amshi de Silva"
+  },
+  "Aaryavir Sehwag": {
+    "cricsheet": null
+  },
+  "Prashant Veer": {
+    "cricsheet": "PR Veer"
+  },
+  "Vikalp Tiwari": {
+    "cricsheet": "Vikalp Tiwari"
+  },
+  "Badal Rawat": {
+    "cricsheet": "Badal Rawat"
+  },
+  "Shahrukh Khan": {
+    "cricsheet": "M Shahrukh Khan"
+  },
+  "Yash Dhull": {
+    "cricsheet": "YV Dhull"
+  },
+  "Uday Saharan": {
+    "cricsheet": "UP Saharan"
+  },
+  "Nehal Wadhera": {
+    "cricsheet": "N Wadhera"
+  },
+  "Anmolpreet Singh": {
+    "cricsheet": "Anmolpreet Singh"
+  },
+  "Manan Vohra": {
+    "cricsheet": "M Vohra"
+  },
+  "Kumar Kartikeya": {
+    "cricsheet": "K Kartikeya"
+  },
+  "Mayank Markande": {
+    "cricsheet": "M Markande"
+  },
+  "Chetan Sakariya": {
+    "cricsheet": "C Sakariya"
+  },
+  "Simarjeet Singh": {
+    "cricsheet": "Simarjeet Singh"
+  },
+  "Tanush Kotian": {
+    "cricsheet": "Tanush Kotian"
+  },
+  "Hrithik Shokeen": {
+    "cricsheet": "HR Shokeen"
+  },
+  "Lalit Yadav": {
+    "cricsheet": null,
+    "_note": "Shortlisted Lalit Yadav is an Odisha right-arm quick (b. 1995), not Delhi's off-spinner 'Lalit Yadav' in Cricsheet"
+  },
+  "Swapnil Singh": {
+    "cricsheet": "Swapnil Singh"
+  },
+  "Robin Minz": {
+    "cricsheet": "R Minz"
+  },
+  "Aryan Juyal": {
+    "cricsheet": "Aryan Juyal"
+  },
+  "Atharva Taide": {
+    "cricsheet": "Atharva Taide"
+  },
+  "Abhinav Manohar": {
+    "cricsheet": "A Manohar"
+  },
+  "Himmat Singh": {
+    "cricsheet": "Himmat Singh",
+    "id": "ebcfef83"
+  },
+  "Pukhraj Mann": {
+    "cricsheet": "Pukhraj Mann",
+    "id": "4a9a8c3d"
+  },
+  "Sahil Parakh": {
+    "cricsheet": "SU Parakh",
+    "id": "926c7443"
+  },
+  "Khilan Patel": {
+    "cricsheet": "Khilan Patel",
+    "id": "de85a35e"
+  },
+  "Krish Bhagat": {
+    "cricsheet": "Krish Bhagat",
+    "id": "e48a4814"
+  },
+  "M Hemanth Reddy": {
+    "cricsheet": "M Hemanth Reddy",
+    "id": "82eb91c3"
+  },
+  "Sukhdeep Singh Bajwa": {
+    "cricsheet": "SS Bajwa",
+    "id": "889e817b"
+  },
+  "Bipin Saurabh": {
+    "cricsheet": "Bipin Saurabh",
+    "id": "4cb5e3d1"
+  },
+  "Mohammed Azharuddeen": {
+    "cricsheet": "Mohammed Azharuddeen",
+    "id": "4ae89f36"
+  },
+  "Ravi Singh": {
+    "cricsheet": "Ravi Singh",
+    "id": "548516a6"
+  },
+  "SDNV Prasad": {
+    "cricsheet": "SDNV Prasad",
+    "id": "5b7c8d40"
+  },
+  "Tejasvi Dahiya": {
+    "cricsheet": "T Dahiya",
+    "id": "f12fe2a1"
+  },
+  "Abhilash Shetty": {
+    "cricsheet": "Abhilash Shetty",
+    "id": "6b3fb8f8"
+  },
+  "Mohammed Izhar": {
+    "cricsheet": "Mohammed Izhar",
+    "id": "6a0fd443"
+  },
+  "Pratyush Kumar": {
+    "cricsheet": "Pratyush Kumar",
+    "id": "87657dc6"
+  },
+  "Raj Limbani": {
+    "cricsheet": "R Limbani",
+    "id": "04d1cdd2"
+  },
+  "Bailapudi Yeswanth": {
+    "cricsheet": "B Yeswanth",
+    "id": "13343b2e"
+  },
+  "Kartik Chadha": {
+    "cricsheet": "K Chadha",
+    "id": "a0b59259"
+  },
+  "Shivam Shukla": {
+    "cricsheet": "Shivam Shukla",
+    "id": "4de4c0e9"
+  },
+  "Ashwin Hebbar": {
+    "cricsheet": "Ashwin Hebbar",
+    "id": "b11d8647"
+  },
+  "Balasubramaniam Sachin": {
+    "cricsheet": "B Sachin",
+    "id": "248dec76"
+  },
+  "Vihaan Malhotra": {
+    "cricsheet": "VM Malhotra",
+    "id": "ab302ce2"
+  },
+  "Emanjot Singh Chahal": {
+    "cricsheet": "Emanjot Singh Chahal",
+    "id": "1a4900b4"
+  },
+  "Karan Lal": {
+    "cricsheet": "Karan Lal",
+    "id": "72147266"
+  },
+  "Mangesh Yadav": {
+    "cricsheet": "Mangesh Yadav",
+    "id": "721906a8"
+  },
+  "Md Kounain Quraishi": {
+    "cricsheet": "Md Kounain Quraishi",
+    "id": "26d4bd85"
+  },
+  "Nachiket Bhute": {
+    "cricsheet": "NN Bhute",
+    "id": "5f06c5a8"
+  },
+  "Samant Jakhar": {
+    "cricsheet": "SD Jakhar",
+    "id": "ec181c76"
+  },
+  "Sanvir Singh": {
+    "cricsheet": "Sanvir Singh",
+    "id": "b0f2baf4"
+  },
+  "Yudhvir Singh": {
+    "cricsheet": "Yudhvir Singh",
+    "id": "4885bbe6"
+  },
+  "Harvansh Pangalia": {
+    "cricsheet": "HS Pangalia",
+    "id": "75a16532"
+  },
+  "Harvik Desai": {
+    "cricsheet": "H Desai",
+    "id": "9c86350f"
+  },
+  "Kunal Chandela": {
+    "cricsheet": "Kunal Chandela",
+    "id": "d38c03d4"
+  },
+  "Kunal Singh Rathore": {
+    "cricsheet": "KS Rathore",
+    "id": "e3851766"
+  },
+  "Ruchit Ahir": {
+    "cricsheet": "R Ahir",
+    "id": "a24c3894"
+  },
+  "Harsh Raj": {
+    "cricsheet": "Harsh Raj",
+    "id": "18582dcd"
+  },
+  "M Nidheesh": {
+    "cricsheet": "MD Nidheesh",
+    "id": "96513a65"
+  },
+  "Vivek Shelar": {
+    "cricsheet": "Vivek Shelar",
+    "id": "386a79ff"
+  },
+  "Amit Kumar": {
+    "cricsheet": "Amit Kumar",
+    "id": "d0487eb9"
+  },
+  "Jhathavedh Subramanyan": {
+    "cricsheet": "J Subramanyan",
+    "id": "eb19d010"
+  },
+  "Karthik B Nair": {
+    "cricsheet": "Karthik B Nair",
+    "id": "3dc70ddd"
+  },
+  "Mohit Rathee": {
+    "cricsheet": "Mohit Rathee",
+    "id": "9a5f2863"
+  },
+  "Ajay Mandal": {
+    "cricsheet": "Ajay Mandal",
+    "id": "31ee319e"
+  },
+  "Aman Mokhade": {
+    "cricsheet": "AR Mokhade",
+    "id": "e2f3201a"
+  },
+  "Ankit Kumar": {
+    "cricsheet": "Ankit Kumar",
+    "id": "9765545f"
+  },
+  "Arjun Rajput": {
+    "cricsheet": "Arjun Rajput",
+    "id": "ba87f6ab"
+  },
+  "Kartik Yadav": {
+    "cricsheet": "Kartik Yadav",
+    "id": "3f906330"
+  },
+  "Mohit Ulva": {
+    "cricsheet": "MM Ulva",
+    "id": "f301c88c"
+  },
+  "Tripuresh Singh": {
+    "cricsheet": "Tripuresh Singh",
+    "id": "3c29632a"
+  },
+  "Varun Bisht": {
+    "cricsheet": "V Bisht",
+    "id": "c489ef5c"
+  },
+  "Dinesh Bana": {
+    "cricsheet": "DB Bana",
+    "id": "224fe44d"
+  },
+  "Hardik Tamore": {
+    "cricsheet": "Hardik Tamore",
+    "id": "3082eac3"
+  },
+  "Tushar Raheja": {
+    "cricsheet": "Tushar Raheja",
+    "id": "cd649e47"
+  },
+  "KM Asif": {
+    "cricsheet": "KM Asif",
+    "id": "798cc28e"
+  },
+  "Kuldip Yadav": {
+    "cricsheet": "K Yadav",
+    "id": "030f3089"
+  },
+  "Sahil Bhaskar": {
+    "cricsheet": "SR Bhaskar",
+    "id": "2098d644"
+  },
+  "Sayan Ghosh": {
+    "cricsheet": "Sayan Ghosh",
+    "id": "d4b8ea98"
+  },
+  "Aarya Desai": {
+    "cricsheet": "Aarya Desai",
+    "id": "8053c798"
+  },
+  "Adarsh Singh": {
+    "cricsheet": "Adarsh Singh",
+    "id": "fe04825d"
+  },
+  "Danish Malewar": {
+    "cricsheet": "DV Malewar",
+    "id": "9e6032fa"
+  },
+  "Rohan Kunnummal": {
+    "cricsheet": "Rohan Kunnummal",
+    "id": "a6004ded"
+  },
+  "Salman Nizar": {
+    "cricsheet": "Salman Nizar",
+    "id": "47ff3985"
+  },
+  "Aman Bhadoriya": {
+    "cricsheet": "AB Bhadoriya",
+    "id": "1760e2c7"
+  },
+  "Arjun Azad": {
+    "cricsheet": "Arjun Azad",
+    "id": "05f904a0"
+  },
+  "Aryaman Singh": {
+    "cricsheet": "Aryaman Singh",
+    "id": "29d8f4f5"
+  },
+  "Maxwell Swaminathan": {
+    "cricsheet": "M Swaminathan",
+    "id": "1a310194"
+  },
+  "Pugazhendi Akash": {
+    "cricsheet": "P Akash",
+    "id": "37185bd8"
+  },
+  "Ritik Tada": {
+    "cricsheet": "Ritik Tada",
+    "id": "21b7d47e"
+  },
+  "Sunny Sandhu": {
+    "cricsheet": "Sunny Sandhu",
+    "id": "59de09fb"
+  },
+  "Yash Kadam": {
+    "cricsheet": "YD Kadam",
+    "id": "9caa1cad"
+  },
+  "Rakshan Readdi": {
+    "cricsheet": "Rakshan Readdi",
+    "id": "adee5bbd"
+  },
+  "Vidwath Kaverappa": {
+    "cricsheet": "V Kaverappa",
+    "id": "d4d929b0"
+  },
+  "Rahul Raj Namala": {
+    "cricsheet": "RR Namala",
+    "id": "34aee48b"
+  },
+  "Atharva Ankolekar": {
+    "cricsheet": "Atharva Ankolekar",
+    "id": "d6cd318e"
+  },
+  "Dev Lakra": {
+    "cricsheet": "Dev Lakra",
+    "id": "e41832f1"
+  },
+  "Sairaj Patil": {
+    "cricsheet": "Sairaj Patil",
+    "id": "79b35258"
+  },
+  "Jitender Rana": {
+    "cricsheet": "Jitender Rana",
+    "id": "773340d5"
+  },
+  "Shubham Khajuria": {
+    "cricsheet": "Shubham Khajuria",
+    "id": "d8a90827"
+  },
+  "Aman Khan": {
+    "cricsheet": "Aman Hakim Khan",
+    "id": "378daa89"
+  },
+  "Atit Sheth": {
+    "cricsheet": "A Sheth",
+    "id": "4312e8f9"
+  },
+  "Mayank Rawat": {
+    "cricsheet": "Mayank Rawat",
+    "id": "2b801189"
+  },
+  "Praveen Dubey": {
+    "cricsheet": "P Dubey",
+    "id": "ed5a5510"
+  },
+  "Yuvraj Chaudhary": {
+    "cricsheet": "Yuvraj Chaudhary",
+    "id": "1730e08e"
+  },
+  "Sunil Kumar": {
+    "cricsheet": "SR Kumar",
+    "id": "a8b0d073"
+  },
+  "Divyansh Joshi": {
+    "cricsheet": "D Joshi",
+    "id": "989006c5"
+  },
+  "R Rajkumar": {
+    "cricsheet": "R Rajkumar",
+    "id": "bf944ed9"
+  },
+  "Rajandeep Singh": {
+    "cricsheet": "Rajandeep Singh",
+    "id": "9813ef6c"
+  },
+  "Sammar Gajjar": {
+    "cricsheet": "S Gajjar",
+    "id": "ba19f1be"
+  },
+  "Shubhang Hegde": {
+    "cricsheet": "S Hegde",
+    "id": "4fc7fc34"
+  },
+  "Vanshaj Sharma": {
+    "cricsheet": "VY Sharma",
+    "id": "c99b9c89"
+  },
+  "Harsh Tyagi": {
+    "cricsheet": "Harsh Tyagi",
+    "id": "4a15018a"
+  },
+  "Yash Rathod": {
+    "cricsheet": "YV Rathod",
+    "id": "5e941faa"
+  },
+  "Jonty Sidhu": {
+    "cricsheet": "Jonty Sidhu",
+    "id": "b3309131"
+  },
+  "Chiragvir Dhindsa": {
+    "cricsheet": "CS Dhindsa",
+    "id": "48b74711"
+  },
+  "Dheeraj Kumar": {
+    "cricsheet": "M Dheeraj Kumar",
+    "id": "ca81c65c"
+  },
+  "Gideon Peters": {
+    "cricsheet": "GG Peters",
+    "id": "360f4e4b"
+  },
+  "Kodimela Himateja": {
+    "cricsheet": "KM Himateja",
+    "id": "7bdcc4d2"
+  },
+  "Manvanth Kumar": {
+    "cricsheet": "L Manvanth Kumar",
+    "id": "73aee6dd"
+  },
+  "Shikhar Mohan": {
+    "cricsheet": "SS Mohan",
+    "id": "fbfa9af0"
+  },
+  "Vignesh Puthur": {
+    "cricsheet": "V Puthur",
+    "id": "1e030637"
+  },
+  "Siddharth Joon": {
+    "cricsheet": null
+  },
+  "Yash Dalal": {
+    "cricsheet": null
+  },
+  "Money Grewal": {
+    "cricsheet": null
+  },
+  "Naman Tiwari": {
+    "cricsheet": null
+  },
+  "Onkar Tarmale": {
+    "cricsheet": null
+  },
+  "Satyanarayana Raju": {
+    "cricsheet": null
+  },
+  "Gurdeep Singh Sodhi": {
+    "cricsheet": null
+  },
+  "Satvik Deswal": {
+    "cricsheet": null
+  },
+  "Rishabh Rajput": {
+    "cricsheet": null
+  },
+  "Safvan Patel": {
+    "cricsheet": null
+  },
+  "Rahul Bhutra": {
+    "cricsheet": null
+  },
+  "Rohan Bhutra": {
+    "cricsheet": null
+  },
+  "Vishal Nishad": {
+    "cricsheet": null
+  },
+  "Jay Jain": {
+    "cricsheet": null
+  },
+  "Rahul Kumar": {
+    "cricsheet": null
+  },
+  "Ayush Vartak": {
+    "cricsheet": null
+  },
+  "Deepesh Devendran": {
+    "cricsheet": null
+  },
+  "R S Ambrish": {
+    "cricsheet": null
+  },
+  "Abhishek Pathak": {
+    "cricsheet": null
+  },
+  "Aditya Raval": {
+    "cricsheet": null
+  },
+  "Ashish Siwach": {
+    "cricsheet": null
+  },
+  "Athish SR": {
+    "cricsheet": null
+  },
+  "Rituraj Sharma": {
+    "cricsheet": null
+  },
+  "Navpreet Singh": {
+    "cricsheet": null
+  },
+  "Pranav Ragavendra": {
+    "cricsheet": null
+  },
+  "Tom Balkin": {
+    "cricsheet": null
+  },
+  "Aniket Rahal": {
+    "cricsheet": null
+  },
+  "Jassinder Singh": {
+    "cricsheet": null
+  },
+  "Jikku Bright": {
+    "cricsheet": null
+  },
+  "Jishan Adil": {
+    "cricsheet": null
+  },
+  "Khairullah Nikmal": {
+    "cricsheet": null
+  },
+  "Mayur Patel": {
+    "cricsheet": null
+  },
+  "Ramesh Kumar": {
+    "cricsheet": null
+  },
+  "Tejpreet Singh": {
+    "cricsheet": null
+  },
+  "Parth Choudhary": {
+    "cricsheet": null
+  },
+  "Sachin Yadav": {
+    "cricsheet": null
+  },
+  "Yajas Sharma": {
+    "cricsheet": null
+  },
+  "Anshuman Hooda": {
+    "cricsheet": null
+  },
+  "Arbind Rai": {
+    "cricsheet": null
+  },
+  "Atif Mushtaq": {
+    "cricsheet": null
+  },
+  "Ishant Bhardwaj": {
+    "cricsheet": null
+  },
+  "JJ Basson": {
+    "cricsheet": null
+  },
+  "Vijay Kumar": {
+    "cricsheet": null
+  },
+  "Anirudh Singh": {
+    "cricsheet": null
+  },
+  "Anmol Sharma": {
+    "cricsheet": null
+  },
+  "Matthew de Villiers": {
+    "cricsheet": null
+  },
+  "Musaif Ajaz": {
+    "cricsheet": null
+  },
+  "Daksh Kamra": {
+    "cricsheet": null
+  },
+  "Eden Apple Tom": {
+    "cricsheet": null
+  },
+  "Madhav Singh Pathania": {
+    "cricsheet": null
+  },
+  "Ganesh Suthar": {
+    "cricsheet": null
+  },
+  "Manit Jasrotia": {
+    "cricsheet": null
+  },
+  "Parush Mandal": {
+    "cricsheet": null
+  },
+  "S Sooraj Varma": {
+    "cricsheet": null
+  },
+  "Sumeir Zaveri": {
+    "cricsheet": null
+  },
+  "Yash Bhatia": {
+    "cricsheet": null
+  },
+  "Ajay Yadav": {
+    "cricsheet": null
+  },
+  "Harsh Tanna": {
+    "cricsheet": null
+  },
+  "Irfan Umair": {
+    "cricsheet": null
+  },
+  "Sayed Irfan Aftab": {
+    "cricsheet": null
+  },
+  "Kartik Siddhu": {
+    "cricsheet": null
+  },
+  "Yash Dabas": {
+    "cricsheet": null
+  },
+  "Aryan Pandey": {
+    "cricsheet": null
+  },
+  "Ashwanth Valthapa": {
+    "cricsheet": null
+  },
+  "Luckyraj Vaghela": {
+    "cricsheet": null
+  },
+  "Mopada Ravikiran": {
+    "cricsheet": null
+  },
+  "Rohit Kumar": {
+    "cricsheet": null
+  },
+  "Ankit Dabas": {
+    "cricsheet": null
+  },
+  "Irfan ul-Haq": {
+    "cricsheet": null
+  },
+  "Jitender Pal": {
+    "cricsheet": null
+  },
+  "Pavan Shankar": {
+    "cricsheet": null
+  },
+  "Rohan Rana": {
+    "cricsheet": null
+  },
+  "Siddhant Bansal": {
+    "cricsheet": null
+  },
+  "Sumit Sharma": {
+    "cricsheet": null
+  }
+}

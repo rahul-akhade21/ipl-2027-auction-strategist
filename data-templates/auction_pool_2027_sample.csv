@@ -1,0 +1,283 @@
+name,country,base_price_lakh,capped,primary_role,age,batting_hand,batting_order,bowl_type,bowl_arm,bowl_phase,spin_type,spin_variety,bat_matches,bat_balls,bat_runs,bat_avg,bat_sr,bat_boundary_pct,bat_pp_sr,bat_death_sr,bowl_matches,bowl_balls,bowl_wkts,bowl_econ,bowl_sr,bowl_dot_pct
+Bevon Jacobs,New Zealand,200,1,Batter,24,Right,Finisher,,,,,,29,362,482,25.4,133.1,14.6,,161.5,,,,,,
+Daryl Mitchell,New Zealand,200,1,Batter,35,Right,Middle Order,,,,,,165,2527,3552,28.6,140.6,15.3,126.3,172.1,,,,,,
+Jake Fraser-McGurk,Australia,200,1,Batter,24,Right,Top Order,,,,,,101,1256,1894,19.9,150.8,20.9,153.8,129.3,,,,,,
+Karun Nair,India,75,1,Batter,35,Right,Top Order,,,,,,147,2267,3108,26.8,137.1,18.6,135.8,176.1,,,,,,
+Pathum Nissanka,Sri Lanka,75,1,Batter,28,Right,Top Order,,,,,,130,2839,3791,30.1,133.5,17.9,131.3,182.9,,,,,,
+Shimron Hetmyer,West Indies,200,1,Batter,29,Left,Finisher,,,,,,363,5074,7448,27.5,146.8,18.5,121.5,180.6,,,,,,
+Sineth Jayawardena,Sri Lanka,75,1,Batter,21,Left,Middle Order,,,,,,4,58,63,15.8,108.6,19,110,,,,,,,
+Ben Stokes,England,200,1,All-Rounder,35,Left,Middle Order,Pace,Right-arm,Middle overs,,,119,1651,2190,23.8,132.6,16.5,120.2,154.3,94,1581,74,8.64,21.4,36.1
+Deepak Hooda,India,75,1,All-Rounder,31,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,193,2091,2769,20.7,132.4,14.9,112.5,153.4,63,782,25,7.6,31.3,33.1
+Dian Forrester,South Africa,75,1,All-Rounder,26,Left,Finisher,Pace,Right-arm,Death,,,28,348,511,39.3,146.8,19,,195.5,13,154,9,8.14,17.1,35.1
+Duan Jansen,South Africa,100,1,All-Rounder,26,Right,,Pace,Left-arm,Powerplay,,,27,117,151,15.1,129.1,17.1,,144.1,27,555,41,8.56,13.5,43.4
+Nathan Smith,New Zealand,100,1,All-Rounder,28,Right,Middle Order,Pace,Right-arm,Middle overs,,,25,125,167,27.8,133.6,13.6,,136.6,24,449,22,8.99,20.4,34.7
+Rachin Ravindra,New Zealand,200,1,All-Rounder,27,Left,Top Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,97,1225,1835,21.6,149.8,20.1,144,167.5,50,731,59,7.44,12.4,42.1
+Shamar Springer,West Indies,75,1,All-Rounder,29,Right,Finisher,Pace,Right-arm,Death,,,56,334,388,16.2,116.2,12.9,,163.9,49,796,53,9.81,15,31.7
+Wanindu Hasaranga,Sri Lanka,200,1,All-Rounder,29,Right,Finisher,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,221,1492,2107,15.5,141.2,18.8,153.1,145.9,220,4857,319,7.29,15.2,37.9
+Connor Esterhuizen,South Africa,75,1,Wicketkeeper-Batter,25,Right,Top Order,,,,,,41,586,705,22.7,120.3,15.5,110.1,198.2,,,,,,
+Kusal Mendis,Sri Lanka,100,1,Wicketkeeper-Batter,31,Right,Top Order,,,,,,177,3520,4825,30,137.1,18,132.3,155,,,,,,
+Rahul Tripathi,India,75,1,Wicketkeeper-Batter,35,Right,Top Order,,,,,,139,2330,3148,26.7,135.1,18.3,135.2,163,,,,,,
+Shai Hope,West Indies,200,1,Wicketkeeper-Batter,33,Right,Top Order,,,,,,222,4504,5882,31.1,130.6,15.8,129.3,169.3,,,,,,
+Akash Deep,India,100,1,Bowler,30,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,35,733,35,8.57,20.9,42.6
+Anrich Nortje,South Africa,200,1,Bowler,33,Right,,Pace,Right-arm,Death,,,,,,,,,,,129,2853,161,8.12,17.7,43.6
+Avesh Khan,India,200,1,Bowler,30,Right,,Pace,Right-arm,Death,,,,,,,,,,,138,2960,162,8.84,18.3,39.2
+Deepak Chahar,India,200,1,Bowler,34,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,154,3168,173,7.96,18.3,44.4
+Jaydev Unadkat,India,100,1,Bowler,35,Right,,Pace,Left-arm,Death,,,,,,,,,,,173,3656,203,8.21,18,37
+Matheesha Pathirana,Sri Lanka,200,1,Bowler,23,Right,,Pace,Right-arm,Death,,,,,,,,,,,91,1904,124,8.77,15.4,37.2
+Trent Boult,New Zealand,200,1,Bowler,37,Right,,Pace,Left-arm,Powerplay,,,,,,,,,,,281,6256,335,8.27,18.7,42.9
+Tushar Deshpande,India,100,1,Bowler,31,Left,,Pace,Right-arm,Death,,,,,,,,,,,94,1988,119,9.33,16.7,39.1
+Allah Mohammad Ghazanfar,Afghanistan,150,1,Bowler,20,Right,,Spin,Right-arm,Middle overs,Finger-spin,Off-break,,,,,,,,,53,1150,56,8.01,20.5,37.6
+Arab Gul,Afghanistan,75,1,Bowler,21,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,9,144,6,7.04,24,35.4
+Maheesh Theekshana,Sri Lanka,100,1,Bowler,26,Right,,Spin,Right-arm,Middle overs,Finger-spin,Off-break,,,,,,,,,204,4706,207,7.45,22.7,37.7
+Mujeeb Ur Rahman,Afghanistan,200,1,Bowler,25,Right,,Spin,Right-arm,Middle overs,Finger-spin,Off-break,,,,,,,,,224,5138,226,6.96,22.7,43.5
+Himmat Singh,India,30,0,Batter,30,Right,Finisher,,,,,,57,633,855,28.5,135.1,16.7,134.9,176.7,,,,,,
+Mahipal Lomror,India,40,0,Batter,27,Left,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,83,1241,1661,28.2,133.8,16.5,106.1,175.3,,,,,,
+Nitish Rana,India,50,0,Batter,32,Left,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,188,3329,4639,29,139.4,19.9,119.6,183.8,,,,,,
+Pukhraj Mann,India,30,0,Batter,25,Left,Middle Order,,,,,,9,145,228,32.6,157.2,16.6,,,,,,,,
+Sahil Parakh,India,30,0,Batter,19,Left,Top Order,,,,,,11,158,300,27.3,189.9,33.5,226.9,,,,,,,
+Shahrukh Khan,India,30,0,Batter,31,Right,Finisher,Spin,Right-arm,Middle overs,Finger-spin,Off-break,102,872,1272,21.9,145.9,19.5,114.9,164.4,,,,,,
+Uday Saharan,India,30,0,Batter,22,Right,Middle Order,,,,,,10,135,231,28.9,171.1,25.9,140.3,,,,,,,
+Yash Dhull,India,30,0,Batter,24,Right,Top Order,,,,,,25,542,747,39.3,137.8,19.7,111.9,216.9,,,,,,
+Khilan Patel,India,30,0,All-Rounder,20,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,4,49,124,31,253.1,40.8,,,1,6,0,9,,16.7
+Krish Bhagat,India,30,0,All-Rounder,22,Right,Middle Order,Pace,Right-arm,Middle overs,,,10,66,63,21,95.5,9.1,,87,9,155,9,11.15,17.2,33.5
+M Hemanth Reddy,India,30,0,All-Rounder,24,Right,Top Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,11,174,296,26.9,170.1,27,166.7,,1,6,0,14,,0
+Manvanth Kumar,India,30,0,All-Rounder,22,Left,Middle Order,Pace,Right-arm,Middle overs,,,7,64,91,18.2,142.2,15.6,,,7,125,10,7.25,12.5,38.4
+Nehal Wadhera,India,30,0,All-Rounder,26,Left,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,56,697,994,24.9,142.6,19.1,105.3,169.9,5,47,2,7.53,23.5,23.4
+Prashant Veer,India,30,0,All-Rounder,21,Left,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,14,136,165,20.6,121.3,14.7,,115.3,9,151,9,7.63,16.8,42.4
+Sukhdeep Singh Bajwa,India,30,0,All-Rounder,26,Right,Middle Order,Pace,Right-arm,Powerplay,,,10,25,48,16,192,28,,,10,222,17,9.3,13.1,37.8
+Vikalp Tiwari,India,30,0,All-Rounder,17,Left,Top Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,6,124,237,47.4,191.1,32.3,252.6,,2,24,0,10.5,,12.5
+Abishek Porel,India,40,0,Wicketkeeper-Batter,24,Left,Top Order,,,,,,46,724,1074,26.9,148.3,21,153.2,172.2,,,,,,
+Bipin Saurabh,India,30,0,Wicketkeeper-Batter,27,Right,Top Order,,,,,,13,269,363,27.9,134.9,19.7,119.6,161.9,,,,,,
+Mohammed Azharuddeen,India,30,0,Wicketkeeper-Batter,32,Right,Top Order,,,,,,37,644,884,26,137.3,17.5,118,149,,,,,,
+Ravi Singh,India,30,0,Wicketkeeper-Batter,25,Left,Middle Order,,,,,,9,160,312,44.6,195,29.4,,220.6,,,,,,
+SDNV Prasad,India,30,0,Wicketkeeper-Batter,23,Left,Finisher,,,,,,11,156,231,38.5,148.1,20.5,,170,,,,,,
+Siddharth Joon,India,30,0,Wicketkeeper-Batter,20,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Tejasvi Dahiya,India,30,0,Wicketkeeper-Batter,24,Right,Finisher,,,,,,12,184,354,32.2,192.4,27.2,,195.5,,,,,,
+Yash Dalal,India,30,0,Wicketkeeper-Batter,21,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Abhilash Shetty,India,30,0,Bowler,28,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,5,97,6,7.73,16.2,46.4
+Mohammed Izhar,India,30,0,Bowler,22,Right,,Pace,Left-arm,Middle overs,,,,,,,,,,,2,42,2,4.14,21,52.4
+Money Grewal,India,30,0,Bowler,26,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Naman Tiwari,India,30,0,Bowler,21,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Onkar Tarmale,India,30,0,Bowler,24,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Pratyush Kumar,India,30,0,Bowler,19,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,3,60,3,9.4,20,40
+Raj Limbani,India,30,0,Bowler,21,Left,,Pace,Right-arm,Middle overs,,,,,,,,,,,11,234,14,7.97,16.7,35.5
+Satyanarayana Raju,India,30,0,Bowler,27,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Badal Rawat,India,30,0,Bowler,17,Right,,Spin,Left-arm,Middle overs,Wrist-spin,Left-arm wrist-spin,,,,,,,,,7,162,9,7.07,18,32.1
+Bailapudi Yeswanth,India,30,0,Bowler,21,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,11,264,12,6.36,22,38.6
+Gurdeep Singh Sodhi,India,30,0,Bowler,26,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Kartik Chadha,India,30,0,Bowler,22,Left,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,3,66,4,9.73,16.5,37.9
+Kumar Kartikeya,India,30,0,Bowler,28,Right,,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,,,,,,,,,39,776,40,7.29,19.4,38.9
+Mayank Markande,India,30,0,Bowler,29,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,76,1478,72,8.3,20.5,32.9
+Satvik Deswal,India,30,0,Bowler,19,Right,,Spin,Left-arm,Middle overs,Wrist-spin,Left-arm wrist-spin,,,,,,,,,0,0,,,,
+Shivam Shukla,India,30,0,Bowler,31,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,10,204,6,6.68,34,32.4
+Dan Lawrence,England,200,1,All-Rounder,29,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,208,3057,4343,26.2,142.1,17.2,143.1,176.1,106,1333,70,7.86,19,32.9
+James Coles,England,75,1,All-Rounder,22,Right,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,81,1037,1472,27.3,141.9,17.2,139,154.7,69,1171,52,8.54,22.5,32.5
+Keemo Paul,West Indies,150,1,All-Rounder,28,Right,Finisher,Pace,Right-arm,Death,,,155,1066,1334,16.7,125.1,15.1,103.3,146.2,122,2027,104,9.58,19.5,34.2
+Michael Bracewell,New Zealand,200,1,All-Rounder,35,Left,Finisher,Spin,Right-arm,Middle overs,Finger-spin,Off-break,107,903,1240,20,137.3,17.3,101.8,159.4,88,1422,70,8.78,20.3,32.8
+Nikhil Chaudhary,Australia,100,1,All-Rounder,30,Right,Finisher,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,65,882,1200,24,136.1,16.2,121.1,155.9,48,703,30,8.07,23.4,32.3
+Tom Curran,England,200,1,All-Rounder,31,Right,Finisher,Pace,Right-arm,Death,,,294,2007,2903,20.7,144.6,18.6,115.2,164.5,265,5264,299,8.85,17.6,34.5
+Wiaan Mulder,South Africa,200,1,All-Rounder,28,Right,Middle Order,Pace,Right-arm,Middle overs,,,97,1292,1674,22.6,129.6,15.2,110.4,169.7,71,1054,54,9.65,19.5,35
+Will Sutherland,Australia,75,1,All-Rounder,27,Right,Finisher,Pace,Right-arm,Middle overs,,,85,737,998,18.1,135.4,14.5,,145.3,73,1293,53,9.11,24.4,35.8
+Kuldeep Sen,India,75,1,Bowler,30,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,33,663,29,8.91,22.9,38.9
+Mahli Beardman,Australia,200,1,Bowler,21,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,14,270,18,8,15,42.6
+Riley Meredith,Australia,150,1,Bowler,30,Right,,Pace,Right-arm,Death,,,,,,,,,,,165,3566,229,8.57,15.6,41.1
+Shamar Joseph,West Indies,75,1,Bowler,27,Left,,Pace,Right-arm,Powerplay,,,,,,,,,,,53,1002,63,9.38,15.9,40.1
+Shivam Mavi,India,75,1,Bowler,28,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,48,930,48,8.75,19.4,40.2
+Sonny Baker,England,200,1,Bowler,23,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,40,819,62,8.51,13.2,44.6
+Spencer Johnson,Australia,200,1,Bowler,31,Left,,Pace,Left-arm,Powerplay,,,,,,,,,,,82,1695,96,8,17.7,48.3
+Umran Malik,India,75,1,Bowler,27,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,42,824,54,9.1,15.3,43.9
+Aaryavir Sehwag,India,30,0,Batter,19,Right,Top Order,,,,,,0,0,,,,,,,,,,,,
+Abhinav Manohar,India,30,0,Batter,32,Right,Finisher,,,,,,39,454,602,23.2,132.6,17,,177,,,,,,
+Ashwin Hebbar,India,30,0,Batter,31,Right,Middle Order,,,,,,46,907,1239,31.8,136.6,18.3,135.4,198.6,,,,,,
+Atharva Taide,India,30,0,Batter,26,Left,Top Order,,,,,,43,1008,1384,35.5,137.3,19,135.3,193.1,,,,,,
+Balasubramaniam Sachin,India,30,0,Batter,23,Left,Top Order,,,,,,7,197,282,40.3,143.1,20.3,149.5,,,,,,,
+Kodimela Himateja,India,30,0,Batter,25,Left,Middle Order,,,,,,6,198,315,63,159.1,22.2,152.5,,,,,,,
+Shikhar Mohan,India,30,0,Batter,21,Left,Top Order,,,,,,7,120,184,26.3,153.3,25,165.3,,,,,,,
+Vihaan Malhotra,India,30,0,Batter,19,Left,Top Order,,,,,,7,157,242,40.3,154.1,25.5,145.2,,,,,,,
+Emanjot Singh Chahal,India,30,0,All-Rounder,22,Right,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,4,4,1,1,25,0,,,4,80,6,8.18,13.3,35
+Karan Lal,India,30,0,All-Rounder,26,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,14,197,299,24.9,151.8,21.3,117.4,,8,128,10,6.14,12.8,39.8
+Mangesh Yadav,India,30,0,All-Rounder,24,Left,Middle Order,Pace,Left-arm,Middle overs,,,1,5,1,1,20,0,,,1,6,0,16,,16.7
+Md Kounain Quraishi,India,30,0,All-Rounder,24,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,7,54,80,16,148.1,25.9,,160,3,48,2,6.38,24,41.7
+Nachiket Bhute,India,30,0,All-Rounder,27,Right,Middle Order,Pace,Right-arm,Powerplay,,,10,56,85,14.2,151.8,23.2,,176.3,10,210,13,8.89,16.2,37.1
+Samant Jakhar,India,30,0,All-Rounder,22,Right,Middle Order,Pace,Right-arm,Middle overs,,,7,67,98,16.3,146.3,19.4,,,5,88,8,12.07,11,22.7
+Sanvir Singh,India,30,0,All-Rounder,30,Right,Finisher,Pace,Right-arm,Middle overs,,,28,178,308,34.2,173,23,,192.1,8,102,5,10,20.4,23.5
+Yudhvir Singh,India,30,0,All-Rounder,29,Right,Middle Order,Pace,Right-arm,Powerplay,,,23,55,104,8.7,189.1,29.1,,226.8,23,420,22,9.63,19.1,41.2
+Andries Gous,USA,50,1,Wicketkeeper-Batter,33,Right,Top Order,,,,,,85,1587,2232,31.9,140.6,19.5,128.4,183.3,,,,,,
+Aryan Juyal,India,30,0,Wicketkeeper-Batter,25,Right,Top Order,,,,,,14,170,239,21.7,140.6,20.6,83.6,206.7,,,,,,
+Harvansh Pangalia,India,30,0,Wicketkeeper-Batter,20,Left,Middle Order,,,,,,7,127,193,32.2,152,25.2,172.5,,,,,,,
+Harvik Desai,India,30,0,Wicketkeeper-Batter,27,Right,Top Order,,,,,,28,420,539,20.7,128.3,21.7,130.5,,,,,,,
+Kunal Chandela,India,30,0,Wicketkeeper-Batter,32,Right,Middle Order,,,,,,19,317,377,25.1,118.9,14.5,88.4,170.1,,,,,,
+Kunal Singh Rathore,India,30,0,Wicketkeeper-Batter,24,Left,Middle Order,,,,,,13,149,243,27,163.1,22.8,100,185.3,,,,,,
+Robin Minz,India,30,0,Wicketkeeper-Batter,24,Left,Finisher,,,,,,6,31,21,4.2,67.7,6.5,,,,,,,,
+Ruchit Ahir,India,30,0,Wicketkeeper-Batter,26,Right,Middle Order,,,,,,8,56,71,14.2,126.8,14.3,,,,,,,,
+Chetan Sakariya,India,30,0,Bowler,28,Left,,Pace,Left-arm,Powerplay,,,,,,,,,,,51,1154,72,7.81,16,41.2
+Harsh Raj,India,30,0,Bowler,22,Right,,Pace,Left-arm,Middle overs,,,,,,,,,,,5,108,9,8,12,50.9
+Ishant Sharma,India,50,0,Bowler,38,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,155,3154,125,8.27,25.2,44.3
+M Nidheesh,India,30,0,Bowler,35,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,20,426,30,8.31,14.2,39.9
+Rishabh Rajput,India,30,0,Bowler,21,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Safvan Patel,India,30,0,Bowler,28,Right,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Simarjeet Singh,India,30,0,Bowler,28,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,36,672,36,8.68,18.7,47.3
+Vivek Shelar,India,30,0,Bowler,26,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,5,114,12,8.89,9.5,35.1
+Amit Kumar,India,30,0,Bowler,24,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,1,24,3,7.25,8,45.8
+Jhathavedh Subramanyan,India,30,0,Bowler,27,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,1,24,1,6,24,33.3
+Karthik B Nair,India,30,0,Bowler,30,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,10,232,13,8.43,17.8,32.8
+Mohit Rathee,India,30,0,Bowler,27,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,1,12,0,14.5,,25
+Rahul Bhutra,India,30,0,Bowler,24,Left,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Rohan Bhutra,India,30,0,Bowler,24,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Vignesh Puthur,India,30,0,Bowler,25,Right,,Spin,Left-arm,Middle overs,Wrist-spin,Left-arm wrist-spin,,,,,,,,,6,84,6,9.36,14,28.6
+Vishal Nishad,India,30,0,Bowler,21,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Daniel Sams,Australia,150,1,All-Rounder,34,Right,Finisher,Pace,Left-arm,Death,,,250,1732,2638,17.1,152.3,19.2,83.3,173.9,244,5017,304,8.86,16.5,36.1
+David Wiese,South Africa,150,1,All-Rounder,41,Right,Finisher,Pace,Right-arm,Middle overs,,,291,2281,3253,22,142.6,17.2,140.3,164.6,266,4610,236,8.75,19.5,32.4
+Matthew Forde,West Indies,125,1,All-Rounder,24,Right,,Pace,Right-arm,Powerplay,,,73,269,367,11.8,136.4,19,,159.1,67,1267,70,8.41,18.1,45.2
+Mohammad Nabi,Afghanistan,100,1,All-Rounder,41,Right,Finisher,Spin,Right-arm,Middle overs,Finger-spin,Off-break,281,2659,3493,19.6,131.4,15.5,138.7,164.3,266,5026,236,6.85,21.3,38.6
+Nqobani Mokoena,South Africa,75,1,All-Rounder,20,Right,,Pace,Right-arm,Death,,,16,27,30,10,111.1,14.8,,100,14,291,18,9.07,16.2,37.8
+Roston Chase,West Indies,75,1,All-Rounder,34,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,153,1988,2477,25,124.6,14.8,111.1,146.3,135,2495,122,7.28,20.5,39.6
+Adam Milne,New Zealand,200,1,Bowler,34,Right,,Pace,Right-arm,Death,,,,,,,,,,,196,4028,234,8.1,17.2,44.4
+Blessing Muzarabani,Zimbabwe,75,1,Bowler,30,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,100,2155,122,7.57,17.7,43.3
+Dilshan Madushanka,Sri Lanka,75,1,Bowler,26,Right,,Pace,Left-arm,Powerplay,,,,,,,,,,,56,1140,53,9.35,21.5,39.3
+Fazalhaq Farooqi,Afghanistan,200,1,Bowler,26,Right,,Pace,Left-arm,Powerplay,,,,,,,,,,,99,2158,126,8.14,17.1,42
+Gerald Coetzee,South Africa,200,1,Bowler,26,Right,,Pace,Right-arm,Death,,,,,,,,,,,55,1113,73,9.3,15.2,42.9
+Ottneil Baartman,South Africa,100,1,Bowler,33,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,63,1301,108,8.26,12,42.8
+Umesh Yadav,India,100,1,Bowler,39,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,175,3620,170,8.51,21.3,41.3
+Will O'Rourke,New Zealand,200,1,Bowler,25,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,20,458,28,8.93,16.4,41.5
+Ajay Mandal,India,30,0,Batter,30,Left,Finisher,,,,,,33,290,373,18.6,128.6,15.5,,170.1,,,,,,
+Aman Mokhade,India,30,0,Batter,25,Right,Middle Order,,,,,,5,48,70,23.3,145.8,18.8,,,,,,,,
+Ankit Kumar,India,30,0,Batter,29,Right,Middle Order,,,,,,11,275,426,38.7,154.9,23.3,152.2,226.9,,,,,,
+Anmolpreet Singh,India,30,0,Batter,28,Right,Top Order,,,,,,62,949,1333,29,140.5,18.7,126.1,218,,,,,,
+Jay Jain,India,30,0,Batter,23,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Manan Vohra,India,30,0,Batter,33,Right,Top Order,,,,,,93,1716,2223,27.1,129.5,17.4,125.3,195.8,,,,,,
+Paul Walter,England,50,0,Batter,32,Left,Middle Order,Pace,Left-arm,Death,,,205,2435,3550,23.5,145.8,20.3,154.6,155.1,152,2218,124,9.31,17.9,29.5
+Rahul Kumar,India,30,0,Batter,19,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Arjun Rajput,India,30,0,All-Rounder,19,Left,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,1,2,0,0,0,0,,,1,12,1,12.5,12,25
+Ayush Vartak,India,30,0,All-Rounder,22,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Deepesh Devendran,India,30,0,All-Rounder,18,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Kartik Yadav,India,30,0,All-Rounder,20,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,0,0,,,,,,,1,24,1,7.25,24,50
+Mohit Ulva,India,30,0,All-Rounder,18,Right,Middle Order,Pace,Right-arm,Middle overs,,,2,19,30,15,157.9,26.3,,,2,48,4,11.88,12,33.3
+R S Ambrish,India,30,0,All-Rounder,19,Left,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Tripuresh Singh,India,30,0,All-Rounder,24,Right,Middle Order,Pace,Right-arm,Powerplay,,,9,20,24,4.8,120,15,,,9,149,12,9.5,12.4,40.9
+Varun Bisht,India,30,0,All-Rounder,22,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,8,50,81,20.2,162,18,,175.7,5,36,2,9.83,18,19.4
+Abhishek Pathak,India,30,0,Wicketkeeper-Batter,29,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Aditya Raval,India,30,0,Wicketkeeper-Batter,21,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Ashish Siwach,India,30,0,Wicketkeeper-Batter,19,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Athish SR,India,30,0,Wicketkeeper-Batter,22,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Dinesh Bana,India,30,0,Wicketkeeper-Batter,22,Right,Middle Order,,,,,,6,46,74,14.8,160.9,21.7,,,,,,,,
+Hardik Tamore,India,30,0,Wicketkeeper-Batter,29,Right,Top Order,,,,,,15,149,207,23,138.9,19.5,160.6,,,,,,,
+Rituraj Sharma,India,30,0,Wicketkeeper-Batter,24,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Tushar Raheja,India,30,0,Wicketkeeper-Batter,25,Left,Middle Order,,,,,,6,38,51,10.2,134.2,21.1,,,,,,,,
+Jakeem Pollard,West Indies,40,0,Bowler,18,Left,Finisher,Pace,Left-arm,Middle overs,,,5,1,0,0,0,0,,,5,96,4,7.69,24,46.9
+KM Asif,India,30,0,Bowler,33,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,35,686,34,9,20.2,38.5
+Kuldip Yadav,India,30,0,Bowler,30,Left,,Pace,Left-arm,Powerplay,,,,,,,,,,,10,210,10,8.94,21,36.2
+Navpreet Singh,India,30,0,Bowler,24,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Pranav Ragavendra,India,30,0,Bowler,18,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Sahil Bhaskar,India,30,0,Bowler,22,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,2,48,2,10.38,24,35.4
+Sayan Ghosh,India,30,0,Bowler,34,Right,,Pace,Right-arm,Death,,,,,,,,,,,32,688,45,7.36,15.3,39.5
+Tom Balkin,Australia,30,0,Bowler,22,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Aniket Rahal,India,30,0,Bowler,22,Right,,Spin,Left-arm,Middle overs,Wrist-spin,Left-arm wrist-spin,,,,,,,,,0,0,,,,
+Jassinder Singh,India,30,0,Bowler,30,Right,,Spin,Right-arm,Middle overs,Finger-spin,Off-break,,,,,,,,,0,0,,,,
+Jikku Bright,India,30,0,Bowler,29,Right,,Spin,Right-arm,Middle overs,Finger-spin,Off-break,,,,,,,,,0,0,,,,
+Jishan Adil,India,30,0,Bowler,26,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Khairullah Nikmal,Afghanistan,30,0,Bowler,18,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Mayur Patel,India,30,0,Bowler,24,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Ramesh Kumar,India,30,0,Bowler,27,Left,,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,,,,,,,,,0,0,,,,
+Tejpreet Singh,India,30,0,Bowler,26,Right,,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,,,,,,,,,0,0,,,,
+Chris Green,Australia,75,1,All-Rounder,33,Right,Finisher,Spin,Right-arm,Middle overs,Finger-spin,Off-break,306,1709,2370,18.1,138.7,15.2,,155.7,298,6021,268,7.17,22.5,38.2
+Dunith Wellalage,Sri Lanka,100,1,All-Rounder,23,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,72,631,733,22.2,116.2,15.1,122.4,137.7,66,1308,72,7.19,18.2,39.4
+Eathan Bosch,South Africa,75,1,All-Rounder,28,Right,,Pace,Right-arm,Death,,,61,303,343,13.7,113.2,11.9,,122.5,58,1110,53,8.76,20.9,42.4
+Jason Smith,South Africa,75,1,All-Rounder,32,Right,Finisher,Pace,Right-arm,Middle overs,,,21,143,193,12.1,135,18.2,,109.8,0,0,,,,
+Zak Foulkes,New Zealand,100,1,All-Rounder,24,Right,Finisher,Pace,Right-arm,Death,,,39,91,122,11.1,134.1,15.4,,139.7,38,748,38,8.66,19.7,42.8
+Billy Stanlake,Australia,125,1,Bowler,32,Left,,Pace,Right-arm,Powerplay,,,,,,,,,,,89,1843,90,8.18,20.5,43.6
+Dushmantha Chameera,Sri Lanka,100,1,Bowler,34,Right,,Pace,Right-arm,Death,,,,,,,,,,,149,3213,174,8.66,18.5,39.7
+Kwena Maphaka,South Africa,75,1,Bowler,20,Left,,Pace,Left-arm,Powerplay,,,,,,,,,,,38,756,32,9.73,23.6,38.4
+Lizaad Williams,South Africa,75,1,Bowler,33,Left,,Pace,Right-arm,Death,,,,,,,,,,,48,961,71,9.59,13.5,36.1
+Matthew Fisher,New Zealand,100,1,Bowler,27,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,44,838,47,9.11,17.8,39
+Aarya Desai,India,30,0,Batter,23,Left,Top Order,,,,,,9,141,187,20.8,132.6,18.4,114,,,,,,,
+Adarsh Singh,India,30,0,Batter,21,Right,Middle Order,,,,,,4,45,52,13,115.6,17.8,,,,,,,,
+Danish Malewar,India,30,0,Batter,23,Right,Top Order,,,,,,10,113,169,18.8,149.6,23,159.5,,,,,,,
+Parth Choudhary,India,30,0,Batter,21,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Rohan Kunnummal,India,30,0,Batter,28,Right,Top Order,,,,,,21,503,668,35.2,132.8,18.7,131.9,,,,,,,
+Sachin Yadav,India,30,0,Batter,22,Left,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Salman Nizar,India,30,0,Batter,29,Left,Finisher,,,,,,23,318,459,51,144.3,15.1,88.6,180.3,,,,,,
+Yajas Sharma,India,30,0,Batter,21,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Aman Bhadoriya,India,30,0,All-Rounder,25,Right,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,0,0,,,,,,,2,42,0,6.14,,38.1
+Arjun Azad,India,30,0,All-Rounder,25,Right,Top Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,7,111,174,24.9,156.8,21.6,172.2,,0,0,,,,
+Aryaman Singh,India,30,0,All-Rounder,24,Right,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,7,25,36,18,144,16,,,7,155,9,6.58,17.2,35.5
+Maxwell Swaminathan,India,30,0,All-Rounder,27,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,7,21,32,10.7,152.4,23.8,,,7,132,9,8.05,14.7,37.9
+Pugazhendi Akash,India,30,0,All-Rounder,23,Left,Top Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,7,68,146,24.3,214.7,38.2,273,,5,66,3,7.18,22,28.8
+Ritik Tada,India,30,0,All-Rounder,24,Right,Middle Order,Pace,Right-arm,Middle overs,,,2,8,11,5.5,137.5,25,,,0,0,,,,
+Sunny Sandhu,India,30,0,All-Rounder,23,Right,Middle Order,Pace,Right-arm,Middle overs,,,4,28,55,13.8,196.4,25,,,3,52,5,9.23,10.4,42.3
+Yash Kadam,India,30,0,All-Rounder,26,Left,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,8,120,178,44.5,148.3,15.8,,182.4,8,180,13,7.97,13.8,28.9
+Anshuman Hooda,India,30,0,Bowler,25,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Arbind Rai,India,30,0,Bowler,25,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Atif Mushtaq,India,30,0,Bowler,23,Left,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Ishant Bhardwaj,India,30,0,Bowler,23,Right,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+JJ Basson,South Africa,30,0,Bowler,18,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Rakshan Readdi,India,30,0,Bowler,26,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,15,326,20,8.39,16.3,37.4
+Vidwath Kaverappa,India,30,0,Bowler,27,Right,,Pace,Right-arm,Powerplay,,,,,,,,,,,7,141,12,7.45,11.8,51.1
+Vijay Kumar,India,30,0,Bowler,20,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Blair Tickner,New Zealand,100,1,Bowler,33,Right,,Pace,Right-arm,Death,,,,,,,,,,,19,368,16,9.72,23,31.5
+Jayden Seales,West Indies,150,1,Bowler,25,Left,,Pace,Right-arm,Powerplay,,,,,,,,,,,57,1035,54,9.21,19.2,41.6
+Matthew Potts,England,75,1,Bowler,28,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,97,1936,116,8.88,16.7,36.6
+Reece Topley,England,75,1,Bowler,32,Right,,Pace,Left-arm,Powerplay,,,,,,,,,,,185,3737,215,8.65,17.4,40.8
+Richard Gleeson,England,150,1,Bowler,39,Right,,Pace,Right-arm,Death,,,,,,,,,,,166,3404,208,8.26,16.4,41.9
+Anirudh Singh,India,30,0,Batter,24,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Anmol Sharma,India,30,0,Batter,26,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Matthew de Villiers,South Africa,30,0,Batter,26,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Musaif Ajaz,India,30,0,Batter,24,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Rahul Raj Namala,India,30,0,Batter,26,Right,Middle Order,,,,,,1,7,1,1,14.3,0,,,,,,,,
+Atharva Ankolekar,India,30,0,All-Rounder,26,Left,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,19,78,115,19.2,147.4,16.7,,154.8,19,405,22,7.14,18.4,37.8
+Daksh Kamra,India,30,0,All-Rounder,23,Right,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,0,0,,,,,,,0,0,,,,
+Dev Lakra,India,30,0,All-Rounder,23,Right,Middle Order,Pace,Right-arm,Middle overs,,,4,1,1,1,100,0,,,0,0,,,,
+Eden Apple Tom,India,30,0,All-Rounder,21,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Jordan Thompson,England,50,0,All-Rounder,30,Left,Finisher,Pace,Right-arm,Death,,,147,950,1463,17.2,154,19.1,148.6,163.1,138,2463,149,9.51,16.5,30
+Madhav Singh Pathania,India,30,0,All-Rounder,26,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,0,0,,,,,,,0,0,,,,
+Sairaj Patil,India,30,0,All-Rounder,30,Right,Finisher,Pace,Right-arm,Death,,,11,87,137,34.2,157.5,21.8,,192.7,9,132,12,10.27,11,30.3
+Swapnil Singh,India,30,0,All-Rounder,35,Right,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,51,477,585,22.5,122.6,13.6,,137.9,47,856,39,7.24,21.9,36
+Divansh Rawat,India,50,0,Bowler,21,Right,Middle Order,Pace,Right-arm,Middle overs,,,65,,1177,23.7,126.5,16.1,112,165.3,0,0,,,,
+Ganesh Suthar,India,30,0,Bowler,23,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Jitender Rana,India,30,0,Bowler,28,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,4,54,3,9.33,18,35.2
+Lalit Yadav,India,30,0,Bowler,30,Right,Middle Order,Pace,Right-arm,Middle overs,,,75,790,1055,27.1,133.5,18,141.2,163.9,0,0,,,,
+Manit Jasrotia,India,30,0,Bowler,23,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Parush Mandal,India,30,0,Bowler,23,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Dheeraj Kumar,India,30,0,Batter,27,Right,Middle Order,,,,,,8,43,60,10,139.5,18.6,,,,,,,,
+S Sooraj Varma,India,30,0,Batter,24,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Shubham Khajuria,India,30,0,Batter,31,Right,Top Order,,,,,,26,403,519,21.6,128.8,16.4,110.4,,,,,,,
+Sumeir Zaveri,India,30,0,Batter,24,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Yash Bhatia,India,30,0,Batter,21,Right,Middle Order,,,,,,0,0,,,,,,,,,,,,
+Aman Khan,India,30,0,All-Rounder,30,Right,Finisher,Pace,Right-arm,Middle overs,,,29,303,412,19.6,136,18.2,,171.2,14,204,9,8.62,22.7,29.9
+Atit Sheth,India,30,0,All-Rounder,30,Right,Finisher,Pace,Right-arm,Powerplay,,,54,204,274,30.4,134.3,17.2,,153.1,54,1119,73,7.91,15.3,41.7
+Chiragvir Dhindsa,India,30,0,All-Rounder,25,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,7,35,41,8.2,117.1,14.3,,,7,144,6,5.5,24,42.4
+Hrithik Shokeen,India,30,0,All-Rounder,26,Right,Finisher,Spin,Right-arm,Middle overs,Finger-spin,Off-break,15,65,66,22,101.5,13.8,,,15,222,8,9.08,27.8,40.1
+Mayank Rawat,India,30,0,All-Rounder,27,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,5,35,38,19,108.6,11.4,,,3,48,3,9.25,16,41.7
+Praveen Dubey,India,30,0,All-Rounder,33,Right,Finisher,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,33,195,221,15.8,113.3,14.4,,133.3,26,411,19,7.55,21.6,33.6
+Tanush Kotian,India,30,0,All-Rounder,28,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,17,70,75,25,107.1,12.9,,168,15,289,18,6.15,16.1,43.9
+Yuvraj Chaudhary,India,30,0,All-Rounder,25,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,6,101,145,29,143.6,17.8,123.5,,4,72,2,10,36,26.4
+Ajay Yadav,India,30,0,Bowler,26,Left,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Gideon Peters,South Africa,30,0,Bowler,27,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,10,199,13,8.56,15.3,42.2
+Harsh Tanna,India,30,0,Bowler,28,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Irfan Umair,India,30,0,Bowler,30,Left,,Pace,Left-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Sayed Irfan Aftab,India,30,0,Bowler,23,Right,,Pace,Right-arm,Middle overs,,,,,,,,,,,0,0,,,,
+Sunil Kumar,India,30,0,Bowler,29,Right,,Pace,Left-arm,Powerplay,,,,,,,,,,,7,162,4,8.63,40.5,32.1
+Divyansh Joshi,India,30,0,All-Rounder,25,Right,Top Order,Pace,Right-arm,Middle overs,,,8,87,124,17.7,142.5,23,109.7,,2,13,0,18.92,,7.7
+Kartik Siddhu,India,30,0,All-Rounder,21,Right,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,0,0,,,,,,,0,0,,,,
+R Rajkumar,India,30,0,All-Rounder,33,Right,Finisher,Pace,Right-arm,Middle overs,,,7,66,109,15.6,165.2,27.3,,197.1,4,72,5,9.42,14.4,22.2
+Rajandeep Singh,India,30,0,All-Rounder,24,Right,Middle Order,Pace,Right-arm,Middle overs,,,6,38,29,7.2,76.3,7.9,,,4,57,2,9.47,28.5,28.1
+Sammar Gajjar,India,30,0,All-Rounder,23,Left,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,8,66,80,11.4,121.2,13.6,,163,8,89,1,8.29,89,29.2
+Shubhang Hegde,India,30,0,All-Rounder,25,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,3,1,0,0,0,0,,,3,60,1,7.9,60,31.7
+Vanshaj Sharma,India,30,0,All-Rounder,23,Left,Middle Order,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,4,10,5,5,50,0,,,4,96,6,7.56,16,35.4
+Yash Dabas,India,30,0,All-Rounder,22,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Amshi de Silva,USA,40,1,All-Rounder,25,Right,Middle Order,Pace,Right-arm,Middle overs,,,15,15,23,4.6,153.3,26.7,,,15,307,18,9.38,17.1,36.5
+Aryan Pandey,India,30,0,All-Rounder,22,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Ashwanth Valthapa,India,30,0,All-Rounder,25,Left,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,0,0,,,,,,,0,0,,,,
+Harsh Tyagi,India,30,0,All-Rounder,26,Left,Finisher,Spin,Left-arm,Middle overs,Finger-spin,Left-arm orthodox,31,207,276,30.7,133.3,16.9,,146.3,30,565,18,7,31.4,35
+Luckyraj Vaghela,India,30,0,All-Rounder,24,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Mopada Ravikiran,India,30,0,All-Rounder,24,Right,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,0,0,,,,,,,0,0,,,,
+Rohit Kumar,India,30,0,All-Rounder,25,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Yash Rathod,India,30,0,All-Rounder,26,Left,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,2,56,75,37.5,133.9,16.1,,175,0,0,,,,
+Ankit Dabas,India,30,0,All-Rounder,34,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,0,0,,,,,,,0,0,,,,
+Irfan ul-Haq,India,30,0,All-Rounder,30,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Jitender Pal,India,30,0,All-Rounder,26,Right,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,0,0,,,,,,,0,0,,,,
+Jonty Sidhu,India,30,0,All-Rounder,29,Left,Middle Order,Spin,Right-arm,Middle overs,Finger-spin,Off-break,1,12,21,21,175,25,,,1,12,2,3.5,6,75
+Pavan Shankar,India,30,0,All-Rounder,27,Right,Middle Order,Spin,Right-arm,Middle overs,Wrist-spin,Leg-break,0,0,,,,,,,0,0,,,,
+Rohan Rana,India,30,0,All-Rounder,24,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
+Siddhant Bansal,India,30,0,All-Rounder,27,Right,Middle Order,Spin,Left-arm,Middle overs,Wrist-spin,Left-arm wrist-spin,0,0,,,,,,,0,0,,,,
+Sumit Sharma,India,30,0,All-Rounder,26,Right,Middle Order,Pace,Right-arm,Middle overs,,,0,0,,,,,,,0,0,,,,
