@@ -9,10 +9,7 @@ jobs:
     steps:
       - run: |
           UA='Mozilla/5.0 (compatible; ipl-auction-strategist-feed/1.0)'
-          curl -s -A "$UA" "https://www.cricbuzz.com/cricket-series/ipl-2027/auction" > cb.html
-          curl -s -A "$UA" "https://www.mykhel.com/cricket/ipl-2027-auction-live-updates-indian-premier-league-mini-auction-latest-news-buys-bids-ipl-461931.html" > mk.html
-          echo "== cricbuzz title"; grep -o '<title>[^<]*' cb.html
-          echo "== cricbuzz Hetmyer ctx"; grep -o '.\{300\}Hetmyer.\{300\}' cb.html | head -3
-          echo "== cricbuzz links"; grep -o 'href="/cricket-series/[^"]*auction[^"]*"' cb.html | sort -u | head
-          echo "== mykhel Hetmyer ctx"; grep -o '.\{400\}Hetmyer.\{400\}' mk.html | head -3
-          echo "== mykhel sold ctx"; grep -o '.\{200\}Sold Price.\{300\}' mk.html | head -3
+          curl -s -A "$UA" "https://www.cricbuzz.com/cricket-series/ipl-2027/auction/completed" > c.html
+          curl -s -A "$UA" "https://www.cricbuzz.com/cricket-series/ipl-2027/auction" > a.html
+          wc -c c.html a.html
+          for f in c.html a.html; do echo "=== $f"; grep -o '.\{500\}Shai Hope.\{700\}' $f | head -2; echo; grep -o '.\{300\}Khilan Patel.\{400\}' $f | head -1; echo; grep -o '"[a-zA-Z]*[Pp]rice[a-zA-Z]*"' $f | sort | uniq -c | head; grep -o '\\"[a-zA-Z]*[Pp]rice[a-zA-Z]*\\"' $f | sort | uniq -c | head; done
