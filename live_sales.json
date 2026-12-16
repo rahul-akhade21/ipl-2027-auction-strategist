@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:47:53.367Z",
+ "updatedAt": "2026-12-16T11:48:25.168Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -621,6 +621,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Kwena Maphaka"
+  },
+  {
+   "playerId": "P204",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Aarya Desai"
   }
  ]
 }
