@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:37:39.453Z",
+ "updatedAt": "2026-12-16T09:39:03.287Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -291,6 +291,12 @@
    "teamId": "LSG",
    "priceL": 1975,
    "name": "Siddharth Joon"
+  },
+  {
+   "playerId": "P117",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Bipin Saurabh"
   }
  ]
 }
