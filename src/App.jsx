@@ -1,34 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Target, Layers, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ShoppingCart, ChevronDown } from 'lucide-react';
+import { Activity, Target, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ChevronDown } from 'lucide-react';
 import teamsData from './data/teams_2027.json';
 import poolData from './data/auction_pool_2027.json';
 import venuesData from './data/venues_2027.json';
 import TeamPanel from './components/TeamPanel';
-import Cart from './components/Cart';
+import TeamBuys from './components/TeamBuys';
 import PlayerCard from './components/PlayerCard';
-import ScenarioBuilder from './components/ScenarioBuilder';
 import FilterFields from './components/FilterFields';
 import LiveAuction from './components/LiveAuction';
 import SquadView from './components/SquadView';
 import ComparePanel from './components/ComparePanel';
 import { PlayerSearchBox, PlayerProfile } from './components/PlayerSearch';
 import { emptyFilter, toEngineFilter } from './lib/filters';
-import { computeScarcity, eligiblePool, rankForFilter, canAdd, fmtL, teamState, valuePlayer, rivalBids, backupChain } from './lib/engine';
+import { computeScarcity, eligiblePool, rankForFilter, fmtL, teamState, valuePlayer, rivalBids, backupChain } from './lib/engine';
 import { loadSales, saveSales, applySales, rivalSummary } from './lib/live';
-import { buildRoster, scoreRoster } from './lib/squad';
 import { fetchFeed, newFromFeed } from './lib/feed';
-import { squadDoc } from './lib/reports';
 
 const TEAMS = teamsData.teams;
 const ALL_PLAYERS = poolData.players;
 // Players who opted out are hidden everywhere, but stay findable for the sales log and live feed.
 const POOL = ALL_PLAYERS.filter((p) => !p.withdrawn);
 const WITHDRAWN = ALL_PLAYERS.length - POOL.length;
-const STORAGE_KEY = 'ipl2027-mock-carts-v1';
 const ESTIMATED = POOL.filter((p) => p.statsSource === 'estimated').length;
 const POOL_BY_ID = Object.fromEntries(ALL_PLAYERS.map((p) => [p.id, p]));
 const VENUES = venuesData.venues;
 const UI_KEY = 'ipl2027-ui-v1';
+const NO_CART = [];
 const loadUi = () => {
   try {
     return JSON.parse(localStorage.getItem(UI_KEY) || '{}');
@@ -37,29 +34,15 @@ const loadUi = () => {
   }
 };
 
-function loadCarts() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    // re-hydrate player objects from the current dataset (drops stale ids)
-    const byId = Object.fromEntries(POOL.map((p) => [p.id, p]));
-    return Object.fromEntries(
-      Object.entries(raw).map(([team, items]) => [team, items.filter((i) => byId[i.id]).map((i) => ({ player: byId[i.id], bidL: i.bidL }))]),
-    );
-  } catch {
-    return {};
-  }
-}
-
 export default function App() {
   const [teamId, setTeamId] = useState('GT');
-  const [mode, setMode] = useState('A');
+  const [mode, setMode] = useState('C');
   const [filter, setFilter] = useState({ ...emptyFilter(), role: 'Bowler', bowlType: 'Pace' });
   const [limit, setLimit] = useState(8);
-  const [budgetCapCr, setBudgetCapCr] = useState(0); // 0 = off
-  const [bargainsOnly, setBargainsOnly] = useState(false);
-  const [carts, setCarts] = useState(loadCarts);
   const [toast, setToast] = useState(null);
   const [sales, setSales] = useState(loadSales);
+  const [budgetCapCr, setBudgetCapCr] = useState(0); // 0 = off
+  const [bargainsOnly, setBargainsOnly] = useState(false);
   const [includeUnsold, setIncludeUnsold] = useState(false);
   const [feedOn, setFeedOn] = useState(() => loadUi().feedOn ?? true);
   const [feedInfo, setFeedInfo] = useState({});
@@ -70,7 +53,6 @@ export default function App() {
 
   // Live auction: apply every logged sale to purses, slots and rosters. Everything downstream uses liveTeams.
   const liveTeams = useMemo(() => applySales(TEAMS, sales, POOL_BY_ID), [sales]);
-  const soldSet = useMemo(() => new Set(sales.filter((s) => s.teamId).map((s) => s.playerId)), [sales]);
   const unsoldSet = useMemo(() => {
     const last = {};
     for (const s of sales) last[s.playerId] = s.teamId;
@@ -78,7 +60,7 @@ export default function App() {
   }, [sales]);
 
   const team = useMemo(() => liveTeams.find((t) => t.id === teamId), [liveTeams, teamId]);
-  const cart = useMemo(() => (carts[teamId] || []).filter((c) => !soldSet.has(c.player.id)), [carts, teamId, soldSet]);
+  const cart = NO_CART; // the mock-auction cart was removed; live sales drive everything
   const st = teamState(team, cart);
 
   useEffect(() => saveSales(sales), [sales]);
@@ -96,14 +78,6 @@ export default function App() {
     }
   }, [venueWeight, feedOn]);
 
-  useEffect(() => {
-    const slim = Object.fromEntries(Object.entries(carts).map(([k, v]) => [k, v.map((c) => ({ id: c.player.id, bidL: c.bidL }))]));
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
-    } catch {
-      /* storage unavailable: cart just won't persist */
-    }
-  }, [carts]);
 
   useEffect(() => {
     if (!toast) return;
@@ -113,8 +87,7 @@ export default function App() {
 
   // Players retained/traded by ANY franchise never appear. Players in ANY team's mock cart are also removed.
   // Sold players join their buyer's roster (so they drop out via the retained list); unsold ones are parked unless re-opened.
-  const allCartItems = useMemo(() => Object.values(carts).flat().filter((c) => !soldSet.has(c.player.id)), [carts, soldSet]);
-  const pool = useMemo(() => eligiblePool(POOL, liveTeams, allCartItems).filter((p) => includeUnsold || !unsoldSet.has(p.id)), [liveTeams, allCartItems, unsoldSet, includeUnsold]);
+  const pool = useMemo(() => eligiblePool(POOL, liveTeams, []).filter((p) => includeUnsold || !unsoldSet.has(p.id)), [liveTeams, unsoldSet, includeUnsold]);
   const lotPool = useMemo(() => eligiblePool(POOL, liveTeams, []).filter((p) => includeUnsold || !unsoldSet.has(p.id)), [liveTeams, unsoldSet, includeUnsold]);
   const scarcity = useMemo(() => computeScarcity(pool, liveTeams), [pool, liveTeams]);
   const ctx = useMemo(() => ({ scarcity, cart, venues: VENUES, venueWeight }), [scarcity, cart, venueWeight]);
@@ -172,11 +145,8 @@ export default function App() {
     if (last?.teamId) return { kind: 'sold', text: `Sold to ${last.teamId} for ${fmtL(last.priceL)}`, tone: 'border-pitch/50 text-pitch' };
     if (last) return { kind: includeUnsold ? 'available' : 'unsold', text: includeUnsold ? 'Unsold, back in the pool' : 'Unsold', tone: 'border-amber/50 text-amber' };
     if (TEAMS.some((t) => t.retained.some((r) => r.name.toLowerCase().replace(/[^a-z]/g, '') === p.name.toLowerCase().replace(/[^a-z]/g, '')))) return { kind: 'retained', text: 'Already on a franchise roster', tone: 'border-ink-600 text-slate-400' };
-    const cartTeam = Object.entries(carts).find(([, items]) => items.some((c) => c.player.id === p.id))?.[0];
-    if (cartTeam) return { kind: cartTeam === teamId ? 'available' : 'cart', text: `In ${cartTeam}'s mock cart`, tone: 'border-sky/50 text-sky' };
     return { kind: 'available', text: 'Available', tone: 'border-pitch/50 text-pitch' };
   };
-  const makeSquadDoc = () => squadDoc(team, scoreRoster(buildRoster(team, cart), POOL_BY_ID), cart, venue);
 
   const globalFilter = useMemo(() => {
     const g = {};
@@ -184,34 +154,14 @@ export default function App() {
     if (budgetCapCr > 0) g.budgetCapL = Math.round(budgetCapCr * 100);
     return g;
   }, [bargainsOnly, budgetCapCr]);
+  const budgetMax = Math.max(1, Math.ceil(st.maxSingleBidL / 100));
 
   const results = useMemo(
     () => (mode === 'A' ? rankForFilter(pool, team, ctx, { ...toEngineFilter(filter), ...globalFilter }, limit) : []),
     [mode, pool, team, ctx, filter, globalFilter, limit],
   );
 
-  const setCart = (next) => setCarts((c) => ({ ...c, [teamId]: next }));
-  const addToCart = (v) => {
-    if (cart.some((c) => c.player.id === v.player.id)) return setToast({ tone: 'warn', msg: `${v.player.name} is already in the cart` });
-    const err = canAdd(team, cart, v.player, v.expectedL);
-    if (err) return setToast({ tone: 'warn', msg: err });
-    setCart([...cart, { player: v.player, bidL: v.expectedL }]);
-    setToast({ tone: 'ok', msg: `${v.player.name} locked in at ${fmtL(v.expectedL)}` });
-  };
-  const addCombo = (picks) => {
-    let next = [...cart];
-    for (const v of picks) {
-      const err = canAdd(team, next, v.player, v.bidL);
-      if (err) return setToast({ tone: 'warn', msg: `${v.player.name}: ${err}` });
-      next = [...next, { player: v.player, bidL: v.bidL }];
-    }
-    setCart(next);
-    setToast({ tone: 'ok', msg: `${picks.length} players locked into ${team.id}'s cart` });
-  };
-  const removeFromCart = (id) => setCart(cart.filter((c) => c.player.id !== id));
-  const changeBid = (id, bidL) => setCart(cart.map((c) => (c.player.id === id ? { ...c, bidL } : c)));
 
-  const budgetMax = Math.max(1, Math.ceil(st.maxSingleBidL / 100));
 
   return (
     <div className="mx-auto max-w-[1600px] px-3 pb-16 pt-4 sm:px-5 sm:pt-5 lg:px-6">
@@ -269,9 +219,6 @@ export default function App() {
             <span className="stat text-pitch">{fmtL(st.purseL)}</span>
             <span className="text-slate-400">· {st.slotsLeft} slots · {st.ovsLeft} OS</span>
           </span>
-          <a href="#cart" className="flex shrink-0 items-center gap-1 rounded-lg border border-ink-600 px-2 py-1 text-slate-200">
-            <ShoppingCart size={13} /> {cart.length}
-          </a>
         </div>
       </div>
 
@@ -316,10 +263,9 @@ export default function App() {
 
         {/* Main column */}
         <main className="min-w-0 space-y-4 [grid-area:main] sm:space-y-5">
-          <div className="panel grid grid-cols-2 gap-1 p-1 sm:grid-cols-4">
+          <div className="panel grid grid-cols-3 gap-1 p-1">
             {[
               ['A', Target, 'Role Deep-Dive'],
-              ['B', Layers, 'Scenarios'],
               ['C', Radio, `Live Auction${sales.length ? ` (${sales.length})` : ''}`],
               ['D', Shirt, 'Best XI'],
             ].map(([m, Icon, label]) => (
@@ -347,9 +293,9 @@ export default function App() {
               </section>
 
               {st.slotsLeft === 0 ? (
-                <Empty msg={`${team.id} have no squad slots left in this mock.`} />
+                <Empty msg={`${team.id} have no squad slots left `} />
               ) : results.length === 0 ? (
-                <Empty msg="No affordable players match these filters. Loosen a filter, raise the budget cap, or free up purse in the cart." />
+                <Empty msg="No affordable players match these filters. Loosen a filter or raise the budget cap." />
               ) : (
                 <div className="space-y-3">
                   {results.map((v, i) => (
@@ -357,22 +303,16 @@ export default function App() {
                       key={v.player.id}
                       v={v}
                       rank={i + 1}
-                      onAdd={addToCart}
-                      inCart={cart.some((c) => c.player.id === v.player.id)}
-                      addError={canAdd(team, cart, v.player, v.expectedL)}
                       rivals={rivalSummary(rivalBids(v.player, liveTeams, ctx), team.id)}
                       onCompare={toggleCompare}
                       inCompare={compareIds.includes(v.player.id)}
                       getBackups={getBackups}
-                      onAddBackup={addToCart}
                       onOpen={setProfileId}
                     />
                   ))}
                 </div>
               )}
             </>
-          ) : mode === 'B' ? (
-            <ScenarioBuilder pool={pool} team={team} ctx={ctx} globalFilter={globalFilter} onAddCombo={addCombo} />
           ) : mode === 'C' ? (
             <LiveAuction
               teams={liveTeams}
@@ -403,7 +343,7 @@ export default function App() {
         {/* Right column */}
         <aside id="cart" className="min-w-0 scroll-mt-14 [grid-area:cart]">
           <div className="xl:sticky xl:top-5">
-            <Cart team={team} cart={cart} onRemove={removeFromCart} onBidChange={changeBid} onClear={() => setCart([])} makeDoc={makeSquadDoc} onToast={setToast} />
+            <TeamBuys team={team} />
           </div>
         </aside>
       </div>
@@ -418,7 +358,6 @@ export default function App() {
           ctx={ctx}
           status={profileStatus(POOL_BY_ID[profileId])}
           onClose={() => setProfileId(null)}
-          onAdd={addToCart}
           onCompare={toggleCompare}
           inCompare={compareIds.includes(profileId)}
           onOpen={setProfileId}

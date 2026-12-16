@@ -114,11 +114,8 @@ const AUDIT = () => {
       if (team === 'MI') { await pg.click('button:has-text("Squad so far")'); }
       await check(`${team}-A`);
     }
-    // add two players to cart
-    await pg.click('article button.btn-primary >> nth=0'); await pg.click('article button.btn-primary >> nth=1').catch(() => {});
     await pg.click('button:has-text("Backup chain") >> nth=0');
-    await check('A-cart-backups');
-    await pg.click('button:has-text("Scenarios")'); await check('B');
+    await check('A-backups');
     await pg.click('button:has-text("Live Auction")');
     const first = await pg.$eval('#lot-players option', (o) => o.value);
     await pg.fill('input[list=lot-players]', first); await pg.selectOption('select:near(:text("Bought by"))', 'MI');
