@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:54:41.700Z",
+ "updatedAt": "2026-12-16T12:00:50.122Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -687,6 +687,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Hasan Mahmud"
+  },
+  {
+   "playerId": "P286",
+   "teamId": "RR",
+   "priceL": 1500,
+   "name": "Nahid Rana"
   }
  ]
 }
