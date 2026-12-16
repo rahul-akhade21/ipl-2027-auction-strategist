@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:22:20.714Z",
+ "updatedAt": "2026-12-16T06:23:17.519Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -68,6 +68,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Rachin Ravindra"
+  },
+  {
+   "playerId": "P043",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Duan Jansen"
   }
  ]
 }
