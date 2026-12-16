@@ -1,12 +1,7 @@
 {
- "updatedAt": "2026-12-16T06:26:51.248Z",
- "current": {
-  "name": "Shai Hope",
-  "playerId": "P021",
-  "bidL": 320,
-  "teamId": "DC"
- },
- "status": null,
+ "updatedAt": "2026-12-16T06:28:06.600Z",
+ "current": null,
+ "status": "Between lots",
  "sales": [
   {
    "playerId": "P284",
@@ -91,6 +86,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Connor Esterhuizen"
+  },
+  {
+   "playerId": "P021",
+   "teamId": "SRH",
+   "priceL": 380,
+   "name": "Shai Hope"
   }
  ]
 }
