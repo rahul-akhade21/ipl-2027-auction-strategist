@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:28:06.600Z",
+ "updatedAt": "2026-12-16T06:28:39.481Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -92,6 +92,12 @@
    "teamId": "SRH",
    "priceL": 380,
    "name": "Shai Hope"
+  },
+  {
+   "playerId": "P053",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rahul Tripathi"
   }
  ]
 }
