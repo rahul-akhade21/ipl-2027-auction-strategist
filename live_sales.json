@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:34:53.933Z",
+ "updatedAt": "2026-12-16T11:35:56.259Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -537,6 +537,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Safvan Patel"
+  },
+  {
+   "playerId": "P159",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Vivek Shelar"
   }
  ]
 }
