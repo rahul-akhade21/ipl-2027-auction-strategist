@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:24:51.284Z",
+ "updatedAt": "2026-12-16T10:25:23.023Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -423,6 +423,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Wiaan Mulder"
+  },
+  {
+   "playerId": "P049",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Nikhil Chaudhary"
   }
  ]
 }
