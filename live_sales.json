@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T12:03:26.897Z",
+ "updatedAt": "2026-12-16T12:03:58.740Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -717,6 +717,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Pavan Rathnayake"
+  },
+  {
+   "playerId": "P301",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Towhid Hridoy"
   }
  ]
 }
