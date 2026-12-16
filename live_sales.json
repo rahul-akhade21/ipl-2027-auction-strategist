@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:23:48.738Z",
+ "updatedAt": "2026-12-16T10:24:51.284Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -417,6 +417,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Keemo Paul"
+  },
+  {
+   "playerId": "P016",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Wiaan Mulder"
   }
  ]
 }
