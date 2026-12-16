@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:39:05.723Z",
+ "updatedAt": "2026-12-16T11:40:08.307Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -579,6 +579,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Ottneil Baartman"
+  },
+  {
+   "playerId": "P010",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Will O'Rourke"
   }
  ]
 }
