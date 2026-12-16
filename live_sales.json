@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:46:32.372Z",
+ "updatedAt": "2026-12-16T09:48:04.733Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -321,6 +321,18 @@
    "teamId": "SRH",
    "priceL": 30,
    "name": "Abhilash Shetty"
+  },
+  {
+   "playerId": "P129",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Pratyush Kumar"
+  },
+  {
+   "playerId": "P126",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Money Grewal"
   }
  ]
 }
