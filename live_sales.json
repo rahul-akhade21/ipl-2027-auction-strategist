@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:52:05.027Z",
+ "updatedAt": "2026-12-16T11:53:38.088Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -663,6 +663,18 @@
    "teamId": null,
    "priceL": 0,
    "name": "Aman Khan"
+  },
+  {
+   "playerId": "P260",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Divyansh Joshi"
+  },
+  {
+   "playerId": "P274",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Rathod"
   }
  ]
 }
