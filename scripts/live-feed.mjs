@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Automatic live auction feed. Reads ESPNcricinfo's sold and unsold player lists for the IPL 2027
-// auction, matches each player to the auction pool and writes live_sales.json in the format the app
+// Automatic live auction feed. Reads the latest completed lots of the IPL 2027 auction from Cricbuzz's
+// public auction page (or ESPNcricinfo's sold/unsold lists with --source cricinfo, which only works
+// from a home connection), matches each player to the auction pool and writes live_sales.json in the format the app
 // polls ({updatedAt, current, status, sales:[{playerId, teamId|null, priceL, name}]}).
 //
 // Runs without Claude in two ways:
@@ -60,7 +61,8 @@ function matcher(pool, nameMap) {
   // name_map.json maps pool names to Cricsheet short names ("Jakeem Pollard": "JJ Pollard"); use both directions.
   for (const [poolName, alias] of Object.entries(nameMap)) {
     const p = byFull.get(norm(poolName));
-    if (p && typeof alias === 'string') byFull.set(norm(alias), p);
+    const a = typeof alias === 'string' ? alias : alias?.cricsheet;
+    if (p && a) byFull.set(norm(a), p);
   }
   return (pl) => {
     for (const n of [pl.longName, pl.name, pl.mobileName, pl.battingName, pl.fieldingName]) {
@@ -83,7 +85,74 @@ async function nextData(url) {
   return JSON.parse(m[1]).props.appPageProps.data;
 }
 
-async function scrape(match) {
+// Cricbuzz's public "Completed" auction page. Its server-rendered payload carries the latest completed lots
+// (sold and unsold, newest first). Polling it every 30 s and merging into the feed keeps every lot.
+const CRICBUZZ = process.env.FEED_CRICBUZZ_URL || 'https://www.cricbuzz.com/cricket-series/ipl-2027/auction/completed';
+
+function rscText(html) {
+  // Next.js streams page data as self.__next_f.push([1,"<json string>"]) chunks.
+  let out = '';
+  const re = /self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g;
+  let m;
+  while ((m = re.exec(html))) { try { out += JSON.parse(m[1]); } catch { /* skip */ } }
+  return out;
+}
+
+function arrayAfter(text, key) {
+  const lists = [];
+  let from = 0;
+  for (;;) {
+    const k = text.indexOf(`"${key}":[`, from);
+    if (k < 0) break;
+    let i = text.indexOf('[', k), depth = 0, inStr = false;
+    const start = i;
+    for (; i < text.length; i++) {
+      const ch = text[i];
+      if (inStr) { if (ch === '\\') i++; else if (ch === '"') inStr = false; continue; }
+      if (ch === '"') inStr = true;
+      else if (ch === '[' || ch === '{') depth++;
+      else if (ch === ']' || ch === '}') { depth--; if (!depth) break; }
+    }
+    try { lists.push(JSON.parse(text.slice(start, i + 1))); } catch { /* skip */ }
+    from = i;
+  }
+  return lists.flat();
+}
+
+const priceToL = (s) => {
+  const m = String(s || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*(cr|l)/i);
+  if (!m) return 0;
+  return Math.round(Number(m[1]) * (m[2].toLowerCase() === 'cr' ? 100 : 1));
+};
+
+async function scrapeCricbuzz(match) {
+  const r = await fetch(CRICBUZZ, { headers: HEADERS, redirect: 'follow' });
+  if (!r.ok) throw new Error(`${CRICBUZZ} -> HTTP ${r.status}`);
+  const players = arrayAfter(rscText(await r.text()), 'playersList');
+  if (!players.length) throw new Error('Cricbuzz page has no players list (layout changed?)');
+  const out = [];
+  const missed = [];
+  const seen = new Set();
+  for (const x of players) {
+    const st = String(x.auctionStatus || '').toLowerCase();
+    if (st !== 'sold' && st !== 'unsold') continue;
+    if (seen.has(x.id)) continue;
+    seen.add(x.id);
+    const p = match({ longName: x.playerName, name: x.playerName });
+    const team = String(x.playsForTeam || '').toUpperCase();
+    if (!p) { missed.push(`${x.playerName} (${st}${team ? ' ' + team : ''})`); continue; }
+    if (st === 'sold') {
+      const priceL = priceToL(x.auctionPrice);
+      if (!TEAMS.includes(team) || !priceL) { missed.push(`${x.playerName} (sold, team/price unreadable)`); continue; }
+      out.push({ playerId: p.id, teamId: team, priceL, name: p.name, order: Number(x.updatedTime) || 0 });
+    } else {
+      out.push({ playerId: p.id, teamId: null, priceL: 0, name: p.name, order: Number(x.updatedTime) || 0 });
+    }
+  }
+  return { sales: out, missed, state: 'LIVE', totals: { listed: players.length } };
+}
+
+async function scrapeCricinfo(match) {
   const [sold, unsold] = await Promise.all([nextData(`${AUCTION}/sold-players`), nextData(`${AUCTION}/unsold-players`)]);
   const out = [];
   const missed = [];
@@ -100,7 +169,7 @@ async function scrape(match) {
     if (out.some((s) => s.playerId === p.id)) continue;
     out.push({ playerId: p.id, teamId: null, priceL: 0, name: p.name, order: x.auctionedOrder ?? 0 });
   }
-  const totals = { sold: sold.content.players.total, unsold: unsold.content.players.total };
+  const totals = { soldInclRetained: sold.content.players.total, unsold: unsold.content.players.total };
   return { sales: out, missed, state: sold.auction?.state || null, totals };
 }
 
@@ -112,14 +181,14 @@ function merge(base, scraped) {
     if (f) { sales.push({ playerId: f.playerId, teamId: f.teamId, priceL: f.priceL, name: f.name }); fresh.delete(s.playerId); }
     else sales.push(s);
   }
-  // New lots go on the end; Cricinfo doesn't give times, so keep its auction order.
+  // New lots go on the end, oldest first (Cricbuzz gives a timestamp; Cricinfo only its auction order).
   for (const f of [...fresh.values()].sort((a, b) => a.order - b.order)) sales.push({ playerId: f.playerId, teamId: f.teamId, priceL: f.priceL, name: f.name });
   const live = scraped.state === 'LIVE';
   return {
     updatedAt: new Date().toISOString(),
     current: null,
-    status: live ? 'Auction underway. Results update automatically from ESPNcricinfo.' : 'Auction finished.',
-    source: 'espncricinfo (auto)',
+    status: live ? `Auction underway. Results update automatically every 30 seconds (${SOURCE === 'cricinfo' ? 'ESPNcricinfo' : 'Cricbuzz'}).` : 'Auction finished.',
+    source: `${SOURCE} (auto)`,
     sales,
   };
 }
@@ -146,13 +215,16 @@ async function loadBase() {
   return { json: r.ok ? await r.json() : { sales: [] } };
 }
 
+const SOURCE = opt('--source') || process.env.FEED_SOURCE || 'cricbuzz';
+const scrape = SOURCE === 'cricinfo' ? scrapeCricinfo : scrapeCricbuzz;
+
 async function once(match) {
   const scraped = await scrape(match);
   const base = await loadBase();
   const next = merge(base.json, scraped);
   const changed = !same(base.json, next);
   const sold = next.sales.filter((s) => s.teamId).length;
-  console.log(`${new Date().toISOString()} cricinfo: ${scraped.totals.sold} sold incl. retained, ${scraped.totals.unsold} unsold; feed: ${next.sales.length} lots (${sold} sold)${changed ? ', changed' : ', no change'}`);
+  console.log(`${new Date().toISOString()} ${SOURCE}: ${JSON.stringify(scraped.totals)}; feed: ${next.sales.length} lots (${sold} sold)${changed ? ', changed' : ', no change'}`);
   if (scraped.missed.length) console.log(`  not in pool: ${scraped.missed.join('; ')}`);
   if (opt('--out')) await writeFile(opt('--out'), JSON.stringify(next, null, 1) + '\n');
   if (flag('--push') && changed) {
