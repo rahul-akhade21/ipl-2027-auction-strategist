@@ -13,12 +13,12 @@
       "id": "CSK",
       "name": "Chennai Super Kings",
       "color": "#F9CD05",
-      "remainingPurseCr": 28.05,
-      "slotsLeft": 6,
-      "overseasSlotsLeft": 2,
-      "squadSize": 18,
-      "overseasInSquad": 6,
-      "notes": "Traded in Livingstone & Edwards (SRH); traded out Khaleel Ahmed & Nathan Ellis. MS Dhoni released (now mentor).",
+      "remainingPurseCr": 34.05,
+      "slotsLeft": 7,
+      "overseasSlotsLeft": 3,
+      "squadSize": 17,
+      "overseasInSquad": 5,
+      "notes": "Traded in Livingstone & Edwards (SRH); traded out Khaleel Ahmed & Nathan Ellis. MS Dhoni released (now mentor). Liam Livingstone retired from the IPL on auction morning (16 Dec): purse Rs 34.05 Cr, 7 slots incl. 3 overseas (Cricinfo).",
       "retained": [
         {
           "name": "Ruturaj Gaikwad",
@@ -115,12 +115,6 @@
           "role": "All-Rounder",
           "overseas": true,
           "bowling": "Pace (Right-arm)"
-        },
-        {
-          "name": "Liam Livingstone",
-          "role": "All-Rounder",
-          "overseas": true,
-          "bowling": "Finger-spin (Off-break)"
         },
         {
           "name": "Jack Edwards",

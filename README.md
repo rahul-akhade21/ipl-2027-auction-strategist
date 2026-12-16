@@ -22,14 +22,15 @@ The sales log is saved to `localStorage`, and live results arrive through `live_
 * **Paste results in bulk.** Copy lines from any live blog or results table (for example
   `Rishabh Pant sold to LSG for ₹27 crore`, `Pant, LSG, 27`, `Rahul Tripathi unsold`) and the app finds the
   player, team and price, shows a preview, and adds them in one go. A new result for a player replaces the old one.
-* **Pool now 299 players, 295 shown.** 17 late additions named by ESPNcricinfo (15 Dec) were added, with real
-  Cricsheet stats for 16 of them (Ajay Kookana has none). Their base prices weren't published, so they are
+* **Pool now 301 players, 297 shown.** 19 late additions named by ESPNcricinfo (15-16 Dec, incl. Tim Robinson and
+  Towhid Hridoy) were added, with real Cricsheet stats for 18 of them (Ajay Kookana has none). Their base prices weren't published, so they are
   estimated (Set 1 ₹2 Cr, other capped ₹1 Cr, uncapped ₹30 L), except Nahid Rana ₹2 Cr and Taskin Ahmed,
   Hasan Mahmud and Shamim Hossain ₹75 L (MyKhel). Roles and ages for the additions are not from the official list.
 * **Opted out, hidden:** Jake Fraser-McGurk, David Wiese, Michael Bracewell and Kusal Mendis carry a
   `withdrawn` note in the pool JSON and don't appear in any list (a sale is still logged if one comes up).
   Daryl Mitchell stays (BCCI: available after 7 May). Late availability shows on the cards of Mitchell,
   Nissanka (2 May), Hasaranga (4 May) and Jacobs (5 May).
+* **Liam Livingstone retired from the IPL** on auction morning: CSK start on ₹34.05 Cr with 7 slots (3 overseas).
 * **Auction-day purses** from MyKhel's table: LSG ₹50.85 Cr (Marsh's ₹3.4 Cr refunded), PBKS ₹24.60 Cr,
   GT ₹9.05 Cr. Total ₹305.30 Cr, 68 slots, 27 overseas.
 * **Leaner app:** the Scenarios tab and the mock-auction cart were removed. The app opens on Live Auction, and the

@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "source": "Player names, sets, countries, base prices, DOB, batting hand and bowling style: official TATA IPL 2027 Auction List (iplt20.com, 3 Dec 2026), all 282 shortlisted players, plus 17 late additions named by ESPNcricinfo on 15 Dec 2026 (base prices estimated until they come up).",
+    "source": "Player names, sets, countries, base prices, DOB, batting hand and bowling style: official TATA IPL 2027 Auction List (iplt20.com, 3 Dec 2026), all 282 shortlisted players, plus 19 late additions named by ESPNcricinfo on 15 Dec 2026 (base prices estimated until they come up).",
     "statsDisclaimer": "Batting and bowling stats are Cricsheet ball-by-ball totals across men's IPL, T20 internationals between Full Members and the T20 leagues BBL, BPL, CPL, Hundred, ILT20, LPL, MLC, Blast, PSL, SA20, SMAT (data to 2026-12-14), pooled per player. Players tagged 'no data' have no ball in any of these sources and are rated as a T20 role average.",
     "auction": {
       "date": "2026-12-16",
       "venue": "ITC Grand Goa",
-      "shortlisted": 299,
+      "shortlisted": 301,
       "slotsAvailable": 66,
       "overseasSlots": 25
     },
@@ -518,8 +518,8 @@
         "source": "cricsheet",
         "competitions": {
           "SA20": 106,
-          "T20I": 77,
           "PSL": 77,
+          "T20I": 77,
           "Blast": 52,
           "MLC": 36
         }
@@ -541,8 +541,8 @@
           "MLC": 78,
           "PSL": 34,
           "Blast": 30,
-          "T20I": 6,
-          "SA20": 6
+          "SA20": 6,
+          "T20I": 6
         }
       },
       "statsSource": "cricsheet",
@@ -3777,8 +3777,8 @@
           "SA20": 102,
           "LPL": 33,
           "ILT20": 31,
-          "IPL": 24,
           "MLC": 24,
+          "IPL": 24,
           "BBL": 9
         }
       },
@@ -7057,8 +7057,8 @@
           "LPL": 516,
           "T20I": 392,
           "ILT20": 184,
-          "PSL": 24,
-          "IPL": 24
+          "IPL": 24,
+          "PSL": 24
         }
       },
       "statsSource": "cricsheet",
@@ -15275,6 +15275,103 @@
       "ageEstimated": true,
       "cricsheetName": null,
       "cricsheetId": null
+    },
+    {
+      "id": "P300",
+      "name": "Tim Robinson",
+      "autoTag": true,
+      "age": 24,
+      "country": "New Zealand",
+      "nationality": "Overseas",
+      "capped": true,
+      "basePriceLakh": 100,
+      "basePriceEstimated": true,
+      "lateAddition": true,
+      "primaryRole": "Batter",
+      "battingHand": "Right",
+      "battingOrder": "Top Order",
+      "bowling": null,
+      "batting": {
+        "matches": 46,
+        "runs": 880,
+        "balls": 653,
+        "average": 23.2,
+        "strikeRate": 134.8,
+        "boundaryPct": 17.3,
+        "powerplaySR": 134.4,
+        "deathSR": 171.1,
+        "recent": {
+          "balls": 473,
+          "strikeRate": 138.7
+        },
+        "source": "cricsheet",
+        "competitions": {
+          "T20I": 486,
+          "CPL": 120,
+          "Blast": 39,
+          "MLC": 8
+        }
+      },
+      "bowlingStats": null,
+      "statsSource": "cricsheet",
+      "auctionSet": "ACC",
+      "auctionSr": 300,
+      "stateAssociation": null,
+      "dob": null,
+      "bowlingStyle": null,
+      "iplCaps": 0,
+      "ipl2026Team": null,
+      "ageEstimated": true,
+      "cricsheetName": "TB Robinson",
+      "cricsheetId": "5d664346"
+    },
+    {
+      "id": "P301",
+      "name": "Towhid Hridoy",
+      "autoTag": true,
+      "age": 26,
+      "country": "Bangladesh",
+      "nationality": "Overseas",
+      "capped": true,
+      "basePriceLakh": 75,
+      "basePriceEstimated": true,
+      "lateAddition": true,
+      "primaryRole": "Batter",
+      "battingHand": "Right",
+      "battingOrder": "Middle Order",
+      "bowling": null,
+      "batting": {
+        "matches": 131,
+        "runs": 3181,
+        "balls": 2383,
+        "average": 30.9,
+        "strikeRate": 133.5,
+        "boundaryPct": 16.2,
+        "powerplaySR": 117.6,
+        "deathSR": 172.7,
+        "recent": {
+          "balls": 1100,
+          "strikeRate": 134.6
+        },
+        "source": "cricsheet",
+        "competitions": {
+          "BPL": 1278,
+          "T20I": 910,
+          "LPL": 195
+        }
+      },
+      "bowlingStats": null,
+      "statsSource": "cricsheet",
+      "auctionSet": "ACC",
+      "auctionSr": 301,
+      "stateAssociation": null,
+      "dob": null,
+      "bowlingStyle": null,
+      "iplCaps": 0,
+      "ipl2026Team": null,
+      "ageEstimated": true,
+      "cricsheetName": "Towhid Hridoy",
+      "cricsheetId": "9e52a414"
     }
   ]
 }

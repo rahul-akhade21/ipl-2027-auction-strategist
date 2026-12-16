@@ -24,6 +24,8 @@ LATE = [
     ("Utkarsh Singh", "India", "All-Rounder", "Right", "RIGHT ARM Off Spin", False, "ACC"),
     ("Abhinav Tejrana", "India", "Batter", "Right", "", False, "ACC"),
     ("Ajay Kookana", "India", "All-Rounder", "Right", "RIGHT ARM Medium Fast", False, "ACC"),
+    ("Tim Robinson", "New Zealand", "Batter", "Right", "", True, "ACC"),
+    ("Towhid Hridoy", "Bangladesh", "Batter", "Right", "", True, "ACC"),
 ]
 from import_shortlist_helpers import bowling_from  # noqa: E402
 
