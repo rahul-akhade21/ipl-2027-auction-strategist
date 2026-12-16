@@ -1,7 +1,12 @@
 {
- "updatedAt": "2026-12-16T06:39:50.421Z",
- "current": null,
- "status": "Set 4 (capped fast bowlers) coming up",
+ "updatedAt": "2026-12-16T06:42:06.105Z",
+ "current": {
+  "name": "Avesh Khan",
+  "playerId": "P024",
+  "bidL": 320,
+  "teamId": "CSK"
+ },
+ "status": null,
  "sales": [
   {
    "playerId": "P284",
