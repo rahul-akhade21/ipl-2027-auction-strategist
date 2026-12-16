@@ -68,6 +68,14 @@ function matcher(pool, nameMap) {
     for (const n of [pl.longName, pl.name, pl.mobileName, pl.battingName, pl.fieldingName]) {
       if (n && byFull.has(norm(n))) return byFull.get(norm(n));
     }
+    // Same words once initials are dropped, or one name's words all inside the other's
+    // ("Manvanth Kumar L" = "Manvanth Kumar", "Arab Gul Momand" = "Arab Gul"); must be unique.
+    const toks = (s) => s.normalize('NFD').toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((t) => t.length > 1);
+    const want = toks(pl.longName || pl.name || '');
+    if (want.length >= 2) {
+      const sub = pool.filter((p) => { const have = toks(p.name); return have.length >= 2 && (have.every((t) => want.includes(t)) || want.every((t) => have.includes(t))); });
+      if (sub.length === 1) return sub[0];
+    }
     // Surname + first initial, only when it picks out exactly one pool player.
     const long = (pl.longName || pl.name || '').trim().split(/\s+/);
     const cands = bySur.get(norm(long[long.length - 1] || '')) || [];
