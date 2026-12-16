@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:48:36.301Z",
+ "updatedAt": "2026-12-16T09:49:38.171Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -339,6 +339,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Satyanarayana Raju"
+  },
+  {
+   "playerId": "P128",
+   "teamId": "KKR",
+   "priceL": 30,
+   "name": "Onkar Tarmale"
   }
  ]
 }
