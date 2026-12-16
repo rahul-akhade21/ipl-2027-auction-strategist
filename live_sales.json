@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:10:26.191Z",
+ "updatedAt": "2026-12-16T10:10:58.142Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -399,6 +399,12 @@
    "teamId": "RCB",
    "priceL": 30,
    "name": "Badal Rawat"
+  },
+  {
+   "playerId": "P097",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Kumar Kartikeya"
   }
  ]
 }
