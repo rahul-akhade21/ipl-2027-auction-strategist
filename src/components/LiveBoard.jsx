@@ -19,7 +19,7 @@ export default function LiveBoard({ sales, poolById, teams, feedInfo, feedOn }) 
           <Radio size={16} className="animate-pulse text-flare" /> Auction board
         </h2>
         <span className="text-[11px] text-slate-500">
-          {feedOn ? (feedInfo?.updatedAt ? `Live from Cricinfo · updated ${time(feedInfo.updatedAt)}` : 'Live feed on · waiting for the first lot') : 'Live feed off'}
+          {feedOn && feedInfo?.updatedAt ? `Live · updated ${time(feedInfo.updatedAt)}` : sales.length ? `Auction underway · ${sales.length} lot${sales.length > 1 ? 's' : ''} logged` : feedOn ? 'Live feed on · waiting for the first lot' : 'Live feed off'}
         </span>
       </div>
 
@@ -35,7 +35,7 @@ export default function LiveBoard({ sales, poolById, teams, feedInfo, feedOn }) 
               {cur.bidL ? <div className="stat mt-1 text-sm text-amber">Bid {fmtL(cur.bidL)}{cur.teamId ? ` · ${cur.teamId}` : ''}</div> : null}
             </>
           ) : (
-            <div className="mt-1 text-sm text-slate-500">{feedInfo?.status || 'Nobody yet. The auction starts at 11:00 AM IST.'}</div>
+            <div className="mt-1 text-sm text-slate-500">{feedInfo?.status || (sales.length ? 'Between lots. The next player shows here when the feed reports one.' : 'Nobody yet. The auction starts at 11:00 AM IST.')}</div>
           )}
         </div>
         <div className="rounded-xl border border-ink-700 bg-ink-950/60 p-3">
