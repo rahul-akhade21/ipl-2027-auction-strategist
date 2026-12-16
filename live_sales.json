@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:25:23.023Z",
+ "updatedAt": "2026-12-16T10:26:25.144Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -429,6 +429,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Nikhil Chaudhary"
+  },
+  {
+   "playerId": "P070",
+   "teamId": null,
+   "priceL": 0,
+   "name": "James Coles"
   }
  ]
 }
