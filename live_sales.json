@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:44:45.602Z",
+ "updatedAt": "2026-12-16T11:45:17.020Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -591,6 +591,12 @@
    "teamId": "DC",
    "priceL": 520,
    "name": "Paul Walter"
+  },
+  {
+   "playerId": "P172",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Rahul Kumar"
   }
  ]
 }
