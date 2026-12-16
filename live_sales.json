@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:35:56.259Z",
+ "updatedAt": "2026-12-16T11:36:27.923Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -543,6 +543,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Vivek Shelar"
+  },
+  {
+   "playerId": "P161",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Jhathavedh Subramanyan"
   }
  ]
 }
