@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-16T06:44:04.301Z",
+ "updatedAt": "2026-12-16T06:45:08.346Z",
  "current": {
   "name": "Matheesha Pathirana",
   "playerId": "P018",
-  "bidL": null,
+  "bidL": 500,
   "teamId": null
  },
  "status": null,
