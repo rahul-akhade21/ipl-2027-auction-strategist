@@ -1,7 +1,8 @@
 # Live auction feed without Claude: scrapes ESPNcricinfo's sold/unsold lists and commits
 # live_sales.json to the `live-data` branch, which the Netlify app and the hosted app poll.
-# Each run refreshes every 30 s for ~28 minutes; the schedule starts a new run every 15 minutes
-# and the concurrency group queues it behind the running one, so there is always one running.
+# Each run refreshes every 30 s for up to ~5.5 hours, then starts the next run itself, so it keeps
+# going without relying on GitHub's cron (which is often late or skipped). The schedule is only a backup;
+# the concurrency group queues extra runs behind the running one.
 # Stop it from the Actions tab ("Disable workflow") once the auction is over.
 name: Live auction feed
 
@@ -12,7 +13,7 @@ on:
     inputs:
       minutes:
         description: 'How long this run keeps refreshing (minutes)'
-        default: '28'
+        default: '330'
 
 concurrency:
   group: live-feed
@@ -20,11 +21,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,10 +40,15 @@ jobs:
       - name: Refresh live_sales.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MINUTES: ${{ github.event.inputs.minutes || '28' }}
+          MINUTES: ${{ github.event.inputs.minutes || '330' }}
         run: |
           end=$(( $(date +%s) + MINUTES * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             node scripts/live-feed.mjs --push || echo "refresh failed, retrying"
             sleep 30
           done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run live-feed.yml --repo "${{ github.repository }}" --ref main
