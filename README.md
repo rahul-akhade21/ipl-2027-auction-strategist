@@ -36,6 +36,7 @@ and the mock cart is saved to `localStorage`.
 * **Recent form:** a 2025–26 window is shown on cards and gets a 30% weight in the rating when the sample is big enough.
 * **Small samples:** every rate is shrunk toward a T20 role average in proportion to balls faced/bowled, so a
   30-ball cameo at SR 200 doesn't outrank a 2,000-ball career.
+* **Retired players.** Marco Jansen (PBKS) and Mitchell Marsh (LSG) have retired from the IPL and are on no roster. LSG's squad drops to 17 with 4 overseas, opening an 8th slot and a 4th overseas slot. LSG's purse is left at ₹47.45 Cr; add ₹3.4 Cr in `teams_2027.json` if the BCCI refunds Marsh's fee. Duan Jansen in the auction pool is Marco's twin brother and stays.
 * **PBKS purse.** The retention-day purse was ₹18.60 Cr. Punjab Kings asked the BCCI to restore Marco Jansen's
   ₹7 Cr after his IPL retirement; this app uses **₹25.60 Cr** (restoration assumed) and removes Jansen from the
   roster, which frees 1 squad slot and 1 overseas slot. If the BCCI says no, edit `remainingPurseCr` in
@@ -117,6 +118,13 @@ constrained search and returns three complete combos:
 
 Every combo respects the purse, the overseas slots left, the squad slots left, and a ₹30 L reserve for every
 slot the combo does not fill. **Lock combo into cart** adds the whole set.
+
+### Works on any screen
+The layout adapts at four sizes. Phones get one column (team, then the tools, then the cart, then settings), a sticky purse bar with a jump-to-cart button, 2×2 mode tabs, full-width buttons and a collapsed data note. Tablets get the same column order with wider cards. Laptops (1024 px and up) get a sidebar with the team and cart beside the tools. Wide screens (1280 px and up) get three columns with the cart pinned on the right. The compare panel starts collapsed below 1024 px so it never covers the page. The layout grid lives in `src/index.css` (`.layout-grid`).
+
+Fonts (Inter and JetBrains Mono) are bundled with the app via `@fontsource-variable`, so text measures the same on Windows, Mac and phones. Selects draw their own chevron with fixed padding, money values use a non-breaking space so `₹1.2 Cr` never splits, and list rows let names wrap instead of overlapping prices.
+
+**UI audit** (`scripts/ui-audit.cjs`): opens every tab, the cart, compare, search and a player profile at 13 widths (320–1920 px) and reports page scroll, clipped or cut-off text, cut-off select/input text, ellipsis, text escaping its box, money values split over two lines and overlapping text. Run `npm run build && npm run preview`, then in another terminal `npm i -D playwright && npx playwright install chromium && node scripts/ui-audit.cjs`. `FONT=wide` repeats it with wide fallback fonts; `WIDTHS=360,1024` limits widths.
 
 ### Player search and full profiles
 The search box in the header covers all 282 shortlisted players (type any part of a name, Enter opens the top match). Clicking a name on any player card opens the same profile. It shows date of birth, capped/uncapped status, state association, batting hand and order, bowling style, IPL caps, 2026 team, base price and auction set/lot number, plus every batting and bowling stat with the ball count per competition. It also shows live status (available, sold to whom and for how much, unsold, or in a mock cart), the valuation for the selected franchise, who can bid and how high, and a backup chain. Escape closes it.
