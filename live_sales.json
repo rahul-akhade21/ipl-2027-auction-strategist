@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:40:08.307Z",
+ "updatedAt": "2026-12-16T11:44:45.602Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -585,6 +585,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Will O'Rourke"
+  },
+  {
+   "playerId": "P081",
+   "teamId": "DC",
+   "priceL": 520,
+   "name": "Paul Walter"
   }
  ]
 }
