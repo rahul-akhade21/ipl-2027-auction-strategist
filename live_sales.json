@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:20:19.701Z",
+ "updatedAt": "2026-12-16T09:24:25.622Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -279,6 +279,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Mohammed Azharuddeen"
+  },
+  {
+   "playerId": "P122",
+   "teamId": "PBKS",
+   "priceL": 80,
+   "name": "Tejasvi Dahiya"
   }
  ]
 }
