@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:21:47.071Z",
+ "updatedAt": "2026-12-16T06:22:20.714Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -62,6 +62,12 @@
    "teamId": "KKR",
    "priceL": 1400,
    "name": "Ben Stokes"
+  },
+  {
+   "playerId": "P006",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rachin Ravindra"
   }
  ]
 }
