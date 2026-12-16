@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:52:13.513Z",
+ "updatedAt": "2026-12-16T10:05:15.568Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -363,6 +363,18 @@
    "teamId": "LSG",
    "priceL": 30,
    "name": "Raj Limbani"
+  },
+  {
+   "playerId": "P132",
+   "teamId": "SRH",
+   "priceL": 1525,
+   "name": "Bailapudi Yeswanth"
+  },
+  {
+   "playerId": "P135",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Satvik Deswal"
   }
  ]
 }
