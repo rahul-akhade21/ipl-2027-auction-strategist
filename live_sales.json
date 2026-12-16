@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:24:25.622Z",
+ "updatedAt": "2026-12-16T09:37:39.453Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -285,6 +285,12 @@
    "teamId": "PBKS",
    "priceL": 80,
    "name": "Tejasvi Dahiya"
+  },
+  {
+   "playerId": "P121",
+   "teamId": "LSG",
+   "priceL": 1975,
+   "name": "Siddharth Joon"
   }
  ]
 }
