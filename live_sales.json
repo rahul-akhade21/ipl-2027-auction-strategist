@@ -1,7 +1,12 @@
 {
- "updatedAt": "2026-12-16T06:26:38.453Z",
- "current": null,
- "status": "Between lots",
+ "updatedAt": "2026-12-16T06:26:51.248Z",
+ "current": {
+  "name": "Shai Hope",
+  "playerId": "P021",
+  "bidL": 320,
+  "teamId": "DC"
+ },
+ "status": null,
  "sales": [
   {
    "playerId": "P284",
