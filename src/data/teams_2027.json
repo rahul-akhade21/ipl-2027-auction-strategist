@@ -243,12 +243,12 @@
       "id": "GT",
       "name": "Gujarat Titans",
       "color": "#1B2133",
-      "remainingPurseCr": 8.75,
+      "remainingPurseCr": 9.05,
       "slotsLeft": 3,
       "overseasSlotsLeft": 2,
       "squadSize": 22,
       "overseasInSquad": 6,
-      "notes": "Traded in Harshal Patel (SRH). Gurnoor Brar <-> Suryansh Shedge swap pending BCCI approval.",
+      "notes": "Traded in Harshal Patel (SRH). Gurnoor Brar <-> Suryansh Shedge swap pending BCCI approval. Purse Rs 9.05 Cr per auction-day purse table (MyKhel, 16 Dec).",
       "retained": [
         {
           "name": "Shubman Gill",
@@ -503,12 +503,12 @@
       "id": "LSG",
       "name": "Lucknow Super Giants",
       "color": "#0057E2",
-      "remainingPurseCr": 47.45,
+      "remainingPurseCr": 50.85,
       "slotsLeft": 8,
       "overseasSlotsLeft": 4,
       "squadSize": 17,
       "overseasInSquad": 4,
-      "notes": "Traded in Kuldeep Yadav (DC) & Sam Curran (RR); traded out Rishabh Pant, Mohammed Shami, M Siddharth. Released Avesh Khan, Nortje, Hasaranga. Mitchell Marsh removed (retired from IPL, per user, 14 Dec); purse left unchanged until any refund of his Rs 3.4 Cr fee is confirmed.",
+      "notes": "Traded in Kuldeep Yadav (DC) & Sam Curran (RR); traded out Rishabh Pant, Mohammed Shami, M Siddharth. Released Avesh Khan, Nortje, Hasaranga. Mitchell Marsh removed (retired from IPL, per user, 14 Dec); his Rs 3.4 Cr was refunded: auction-day purse Rs 50.85 Cr (MyKhel, 16 Dec).",
       "retained": [
         {
           "name": "Nicholas Pooran",
@@ -727,12 +727,12 @@
       "id": "PBKS",
       "name": "Punjab Kings",
       "color": "#D71920",
-      "remainingPurseCr": 25.6,
+      "remainingPurseCr": 24.6,
       "slotsLeft": 7,
       "overseasSlotsLeft": 3,
       "squadSize": 18,
       "overseasInSquad": 5,
-      "notes": "UNCONFIRMED: Rs 25.60 Cr assumes BCCI restores Marco Jansen's Rs 7 Cr after his IPL retirement (reported retention-day purse Rs 18.60 Cr). Jansen removed from roster, freeing 1 slot + 1 overseas slot. Shedge/Brar swap pending.",
+      "notes": "Auction-day purse Rs 24.60 Cr (MyKhel, 16 Dec); earlier estimate was Rs 25.60 Cr. Jansen removed from roster, freeing 1 slot + 1 overseas slot. Shedge/Brar swap pending.",
       "retained": [
         {
           "name": "Shreyas Iyer",
