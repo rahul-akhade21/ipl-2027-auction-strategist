@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:48:57.970Z",
+ "updatedAt": "2026-12-16T11:50:00.335Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -633,6 +633,12 @@
    "teamId": "DC",
    "priceL": 30,
    "name": "Aryaman Singh"
+  },
+  {
+   "playerId": "P219",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Kadam"
   }
  ]
 }
