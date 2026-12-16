@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:33:51.616Z",
+ "updatedAt": "2026-12-16T11:34:53.933Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -525,6 +525,18 @@
    "teamId": "CSK",
    "priceL": 520,
    "name": "Samant Jakhar"
+  },
+  {
+   "playerId": "P155",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Harsh Raj"
+  },
+  {
+   "playerId": "P158",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Safvan Patel"
   }
  ]
 }
