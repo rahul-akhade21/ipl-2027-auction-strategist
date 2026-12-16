@@ -1,7 +1,14 @@
 {
- "updatedAt": "2026-12-16T06:07:19.385Z",
+ "updatedAt": "2026-12-16T06:09:12.450Z",
  "current": null,
+ "status": "Between lots",
  "sales": [
+  {
+   "playerId": "P283",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mayank Agarwal"
+  },
   {
    "playerId": "P284",
    "teamId": null,
