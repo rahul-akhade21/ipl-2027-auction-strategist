@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T12:01:52.750Z",
+ "updatedAt": "2026-12-16T12:02:24.740Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -705,6 +705,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Utkarsh Singh"
+  },
+  {
+   "playerId": "P292",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Jordan Hermann"
   }
  ]
 }
