@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T08:49:17.643Z",
+ "updatedAt": "2026-12-16T09:19:48.030Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -267,6 +267,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Khilan Patel"
+  },
+  {
+   "playerId": "P119",
+   "teamId": "SRH",
+   "priceL": 320,
+   "name": "Ravi Singh"
   }
  ]
 }
