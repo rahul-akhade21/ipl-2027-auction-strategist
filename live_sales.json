@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:53:38.088Z",
+ "updatedAt": "2026-12-16T11:54:09.988Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -675,6 +675,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Yash Rathod"
+  },
+  {
+   "playerId": "P289",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shamim Hossain"
   }
  ]
 }
