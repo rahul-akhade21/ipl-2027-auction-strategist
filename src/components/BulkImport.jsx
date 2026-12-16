@@ -22,7 +22,7 @@ export default function BulkImport({ allPool, sales, onBulk, feedOn, setFeedOn, 
         <h2 className="flex items-center gap-2 text-sm font-bold text-white">
           <ClipboardPaste size={16} className="text-pitch" /> Paste results in bulk
         </h2>
-        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-400" title="Checks the published results file every minute and adds new lots">
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-400" title="Checks the published results file every 30 seconds and adds new lots">
           <input type="checkbox" className="accent-[#22e39a]" checked={feedOn} onChange={(e) => setFeedOn(e.target.checked)} />
           <Rss size={14} className={feedOn && !feedInfo.error ? 'text-pitch' : 'text-slate-500'} />
           Live feed

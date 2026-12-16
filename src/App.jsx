@@ -123,7 +123,7 @@ export default function App() {
       }
     };
     tick();
-    const t = setInterval(tick, 60000);
+    const t = setInterval(tick, 30000);
     return () => { stop = true; clearInterval(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [feedOn]);
