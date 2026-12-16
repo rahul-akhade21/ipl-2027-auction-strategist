@@ -30,7 +30,8 @@
       "recentFrom": "2025-01-01"
     },
     "statsAsOf": "2026-12-14",
-    "lateAdditions": "17 late additions named by ESPNcricinfo (15 Dec 2026). Base prices not published: estimated (Set 1 200 L, capped 100 L, uncapped 30 L) and replaced as they come up."
+    "lateAdditions": "17 late additions named by ESPNcricinfo (15 Dec 2026). Base prices not published: estimated (Set 1 200 L, capped 100 L, uncapped 30 L) and replaced as they come up.",
+    "withdrawn": "Players who opted out (16 Dec) are kept in the data with a \"withdrawn\" note but hidden from every list; a sale is still logged if one comes up."
   },
   "players": [
     {
@@ -76,7 +77,8 @@
       "dob": "2002-05-06",
       "bowlingStyle": "Right Arm Medium Fast",
       "iplCaps": 0,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "availability": "Available after 5 May (BCCI via MyKhel)"
     },
     {
       "id": "P007",
@@ -123,7 +125,8 @@
       "dob": "1991-05-20",
       "bowlingStyle": "Right Arm Medium Fast",
       "iplCaps": 15,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "availability": "Available after 7 May (BCCI via MyKhel)"
     },
     {
       "id": "P012",
@@ -169,7 +172,8 @@
       "dob": "2002-04-11",
       "bowlingStyle": null,
       "iplCaps": 15,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "withdrawn": "Pulled out to sign with Multan Sultans (PSL) - Cricinfo"
     },
     {
       "id": "P051",
@@ -257,7 +261,8 @@
       "dob": "1998-05-18",
       "bowlingStyle": null,
       "iplCaps": 10,
-      "ipl2026Team": "DC"
+      "ipl2026Team": "DC",
+      "availability": "Available after 2 May (BCCI via MyKhel)"
     },
     {
       "id": "P020",
@@ -893,7 +898,8 @@
       "dob": "1997-07-29",
       "bowlingStyle": "Right Arm Leg Spin",
       "iplCaps": 37,
-      "ipl2026Team": "LSG"
+      "ipl2026Team": "LSG",
+      "availability": "Available after 4 May (BCCI via MyKhel)"
     },
     {
       "id": "P061",
@@ -985,7 +991,8 @@
       "dob": "1995-02-02",
       "bowlingStyle": null,
       "iplCaps": 1,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "withdrawn": "Quit the auction for a Peshawar Zalmi deal (may re-enter; available after 2 May) - Cricinfo"
     },
     {
       "id": "P053",
@@ -3884,7 +3891,8 @@
       "dob": "1991-02-14",
       "bowlingStyle": "Right Arm Off Spin",
       "iplCaps": 5,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "withdrawn": "Pulled out after signing with Peshawar Zalmi (PSL) - MyKhel; Cricinfo unsure"
     },
     {
       "id": "P049",
@@ -6614,7 +6622,8 @@
       "dob": "1985-05-18",
       "bowlingStyle": "Right Arm Medium Fast",
       "iplCaps": 19,
-      "ipl2026Team": null
+      "ipl2026Team": null,
+      "withdrawn": "Pulled out of the auction - MyKhel, 16 Dec"
     },
     {
       "id": "P033",

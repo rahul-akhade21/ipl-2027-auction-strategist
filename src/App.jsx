@@ -20,10 +20,13 @@ import { fetchFeed, newFromFeed } from './lib/feed';
 import { squadDoc } from './lib/reports';
 
 const TEAMS = teamsData.teams;
-const POOL = poolData.players;
+const ALL_PLAYERS = poolData.players;
+// Players who opted out are hidden everywhere, but stay findable for the sales log and live feed.
+const POOL = ALL_PLAYERS.filter((p) => !p.withdrawn);
+const WITHDRAWN = ALL_PLAYERS.length - POOL.length;
 const STORAGE_KEY = 'ipl2027-mock-carts-v1';
 const ESTIMATED = POOL.filter((p) => p.statsSource === 'estimated').length;
-const POOL_BY_ID = Object.fromEntries(POOL.map((p) => [p.id, p]));
+const POOL_BY_ID = Object.fromEntries(ALL_PLAYERS.map((p) => [p.id, p]));
 const VENUES = venuesData.venues;
 const UI_KEY = 'ipl2027-ui-v1';
 const loadUi = () => {
@@ -252,7 +255,7 @@ export default function App() {
         ) : (
         <span>
           Rosters, purses and base prices reflect published Dec 2026 reports. Stats are real men's ball-by-ball numbers from Cricsheet (to Dec 2026), pooled across IPL, Full-Member T20Is, SMAT and the BBL, CPL, SA20, Hundred, ILT20, MLC, Blast, PSL, BPL and LPL. Hover a card's source tag for the per-league split.{' '}
-          All {POOL.length} shortlisted players are included. <b>{ESTIMATED} have no match in any of these sources</b> and are rated as a T20 role average, tagged on each card. Rates from small samples are shrunk toward a T20 average before ranking.
+          {POOL.length} players are in the pool{WITHDRAWN ? ` (${WITHDRAWN} who opted out are hidden)` : ''}. <b>{ESTIMATED} have no match in any of these sources</b> and are rated as a T20 role average, tagged on each card. Rates from small samples are shrunk toward a T20 average before ranking.
         </span>
         )}
       </div>
@@ -381,7 +384,7 @@ export default function App() {
               sales={sales}
               onSell={logSale}
               onBulk={addLots}
-              allPool={POOL}
+              allPool={ALL_PLAYERS}
               feedOn={feedOn}
               setFeedOn={setFeedOn}
               feedInfo={feedInfo}

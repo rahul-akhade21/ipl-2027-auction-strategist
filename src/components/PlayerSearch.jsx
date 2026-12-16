@@ -80,6 +80,7 @@ export function PlayerProfile({ player: p, team, teams, pool, cart, ctx, status,
           <div className="min-w-0">
             <h2 className="text-lg font-black text-white sm:text-xl">{p.name} {p.nationality === 'Overseas' && <span className="text-sky">✈</span>}</h2>
             <div className="mt-1 text-sm text-slate-400">{p.primaryRole} · {p.country} · age {p.age}{p.cricsheetName && p.cricsheetName !== p.name ? ` · Cricsheet: ${p.cricsheetName}` : ''}</div>
+            {(p.availability || p.withdrawn) && <div className="mt-1 text-xs text-amber">{p.withdrawn ? `Opted out: ${p.withdrawn}` : p.availability}</div>}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {roleTags(p).map((t) => <span key={t} className="chip border-ink-600 bg-ink-850 text-slate-300">{t}</span>)}
               <span className={`chip ${status.tone}`}>{status.text}</span>

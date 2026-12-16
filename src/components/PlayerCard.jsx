@@ -123,7 +123,7 @@ export default function PlayerCard({ v, rank, onAdd, inCart, addError, rivals, o
               )}
             </div>
             <div className="mt-1 text-xs text-slate-400">
-              Age {p.age} · {p.country} · {p.primaryRole}
+              Age {p.age} · {p.country} · {p.primaryRole}{p.availability ? <span className="text-amber"> · {p.availability}</span> : null}
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {roleTags(p).map((t) => (
