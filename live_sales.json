@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:48:25.168Z",
+ "updatedAt": "2026-12-16T11:48:57.970Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -627,6 +627,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Aarya Desai"
+  },
+  {
+   "playerId": "P214",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Aryaman Singh"
   }
  ]
 }
