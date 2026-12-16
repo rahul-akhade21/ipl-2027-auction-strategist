@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:45:17.020Z",
+ "updatedAt": "2026-12-16T11:45:48.757Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -597,6 +597,12 @@
    "teamId": "MI",
    "priceL": 30,
    "name": "Rahul Kumar"
+  },
+  {
+   "playerId": "P173",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Arjun Rajput"
   }
  ]
 }
