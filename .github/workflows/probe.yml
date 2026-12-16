@@ -1,0 +1,17 @@
+name: Probe feed
+on:
+  push:
+    branches: [claude/project-thread-yds4qq]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          UA='Mozilla/5.0 (compatible; ipl-auction-strategist-feed/1.0)'
+          curl -sL -A "$UA" -o cb.html https://www.cricbuzz.com/cricket-series/ipl-2027/auction
+          curl -sL -A "$UA" -o ipl.html https://www.iplt20.com/auction/2027
+          echo "== cb keys"; grep -o '\\"[a-zA-Z]*\(Bid\|bid\|Live\|live\|current\|Current\|ongoing\|Ongoing\)[a-zA-Z]*\\":' cb.html | sort | uniq -c | head -30
+          echo "== cb ctx"; grep -o '.\{200\}\(currentBid\|liveAuction\|livePlayer\|currentPlayer\|ongoingPlayer\|biddingTeam\|currentBidTeam\).\{500\}' cb.html | head -3
+          echo "== cb text"; sed 's/<[^>]*>/ /g' cb.html | tr -s ' \n' | grep -o '.\{0,100\}\(Current Bid\|Current bid\|On the block\|Up next\|Bidding\|LIVE\).\{0,200\}' | head -6
+          echo "== ipl text"; sed 's/<[^>]*>/ /g' ipl.html | tr -s ' \n' | grep -o '.\{0,100\}\(Current Bid\|Current bid\|Bidding\|Live Bid\|In the hammer\|Up next\).\{0,200\}' | head -6
