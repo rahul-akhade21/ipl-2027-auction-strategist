@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:28:14.999Z",
+ "updatedAt": "2026-12-16T11:33:51.616Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -507,6 +507,24 @@
    "teamId": "GT",
    "priceL": 30,
    "name": "Md Kounain Quraishi"
+  },
+  {
+   "playerId": "P149",
+   "teamId": "KKR",
+   "priceL": 30,
+   "name": "Yudhvir Singh"
+  },
+  {
+   "playerId": "P151",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Harvik Desai"
+  },
+  {
+   "playerId": "P147",
+   "teamId": "CSK",
+   "priceL": 520,
+   "name": "Samant Jakhar"
   }
  ]
 }
