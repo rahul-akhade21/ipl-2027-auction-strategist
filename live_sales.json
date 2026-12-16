@@ -1,7 +1,12 @@
 {
- "updatedAt": "2026-12-16T06:13:49.688Z",
- "current": null,
- "status": "Between lots",
+ "updatedAt": "2026-12-16T06:15:31.929Z",
+ "current": {
+  "name": "Nathan Smith",
+  "playerId": "P045",
+  "bidL": 100,
+  "teamId": "CSK"
+ },
+ "status": null,
  "sales": [
   {
    "playerId": "P284",
