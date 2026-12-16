@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:27:27.459Z",
+ "updatedAt": "2026-12-16T10:34:05.411Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -441,6 +441,12 @@
    "teamId": "RCB",
    "priceL": 200,
    "name": "Tom Curran"
+  },
+  {
+   "playerId": "P003",
+   "teamId": "KKR",
+   "priceL": 900,
+   "name": "Dan Lawrence"
   }
  ]
 }
