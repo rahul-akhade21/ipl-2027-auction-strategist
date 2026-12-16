@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:13:08.192Z",
+ "updatedAt": "2026-12-16T06:13:49.688Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -44,6 +44,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Deepak Hooda"
+  },
+  {
+   "playerId": "P067",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shamar Springer"
   }
  ]
 }
