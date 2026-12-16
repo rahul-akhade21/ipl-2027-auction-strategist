@@ -1,7 +1,12 @@
 {
- "updatedAt": "2026-12-16T06:42:18.045Z",
- "current": null,
- "status": "Between lots",
+ "updatedAt": "2026-12-16T06:44:04.301Z",
+ "current": {
+  "name": "Matheesha Pathirana",
+  "playerId": "P018",
+  "bidL": null,
+  "teamId": null
+ },
+ "status": null,
  "sales": [
   {
    "playerId": "P284",
