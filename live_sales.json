@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:38:33.979Z",
+ "updatedAt": "2026-12-16T11:39:05.723Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -573,6 +573,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Blessing Muzarabani"
+  },
+  {
+   "playerId": "P044",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Ottneil Baartman"
   }
  ]
 }
