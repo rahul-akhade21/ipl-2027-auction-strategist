@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T11:36:59.689Z",
+ "updatedAt": "2026-12-16T11:38:02.202Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -555,6 +555,18 @@
    "teamId": null,
    "priceL": 0,
    "name": "Mohit Rathee"
+  },
+  {
+   "playerId": "P164",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rahul Bhutra"
+  },
+  {
+   "playerId": "P062",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Nqobani Mokoena"
   }
  ]
 }
