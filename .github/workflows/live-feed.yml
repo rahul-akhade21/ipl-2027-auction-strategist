@@ -1,0 +1,47 @@
+# Live auction feed without Claude: scrapes ESPNcricinfo's sold/unsold lists and commits
+# live_sales.json to the `live-data` branch, which the Netlify app and the hosted app poll.
+# Each run refreshes every 30 s for ~28 minutes; the schedule starts a new run every 15 minutes
+# and the concurrency group queues it behind the running one, so there is always one running.
+# Stop it from the Actions tab ("Disable workflow") once the auction is over.
+name: Live auction feed
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'How long this run keeps refreshing (minutes)'
+        default: '28'
+
+concurrency:
+  group: live-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts
+            src/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh live_sales.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MINUTES: ${{ github.event.inputs.minutes || '28' }}
+        run: |
+          end=$(( $(date +%s) + MINUTES * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            node scripts/live-feed.mjs --push || echo "refresh failed, retrying"
+            sleep 30
+          done
