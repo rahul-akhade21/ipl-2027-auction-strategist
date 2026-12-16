@@ -1,12 +1,7 @@
 {
- "updatedAt": "2026-12-16T06:11:40.600Z",
- "current": {
-  "name": "Dian Forrester",
-  "playerId": "P060",
-  "bidL": null,
-  "teamId": null
- },
- "status": null,
+ "updatedAt": "2026-12-16T06:13:08.192Z",
+ "current": null,
+ "status": "Between lots",
  "sales": [
   {
    "playerId": "P284",
@@ -37,6 +32,18 @@
    "teamId": null,
    "priceL": 0,
    "name": "Karun Nair"
+  },
+  {
+   "playerId": "P060",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Dian Forrester"
+  },
+  {
+   "playerId": "P052",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Deepak Hooda"
   }
  ]
 }
