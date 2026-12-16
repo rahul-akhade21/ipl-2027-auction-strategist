@@ -1,12 +1,7 @@
 {
- "updatedAt": "2026-12-16T06:57:21.386Z",
- "current": {
-  "name": "Matheesha Pathirana",
-  "playerId": "P018",
-  "bidL": 2400,
-  "teamId": "MI"
- },
- "status": "DC vs MI for Pathirana, MI hold ₹24 Cr",
+ "updatedAt": "2026-12-16T08:31:16.771Z",
+ "current": null,
+ "status": "Between lots",
  "sales": [
   {
    "playerId": "P284",
@@ -109,6 +104,168 @@
    "teamId": "CSK",
    "priceL": 320,
    "name": "Avesh Khan"
+  },
+  {
+   "playerId": "P018",
+   "teamId": "MI",
+   "priceL": 2800,
+   "name": "Matheesha Pathirana"
+  },
+  {
+   "playerId": "P036",
+   "teamId": "DC",
+   "priceL": 100,
+   "name": "Jaydev Unadkat"
+  },
+  {
+   "playerId": "P035",
+   "teamId": "PBKS",
+   "priceL": 320,
+   "name": "Akash Deep"
+  },
+  {
+   "playerId": "P015",
+   "teamId": "GT",
+   "priceL": 320,
+   "name": "Anrich Nortje"
+  },
+  {
+   "playerId": "P005",
+   "teamId": "PBKS",
+   "priceL": 520,
+   "name": "Trent Boult"
+  },
+  {
+   "playerId": "P025",
+   "teamId": "LSG",
+   "priceL": 400,
+   "name": "Deepak Chahar"
+  },
+  {
+   "playerId": "P037",
+   "teamId": "CSK",
+   "priceL": 320,
+   "name": "Tushar Deshpande"
+  },
+  {
+   "playerId": "P040",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Maheesh Theekshana"
+  },
+  {
+   "playerId": "P075",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Arab Gul"
+  },
+  {
+   "playerId": "P022",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mujeeb Ur Rahman"
+  },
+  {
+   "playerId": "P026",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Allah Mohammad Ghazanfar"
+  },
+  {
+   "playerId": "P110",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Pukhraj Mann"
+  },
+  {
+   "playerId": "P077",
+   "teamId": "CSK",
+   "priceL": 50,
+   "name": "Nitish Rana"
+  },
+  {
+   "playerId": "P111",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Sahil Parakh"
+  },
+  {
+   "playerId": "P092",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Dhull"
+  },
+  {
+   "playerId": "P093",
+   "teamId": "LSG",
+   "priceL": 640,
+   "name": "Uday Saharan"
+  },
+  {
+   "playerId": "P091",
+   "teamId": "RCB",
+   "priceL": 160,
+   "name": "Shahrukh Khan"
+  },
+  {
+   "playerId": "P083",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mahipal Lomror"
+  },
+  {
+   "playerId": "P109",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Himmat Singh"
+  },
+  {
+   "playerId": "P094",
+   "teamId": "KKR",
+   "priceL": 600,
+   "name": "Nehal Wadhera"
+  },
+  {
+   "playerId": "P114",
+   "teamId": null,
+   "priceL": 0,
+   "name": "M Hemanth Reddy"
+  },
+  {
+   "playerId": "P088",
+   "teamId": "CSK",
+   "priceL": 30,
+   "name": "Prashant Veer"
+  },
+  {
+   "playerId": "P113",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Krish Bhagat"
+  },
+  {
+   "playerId": "P089",
+   "teamId": "RR",
+   "priceL": 260,
+   "name": "Vikalp Tiwari"
+  },
+  {
+   "playerId": "P116",
+   "teamId": "DC",
+   "priceL": 100,
+   "name": "Sukhdeep Singh Bajwa"
+  },
+  {
+   "playerId": "P115",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Manvanth Kumar"
+  },
+  {
+   "playerId": "P112",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Khilan Patel"
   }
  ]
 }
