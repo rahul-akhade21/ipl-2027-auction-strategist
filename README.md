@@ -16,8 +16,9 @@ The sales log is saved to `localStorage`, and live results arrive through `live_
   source shows it), the last player sold, and a **Sold so far** table (player, team, price, base price).
 * **Live feed.** The page checks `live_sales.json` (next to `index.html`) every 60 seconds and adds any new
   lot, so purses and rankings move without a reload. During the auction the file is refreshed from the
-  ESPNcricinfo and MyKhel live pages every few minutes and committed here, which redeploys Netlify. Expect a
-  lag of a few minutes. The **Live feed** switch in the paste panel turns it off.
+  ESPNcricinfo and MyKhel live pages every few minutes. On Netlify the app reads it from this repo's
+  **`live-data` branch** (raw.githubusercontent.com, cached up to 5 minutes), so live results never trigger a
+  Netlify build; `netlify.toml` also skips builds for any branch other than `main`. Expect a lag of a few minutes. The **Live feed** switch in the paste panel turns it off.
 * **Paste results in bulk.** Copy lines from any live blog or results table (for example
   `Rishabh Pant sold to LSG for ₹27 crore`, `Pant, LSG, 27`, `Rahul Tripathi unsold`) and the app finds the
   player, team and price, shows a preview, and adds them in one go. A new result for a player replaces the old one.

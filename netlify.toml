@@ -1,0 +1,4 @@
+# Build only the production branch. Live auction results are pushed to the `live-data` branch,
+# which the app reads straight from GitHub, so they must never trigger a (credit-using) build.
+[build]
+  ignore = "test \"$BRANCH\" != \"main\""

@@ -1,6 +1,10 @@
 // Published live feed: live_sales.json sits next to index.html and is republished during the auction.
 // The app polls it and merges any lot it hasn't logged yet, so the hosted page updates without a reload.
-export const FEED_URL = './live_sales.json';
+// On Netlify the file is read from the repo's `live-data` branch instead, so results can be pushed
+// without a new deploy (Netlify only builds `main`). raw.githubusercontent.com caches for up to 5 minutes.
+export const LOCAL_FEED_URL = './live_sales.json';
+export const REMOTE_FEED_URL = 'https://raw.githubusercontent.com/rahul-akhade21/ipl-2027-auction-strategist/live-data/live_sales.json';
+export const FEED_URL = typeof location !== 'undefined' && /netlify\.app$/.test(location.hostname) ? REMOTE_FEED_URL : LOCAL_FEED_URL;
 
 export async function fetchFeed() {
   const r = await fetch(`${FEED_URL}?t=${Date.now()}`, { cache: 'no-store' });
