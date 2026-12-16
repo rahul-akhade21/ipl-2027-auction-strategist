@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:08:23.175Z",
+ "updatedAt": "2026-12-16T10:10:26.191Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -393,6 +393,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Shivam Shukla"
+  },
+  {
+   "playerId": "P090",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Badal Rawat"
   }
  ]
 }
