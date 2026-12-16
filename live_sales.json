@@ -1,8 +1,19 @@
 {
- "updatedAt": "2026-12-16T06:09:12.450Z",
- "current": null,
- "status": "Between lots",
+ "updatedAt": "2026-12-16T06:11:40.600Z",
+ "current": {
+  "name": "Dian Forrester",
+  "playerId": "P060",
+  "bidL": null,
+  "teamId": null
+ },
+ "status": null,
  "sales": [
+  {
+   "playerId": "P284",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Devon Conway"
+  },
   {
    "playerId": "P283",
    "teamId": null,
@@ -10,10 +21,22 @@
    "name": "Mayank Agarwal"
   },
   {
-   "playerId": "P284",
+   "playerId": "P020",
+   "teamId": "SRH",
+   "priceL": 200,
+   "name": "Shimron Hetmyer"
+  },
+  {
+   "playerId": "P058",
    "teamId": null,
    "priceL": 0,
-   "name": "Devon Conway"
+   "name": "Sineth Jayawardena"
+  },
+  {
+   "playerId": "P051",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Karun Nair"
   }
  ]
 }
