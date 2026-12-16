@@ -5,9 +5,11 @@ import { salesDoc, toCsv } from '../lib/reports';
 import RivalBids from './RivalBids';
 import RivalTracker from './RivalTracker';
 import ExportButtons from './ExportButtons';
+import BulkImport from './BulkImport';
+import LiveBoard from './LiveBoard';
 
 /** Mode C: log the real auction lot by lot. Everything else in the app re-computes from the sales log. */
-export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx, sales, onSell, onUndo, onReset, includeUnsold, setIncludeUnsold, onCompare, onToast }) {
+export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx, sales, onSell, onBulk, allPool, feedOn, setFeedOn, feedInfo, onUndo, onReset, includeUnsold, setIncludeUnsold, onCompare, onToast }) {
   const [query, setQuery] = useState('');
   const [buyer, setBuyer] = useState('');
   const [priceCr, setPriceCr] = useState('');
@@ -47,6 +49,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
 
   return (
     <div className="space-y-5">
+      <LiveBoard sales={sales} poolById={poolById} teams={teams} feedInfo={feedInfo} feedOn={feedOn} />
+
       <section className="panel p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-sm font-bold text-white">
@@ -128,6 +132,8 @@ export default function LiveAuction({ teams, team, lotPool, pool, poolById, ctx,
           </div>
         )}
       </section>
+
+      <BulkImport allPool={allPool} sales={sales} onBulk={onBulk} feedOn={feedOn} setFeedOn={setFeedOn} feedInfo={feedInfo} />
 
       <RivalTracker teams={teams} currentId={team.id} />
 

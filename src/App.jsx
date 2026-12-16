@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Target, Layers, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ShoppingCart, ChevronDown } from 'lucide-react';
 import teamsData from './data/teams_2027.json';
 import poolData from './data/auction_pool_2027.json';
@@ -16,6 +16,7 @@ import { emptyFilter, toEngineFilter } from './lib/filters';
 import { computeScarcity, eligiblePool, rankForFilter, canAdd, fmtL, teamState, valuePlayer, rivalBids, backupChain } from './lib/engine';
 import { loadSales, saveSales, applySales, rivalSummary } from './lib/live';
 import { buildRoster, scoreRoster } from './lib/squad';
+import { fetchFeed, newFromFeed } from './lib/feed';
 import { squadDoc } from './lib/reports';
 
 const TEAMS = teamsData.teams;
@@ -57,6 +58,8 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [sales, setSales] = useState(loadSales);
   const [includeUnsold, setIncludeUnsold] = useState(false);
+  const [feedOn, setFeedOn] = useState(() => loadUi().feedOn ?? true);
+  const [feedInfo, setFeedInfo] = useState({});
   const [venueWeight, setVenueWeight] = useState(() => loadUi().venueWeight ?? 0.5);
   const [compareIds, setCompareIds] = useState([]);
   const [profileId, setProfileId] = useState(null);
@@ -84,11 +87,11 @@ export default function App() {
   }, [profileId]);
   useEffect(() => {
     try {
-      localStorage.setItem(UI_KEY, JSON.stringify({ venueWeight }));
+      localStorage.setItem(UI_KEY, JSON.stringify({ venueWeight, feedOn }));
     } catch {
       /* ignore */
     }
-  }, [venueWeight]);
+  }, [venueWeight, feedOn]);
 
   useEffect(() => {
     const slim = Object.fromEntries(Object.entries(carts).map(([k, v]) => [k, v.map((c) => ({ id: c.player.id, bidL: c.bidL }))]));
@@ -119,6 +122,35 @@ export default function App() {
     setSales((prev) => [...prev, { ...s, id: `${Date.now()}-${prev.length}`, at: new Date().toISOString() }]);
     setToast({ tone: 'ok', msg: s.teamId ? `${p.name} sold to ${s.teamId} for ${fmtL(s.priceL)}` : `${p.name} unsold` });
   };
+  // Bulk lots (paste import or the published feed). A new outcome for a player replaces any earlier entry for them.
+  const addLots = (lots, quiet = false) => {
+    if (!lots.length) return;
+    const ids = new Set(lots.map((l) => l.playerId));
+    const stamp = Date.now();
+    setSales((prev) => [...prev.filter((s) => !ids.has(s.playerId)), ...lots.map((l, i) => ({ ...l, id: `${stamp}-b${i}`, at: new Date().toISOString() }))]);
+    if (!quiet || lots.length) setToast({ tone: 'ok', msg: `${lots.length} lot${lots.length > 1 ? 's' : ''} added${quiet ? ' from the live feed' : ''}` });
+  };
+  const salesRef = useRef(sales);
+  salesRef.current = sales;
+  useEffect(() => {
+    if (!feedOn) return;
+    let stop = false;
+    const tick = async () => {
+      try {
+        const f = await fetchFeed();
+        if (stop) return;
+        const fresh = newFromFeed(f.sales, salesRef.current, POOL_BY_ID);
+        setFeedInfo({ updatedAt: f.updatedAt, current: f.current, status: f.status, checkedAt: new Date().toISOString(), count: f.sales.length, error: null });
+        if (fresh.length) addLots(fresh, true);
+      } catch (e) {
+        if (!stop) setFeedInfo((x) => ({ ...x, checkedAt: new Date().toISOString(), error: String(e.message || e) }));
+      }
+    };
+    tick();
+    const t = setInterval(tick, 60000);
+    return () => { stop = true; clearInterval(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [feedOn]);
   const undoSale = (id) => setSales((prev) => prev.filter((s) => s.id !== id));
   const toggleCompare = (id) => {
     if (compareIds.includes(id)) return setCompareIds(compareIds.filter((x) => x !== id));
@@ -348,6 +380,11 @@ export default function App() {
               ctx={ctx}
               sales={sales}
               onSell={logSale}
+              onBulk={addLots}
+              allPool={POOL}
+              feedOn={feedOn}
+              setFeedOn={setFeedOn}
+              feedInfo={feedInfo}
               onUndo={undoSale}
               onReset={() => setSales([])}
               includeUnsold={includeUnsold}
