@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T12:00:50.122Z",
+ "updatedAt": "2026-12-16T12:01:52.750Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -693,6 +693,18 @@
    "teamId": "RR",
    "priceL": 1500,
    "name": "Nahid Rana"
+  },
+  {
+   "playerId": "P287",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Taskin Ahmed"
+  },
+  {
+   "playerId": "P297",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Utkarsh Singh"
   }
  ]
 }
