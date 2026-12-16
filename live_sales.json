@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:44:12.759Z",
+ "updatedAt": "2026-12-16T09:46:32.372Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -315,6 +315,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Yash Dalal"
+  },
+  {
+   "playerId": "P124",
+   "teamId": "SRH",
+   "priceL": 30,
+   "name": "Abhilash Shetty"
   }
  ]
 }
