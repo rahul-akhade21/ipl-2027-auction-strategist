@@ -1,12 +1,7 @@
 {
- "updatedAt": "2026-12-16T06:42:06.105Z",
- "current": {
-  "name": "Avesh Khan",
-  "playerId": "P024",
-  "bidL": 320,
-  "teamId": "CSK"
- },
- "status": null,
+ "updatedAt": "2026-12-16T06:42:18.045Z",
+ "current": null,
+ "status": "Between lots",
  "sales": [
   {
    "playerId": "P284",
@@ -103,6 +98,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Rahul Tripathi"
+  },
+  {
+   "playerId": "P024",
+   "teamId": "CSK",
+   "priceL": 320,
+   "name": "Avesh Khan"
   }
  ]
 }
