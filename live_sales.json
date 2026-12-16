@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:07:19.139Z",
+ "updatedAt": "2026-12-16T10:07:51.334Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -381,6 +381,12 @@
    "teamId": "PBKS",
    "priceL": 65,
    "name": "Kartik Chadha"
+  },
+  {
+   "playerId": "P098",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mayank Markande"
   }
  ]
 }
