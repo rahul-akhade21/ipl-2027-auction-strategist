@@ -1,0 +1,17 @@
+name: Probe sources
+on:
+  push:
+    branches: [claude/project-thread-yds4qq]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            "https://www.mykhel.com/cricket/ipl-2027-auction-live-updates-indian-premier-league-mini-auction-latest-news-buys-bids-ipl-461931.html" \
+            "https://www.iplt20.com/auction" \
+            "https://www.cricbuzz.com/cricket-series/ipl-2027/auction" \
+            "https://www.espncricinfo.com/auction/ipl-2027-auction-1565567/sold-players"; do
+            echo "$(curl -s -o /dev/null -w '%{http_code} %{size_download}' -A 'Mozilla/5.0 (compatible; ipl-auction-strategist-feed/1.0)' "$u") $u"
+          done
