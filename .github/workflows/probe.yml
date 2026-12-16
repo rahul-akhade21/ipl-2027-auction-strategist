@@ -11,5 +11,8 @@ jobs:
           UA='Mozilla/5.0 (compatible; ipl-auction-strategist-feed/1.0)'
           curl -s -A "$UA" "https://www.cricbuzz.com/cricket-series/ipl-2027/auction/completed" > c.html
           curl -s -A "$UA" "https://www.cricbuzz.com/cricket-series/ipl-2027/auction" > a.html
-          wc -c c.html a.html
-          for f in c.html a.html; do echo "=== $f"; grep -o '.\{500\}Shai Hope.\{700\}' $f | head -2; echo; grep -o '.\{300\}Khilan Patel.\{400\}' $f | head -1; echo; grep -o '"[a-zA-Z]*[Pp]rice[a-zA-Z]*"' $f | sort | uniq -c | head; grep -o '\\"[a-zA-Z]*[Pp]rice[a-zA-Z]*\\"' $f | sort | uniq -c | head; done
+          echo "== api refs"; grep -o 'api/[a-zA-Z0-9/_.?=&-]*auction[a-zA-Z0-9/_.?=&-]*' c.html a.html | sort -u | head -20
+          echo "== keys near playersList"; grep -o '\\"[a-zA-Z]*\\":' c.html | sort | uniq -c | sort -rn | head -60 | tr '\n' ' '
+          echo; echo "== pagination"; grep -o '.\{200\}\(hasMore\|totalCount\|pageNo\|nextPage\|lastUpdated\|loadMore\).\{200\}' c.html | head -3
+          echo "== live/current in a.html"; grep -o '.\{100\}\(currentPlayer\|liveAuction\|onTheBlock\|isLive\|currentBid\).\{300\}' a.html | head -3
+          echo "== status counts"; grep -o 'auctionStatus\\":\\"[a-z]*' c.html | sort | uniq -c; grep -o 'auctionStatus\\":\\"[a-z]*' a.html | sort | uniq -c
