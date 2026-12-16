@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:34:05.411Z",
+ "updatedAt": "2026-12-16T10:40:12.618Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -447,6 +447,18 @@
    "teamId": "KKR",
    "priceL": 900,
    "name": "Dan Lawrence"
+  },
+  {
+   "playerId": "P004",
+   "teamId": "DC",
+   "priceL": 2400,
+   "name": "Sonny Baker"
+  },
+  {
+   "playerId": "P056",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Umran Malik"
   }
  ]
 }
