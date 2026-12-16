@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:24:49.785Z",
+ "updatedAt": "2026-12-16T06:26:38.453Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -80,6 +80,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Rahmanullah Gurbaz"
+  },
+  {
+   "playerId": "P061",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Connor Esterhuizen"
   }
  ]
 }
