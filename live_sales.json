@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T09:43:08.995Z",
+ "updatedAt": "2026-12-16T09:43:40.968Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -303,6 +303,12 @@
    "teamId": "SRH",
    "priceL": 300,
    "name": "Abishek Porel"
+  },
+  {
+   "playerId": "P120",
+   "teamId": null,
+   "priceL": 0,
+   "name": "SDNV Prasad"
   }
  ]
 }
