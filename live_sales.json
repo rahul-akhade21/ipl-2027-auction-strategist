@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:43:50.507Z",
+ "updatedAt": "2026-12-16T10:44:52.893Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -477,6 +477,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Shivam Mavi"
+  },
+  {
+   "playerId": "P069",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shamar Joseph"
   }
  ]
 }
