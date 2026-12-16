@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T10:46:25.200Z",
+ "updatedAt": "2026-12-16T11:27:43.287Z",
  "current": null,
  "status": "Auction underway. Results update automatically every 30 seconds (Cricbuzz).",
  "source": "cricbuzz (auto)",
@@ -489,6 +489,12 @@
    "teamId": "LSG",
    "priceL": 200,
    "name": "Spencer Johnson"
+  },
+  {
+   "playerId": "P137",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Ashwin Hebbar"
   }
  ]
 }
