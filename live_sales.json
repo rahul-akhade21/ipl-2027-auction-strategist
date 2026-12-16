@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T06:23:17.519Z",
+ "updatedAt": "2026-12-16T06:24:49.785Z",
  "current": null,
  "status": "Between lots",
  "sales": [
@@ -74,6 +74,12 @@
    "teamId": null,
    "priceL": 0,
    "name": "Duan Jansen"
+  },
+  {
+   "playerId": "P285",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rahmanullah Gurbaz"
   }
  ]
 }
