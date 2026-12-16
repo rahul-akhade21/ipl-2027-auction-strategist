@@ -1,1 +1,12 @@
-{"updatedAt":null,"sales":[]}
+{
+ "updatedAt": "2026-12-16T06:07:19.385Z",
+ "current": null,
+ "sales": [
+  {
+   "playerId": "P284",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Devon Conway"
+  }
+ ]
+}
