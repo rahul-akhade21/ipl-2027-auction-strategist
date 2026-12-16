@@ -1,12 +1,7 @@
 {
- "updatedAt": "2026-12-16T06:20:15.927Z",
- "current": {
-  "name": "Ben Stokes",
-  "playerId": "P001",
-  "bidL": 1215,
-  "teamId": "RCB"
- },
- "status": null,
+ "updatedAt": "2026-12-16T06:21:47.071Z",
+ "current": null,
+ "status": "Between lots",
  "sales": [
   {
    "playerId": "P284",
@@ -61,6 +56,12 @@
    "teamId": "CSK",
    "priceL": 200,
    "name": "Nathan Smith"
+  },
+  {
+   "playerId": "P001",
+   "teamId": "KKR",
+   "priceL": 1400,
+   "name": "Ben Stokes"
   }
  ]
 }
