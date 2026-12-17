@@ -108,28 +108,31 @@ const AUDIT = () => {
     await pg.evaluate(() => localStorage.clear());
     const issues = [];
     const check = async (state) => { await pg.waitForTimeout(150); for (const x of await pg.evaluate(AUDIT)) issues.push(`[${state}] ${x}`); if (SHOTS) await pg.screenshot({ path: `${SHOTS}_${w}_${state}.png`, fullPage: true }); };
+    // Final (post-auction) mode: Auction Result, All Players, Best XI, Unsold Scout.
+    await check('R');
+    await pg.click('button:has-text("Unsold players")'); await check('R-unsold');
+    await pg.click('button:has-text("All Players")'); await check('P');
+    await pg.fill('input[aria-label="Search IPL 2027 players"]', 'sharma'); await check('P-search');
+    await pg.selectOption('select[aria-label="Sort and nationality"]', 'os|team'); await check('P-overseas');
     for (const team of ['MI', 'GT', 'LSG']) {
       await pg.selectOption('select[aria-label="Franchise"]', team);
-      await pg.click('button:has-text("Role Deep-Dive")');
-      if (team === 'MI') { await pg.click('button:has-text("Squad so far")'); }
+      await pg.click('button:has-text("Unsold Scout")');
+      if (team === 'MI') { await pg.click('button:has-text("Squad (")'); }
       await check(`${team}-A`);
     }
-    await pg.click('button:has-text("Backup chain") >> nth=0');
-    await check('A-backups');
-    await pg.click('button:has-text("Live Auction")');
-    const first = await pg.$eval('#lot-players option', (o) => o.value);
-    await pg.fill('input[list=lot-players]', first); await pg.selectOption('select:near(:text("Bought by"))', 'MI');
-    await check('C-lot');
-    await pg.click('button:has-text("Sold")'); await check('C-sold');
     await pg.click('button:has-text("Best XI")'); await check('D');
-    await pg.click('button:has-text("Role Deep-Dive")');
-    await pg.click('button:has-text("Compare") >> nth=0'); await pg.click('button:has-text("Compare") >> nth=1', { force: true });
-    const exp = pg.locator('button[aria-expanded=false]'); if (await exp.count()) await exp.click();
-    await check('compare');
-    await pg.click('button:has-text("Close")');
-    await pg.fill('input[aria-label="Search auction players by name"]', 'a'); await check('search-dropdown');
-    await pg.fill('input[aria-label="Search auction players by name"]', 'mitchell'); await pg.keyboard.press('Enter'); await check('profile');
+    await pg.click('button:has-text("Unsold Scout")');
+    const cmp = pg.locator('button:has-text("Compare")');
+    if (await cmp.count() > 1) {
+      await cmp.nth(0).click(); await cmp.nth(1).click({ force: true });
+      const exp = pg.locator('button[aria-expanded=false]'); if (await exp.count()) await exp.click();
+      await check('compare');
+      await pg.click('button:has-text("Close")');
+    }
+    await pg.fill('input[aria-label="Search players by name"]', 'a'); await check('search-dropdown');
+    await pg.fill('input[aria-label="Search players by name"]', 'pathirana'); await pg.keyboard.press('Enter'); await check('profile');
     await pg.keyboard.press('Escape');
+    await pg.fill('input[aria-label="Search players by name"]', 'gaikwad'); await pg.keyboard.press('Enter'); await check('search-retained');
     if (errs.length) issues.push('JS ' + errs.join(';'));
     summary[w] = issues;
     await ctx.close();

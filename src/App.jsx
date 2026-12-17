@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Target, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ChevronDown } from 'lucide-react';
+import { Activity, Target, SlidersHorizontal, Gem, AlertTriangle, Database, Gavel, Radio, Shirt, MapPin, ChevronDown, Trophy, BookUser } from 'lucide-react';
 import teamsData from './data/teams_2027.json';
 import poolData from './data/auction_pool_2027.json';
 import venuesData from './data/venues_2027.json';
+import resultsData from './data/auction_results_2027.json';
 import TeamPanel from './components/TeamPanel';
 import TeamBuys from './components/TeamBuys';
 import PlayerCard from './components/PlayerCard';
@@ -10,6 +11,8 @@ import FilterFields from './components/FilterFields';
 import LiveAuction from './components/LiveAuction';
 import SquadView from './components/SquadView';
 import ComparePanel from './components/ComparePanel';
+import AuctionResults from './components/AuctionResults';
+import PlayersDirectory, { squadRows } from './components/PlayersDirectory';
 import { PlayerSearchBox, PlayerProfile } from './components/PlayerSearch';
 import { emptyFilter, toEngineFilter } from './lib/filters';
 import { computeScarcity, eligiblePool, rankForFilter, fmtL, teamState, valuePlayer, rivalBids, backupChain } from './lib/engine';
@@ -26,6 +29,10 @@ const POOL_BY_ID = Object.fromEntries(ALL_PLAYERS.map((p) => [p.id, p]));
 const VENUES = venuesData.venues;
 const UI_KEY = 'ipl2027-ui-v1';
 const NO_CART = [];
+// The auction is over: the final result is baked in (src/data/auction_results_2027.json) and replaces the
+// live sales log, so every visitor sees the same final squads. Set _meta.final to false to log lots again.
+const FINAL = !!resultsData._meta?.final;
+const FINAL_SALES = [...resultsData.sales, ...resultsData.unsold].map((s, i) => ({ playerId: s.playerId, teamId: s.teamId || null, priceL: s.teamId ? s.priceL : 0, id: `final-${i}`, src: 'final' }));
 const loadUi = () => {
   try {
     return JSON.parse(localStorage.getItem(UI_KEY) || '{}');
@@ -36,15 +43,16 @@ const loadUi = () => {
 
 export default function App() {
   const [teamId, setTeamId] = useState('GT');
-  const [mode, setMode] = useState('C');
+  const [mode, setMode] = useState(FINAL ? 'R' : 'C');
+  const [dirQuery, setDirQuery] = useState('');
   const [filter, setFilter] = useState({ ...emptyFilter(), role: 'Bowler', bowlType: 'Pace' });
   const [limit, setLimit] = useState(8);
   const [toast, setToast] = useState(null);
-  const [sales, setSales] = useState(loadSales);
+  const [sales, setSales] = useState(() => (FINAL ? FINAL_SALES : loadSales()));
   const [budgetCapCr, setBudgetCapCr] = useState(0); // 0 = off
   const [bargainsOnly, setBargainsOnly] = useState(false);
-  const [includeUnsold, setIncludeUnsold] = useState(false);
-  const [feedOn, setFeedOn] = useState(() => loadUi().feedOn ?? true);
+  const [includeUnsold, setIncludeUnsold] = useState(FINAL); // after the auction, unsold players are the replacement pool
+  const [feedOn, setFeedOn] = useState(() => !FINAL && (loadUi().feedOn ?? true));
   const [feedInfo, setFeedInfo] = useState({});
   const [venueWeight, setVenueWeight] = useState(() => loadUi().venueWeight ?? 0.5);
   const [compareIds, setCompareIds] = useState([]);
@@ -63,7 +71,7 @@ export default function App() {
   const cart = NO_CART; // the mock-auction cart was removed; live sales drive everything
   const st = teamState(team, cart);
 
-  useEffect(() => saveSales(sales), [sales]);
+  useEffect(() => { if (!FINAL) saveSales(sales); }, [sales]);
   useEffect(() => {
     if (!profileId) return;
     const onKey = (e) => e.key === 'Escape' && setProfileId(null);
@@ -109,7 +117,7 @@ export default function App() {
   const salesRef = useRef(sales);
   salesRef.current = sales;
   useEffect(() => {
-    if (!feedOn) return;
+    if (!feedOn || FINAL) return;
     let stop = false;
     const tick = async () => {
       try {
@@ -143,10 +151,27 @@ export default function App() {
   const profileStatus = (p) => {
     const last = [...sales].reverse().find((x) => x.playerId === p.id);
     if (last?.teamId) return { kind: 'sold', text: `Sold to ${last.teamId} for ${fmtL(last.priceL)}`, tone: 'border-pitch/50 text-pitch' };
-    if (last) return { kind: includeUnsold ? 'available' : 'unsold', text: includeUnsold ? 'Unsold, back in the pool' : 'Unsold', tone: 'border-amber/50 text-amber' };
+    if (last) return { kind: includeUnsold ? 'available' : 'unsold', text: FINAL ? 'Unsold at the auction (available as a replacement)' : includeUnsold ? 'Unsold, back in the pool' : 'Unsold', tone: 'border-amber/50 text-amber' };
     if (TEAMS.some((t) => t.retained.some((r) => r.name.toLowerCase().replace(/[^a-z]/g, '') === p.name.toLowerCase().replace(/[^a-z]/g, '')))) return { kind: 'retained', text: 'Already on a franchise roster', tone: 'border-ink-600 text-slate-400' };
     return { kind: 'available', text: 'Available', tone: 'border-pitch/50 text-pitch' };
   };
+
+  // Every player in an IPL 2027 squad, plus the auction players who went unsold, for search and the directory.
+  const dirRows = useMemo(() => squadRows(liveTeams, POOL_BY_ID), [liveTeams]);
+  const searchItems = useMemo(() => {
+    const inSquad = new Set(dirRows.filter((r) => r.playerId).map((r) => r.playerId));
+    return [
+      ...dirRows.map((r) => ({ key: r.key, id: r.playerId, name: r.name, nationality: r.overseas ? 'Overseas' : 'Indian', aka: r.aka, sub: `${r.teamId} · ${r.role} · ${r.how === 'bought' ? `bought ${fmtL(r.priceL)}` : r.how}` })),
+      ...POOL.filter((p) => !inSquad.has(p.id)).map((p) => ({ ...p, sub: `${unsoldSet.has(p.id) ? 'Unsold' : 'Auction pool'} · ${p.primaryRole} · ${p.country}` })),
+    ];
+  }, [dirRows, unsoldSet]);
+  const openSearch = (id, item) => {
+    if (id && POOL_BY_ID[id]) return setProfileId(id);
+    setDirQuery(item.name);
+    setMode('P');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const openTeam = (id) => { setTeamId(id); setMode('D'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   const globalFilter = useMemo(() => {
     const g = {};
@@ -176,12 +201,12 @@ export default function App() {
               IPL 2027 Auction Squad &amp; Scouting Strategist
             </h1>
             <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">
-              TATA IPL 2027 Mini-Auction · 16 Dec 2026 · {poolData._meta.auction.venue} · {pool.length} eligible of {poolData._meta.auction.shortlisted} shortlisted · data as of {teamsData._meta.asOf}
+              TATA IPL 2027 Mini-Auction · 16 Dec 2026 · {poolData._meta.auction.venue} · {FINAL ? `Final: ${resultsData._meta.sold} sold, ${resultsData._meta.unsold} unsold · ${dirRows.length} players in 10 squads` : `${pool.length} eligible of ${poolData._meta.auction.shortlisted} shortlisted · data as of ${teamsData._meta.asOf}`}
             </p>
           </div>
         </div>
         <div className="grid gap-2 sm:grid-cols-2 xl:flex xl:items-center xl:gap-3">
-        <PlayerSearchBox players={POOL} onOpen={setProfileId} />
+        <PlayerSearchBox players={searchItems} onOpen={openSearch} />
         <label className="flex min-w-0 items-center gap-2">
           <span className="label hidden sm:inline">Franchise</span>
           <select className="field min-w-0 font-semibold xl:!w-80" aria-label="Franchise" value={teamId} onChange={(e) => setTeamId(e.target.value)}>
@@ -199,11 +224,12 @@ export default function App() {
         <Database size={14} className="mt-0.5 shrink-0" />
         {!showNote ? (
           <button className="flex flex-1 items-center justify-between text-left" onClick={() => setShowNote(true)}>
-            <span>Data: Cricsheet ball-by-ball to Dec 2026 · {ESTIMATED} of {POOL.length} players have no T20 data</span>
+            <span>{FINAL ? 'Final squads (ESPNcricinfo, 17 Dec) · ' : ''}Data: Cricsheet ball-by-ball to Dec 2026 · {ESTIMATED} of {POOL.length} players have no T20 data</span>
             <ChevronDown size={14} />
           </button>
         ) : (
         <span>
+          {FINAL && <b>The auction is over. Squads, prices and purses are the final result from ESPNcricinfo's sold, unsold and squad lists (17 Dec 2026). </b>}
           Rosters, purses and base prices reflect published Dec 2026 reports. Stats are real men's ball-by-ball numbers from Cricsheet (to Dec 2026), pooled across IPL, Full-Member T20Is, SMAT and the BBL, CPL, SA20, Hundred, ILT20, MLC, Blast, PSL, BPL and LPL. Hover a card's source tag for the per-league split.{' '}
           {POOL.length} players are in the pool{WITHDRAWN ? ` (${WITHDRAWN} who opted out are hidden)` : ''}. <b>{ESTIMATED} have no match in any of these sources</b> and are rated as a T20 role average, tagged on each card. Rates from small samples are shrunk toward a T20 average before ranking.
         </span>
@@ -263,12 +289,20 @@ export default function App() {
 
         {/* Main column */}
         <main className="min-w-0 space-y-4 [grid-area:main] sm:space-y-5">
-          <div className="panel grid grid-cols-3 gap-1 p-1">
-            {[
-              ['A', Target, 'Role Deep-Dive'],
-              ['C', Radio, `Live Auction${sales.length ? ` (${sales.length})` : ''}`],
-              ['D', Shirt, 'Best XI'],
-            ].map(([m, Icon, label]) => (
+          <div className={`panel grid gap-1 p-1 ${FINAL ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
+            {(FINAL
+              ? [
+                ['R', Trophy, 'Auction Result'],
+                ['P', BookUser, `All Players (${dirRows.length})`],
+                ['D', Shirt, 'Best XI'],
+                ['A', Target, 'Unsold Scout'],
+              ]
+              : [
+                ['A', Target, 'Role Deep-Dive'],
+                ['C', Radio, `Live Auction${sales.length ? ` (${sales.length})` : ''}`],
+                ['D', Shirt, 'Best XI'],
+              ]
+            ).map(([m, Icon, label]) => (
               <button key={m} onClick={() => setMode(m)} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-[13px] font-semibold transition sm:text-sm ${mode === m ? 'bg-pitch text-ink-950' : 'text-slate-400 hover:text-white'}`}>
                 <Icon size={16} className="shrink-0" /> <span className="min-w-0 text-center leading-tight">{label}</span>
               </button>
@@ -313,6 +347,10 @@ export default function App() {
                 </div>
               )}
             </>
+          ) : mode === 'R' ? (
+            <AuctionResults teams={liveTeams} sales={sales} poolById={POOL_BY_ID} meta={{ ...resultsData._meta, venue: poolData._meta.auction.venue }} onOpen={setProfileId} onTeam={openTeam} onToast={setToast} />
+          ) : mode === 'P' ? (
+            <PlayersDirectory rows={dirRows} teams={liveTeams} query={dirQuery} setQuery={setDirQuery} onOpen={setProfileId} onToast={setToast} />
           ) : mode === 'C' ? (
             <LiveAuction
               teams={liveTeams}

@@ -10,6 +10,26 @@ each team's Best XI. Pick a franchise, see the gaps in its squad, and get a rank
 Built with **React 19 + Vite + Tailwind CSS v4 + Lucide icons**. No backend: everything runs in the browser.
 The sales log is saved to `localStorage`, and live results arrive through `live_sales.json` (see below).
 
+## Final result (17 Dec 2026)
+
+The auction is over and the app now opens on the **final result** instead of the live log:
+
+- **Auction Result** tab: 68 players sold for ₹223.25 Cr, 62 unsold, the top 10 buys, every team's haul,
+  final purse, squad size and overseas count, and the unsold list. Exports to CSV, PDF and PNG.
+- **All Players** tab: every one of the 249 players in an IPL 2027 squad (166 retained, 15 traded in,
+  68 bought), searchable by name, team or country and filterable by team, role, how they joined and
+  nationality, with 2027 contract prices. The header search box covers all of them too, plus the unsold players.
+- **Best XI** uses each team's final 25 (MI 24). **Unsold Scout** ranks the unsold players, who are the
+  pool for injury replacements.
+- Source: ESPNcricinfo's sold, unsold and squad lists for auction 1565567 (marked finished, 17 Dec 2026),
+  kept in `data-sources/final_results_2027.txt`. `python3 scripts/finalise_results.py` turns that file into
+  `src/data/auction_results_2027.json`. Every team's computed purse matches Cricinfo's to the lakh.
+- Rosters were checked against Cricinfo's squad list: Rahul Chahar added to CSK, and Gurnoor Brar (PBKS) /
+  Suryansh Shedge (GT) swapped to match the completed trade. Retained players now carry their contract
+  price (`contractL`), `acquired: "traded"` for the 15 trades, and Cricinfo's spelling as `aka` where it differs.
+- The live feed is switched off: the app ignores `live_sales.json` and the saved sales log while
+  `_meta.final` is `true` in the results file, and the GitHub Actions feed no longer runs on a schedule.
+
 ## What changed on auction day (16 Dec 2026)
 
 * **Auction board** at the top of the Live Auction tab: the player on the block (with the current bid when the

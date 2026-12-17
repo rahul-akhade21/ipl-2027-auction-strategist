@@ -38,10 +38,10 @@ export function squadDoc(team, roster, cart, venue) {
   };
 }
 
-export function salesDoc(sales, poolById, teams) {
+export function salesDoc(sales, poolById, teams, title = 'IPL 2027 auction log') {
   const byId = Object.fromEntries(teams.map((t) => [t.id, t]));
   return {
-    title: 'IPL 2027 auction log',
+    title,
     subtitle: `${sales.filter((s) => s.teamId).length} sold, ${sales.filter((s) => !s.teamId).length} unsold | exported ${new Date().toLocaleString()}`,
     sections: [
       {
@@ -53,7 +53,7 @@ export function salesDoc(sales, poolById, teams) {
         }),
       },
       {
-        heading: 'Purses after these lots',
+        heading: 'Purses after the auction',
         columns: [{ label: 'Team', width: 220 }, { label: 'Purse left', width: 120 }, { label: 'Slots left', width: 100 }, { label: 'Overseas left', width: 120 }, { label: 'Bought', width: 100 }],
         rows: teams.map((t) => [t.name, fmtL(Math.round(t.remainingPurseCr * 100)), String(t.slotsLeft), String(t.overseasSlotsLeft), String(t.bought?.length ?? 0)]),
       },

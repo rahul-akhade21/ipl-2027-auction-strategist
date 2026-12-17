@@ -69,7 +69,7 @@ export default function TeamPanel({ team, cart }) {
       )}
 
       <button className="mt-3 flex w-full items-center justify-between text-left text-sm font-semibold text-slate-300 hover:text-white" onClick={() => setOpen(!open)}>
-        Squad so far ({team.retained.length})
+        Squad ({team.retained.length})
         <ChevronDown size={16} className={`transition ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
