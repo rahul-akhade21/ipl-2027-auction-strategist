@@ -110,6 +110,7 @@ const AUDIT = () => {
     const check = async (state) => { await pg.waitForTimeout(150); for (const x of await pg.evaluate(AUDIT)) issues.push(`[${state}] ${x}`); if (SHOTS) await pg.screenshot({ path: `${SHOTS}_${w}_${state}.png`, fullPage: true }); };
     // Final (post-auction) mode: Auction Result, All Players, Best XI, Unsold Scout.
     await check('R');
+    await pg.click('button:has-text("Model vs. actual")'); await check('R-model');
     await pg.click('button:has-text("Unsold players")'); await check('R-unsold');
     await pg.click('button:has-text("All Players")'); await check('P');
     await pg.fill('input[aria-label="Search IPL 2027 players"]', 'sharma'); await check('P-search');
