@@ -6,9 +6,8 @@
 # Stop it from the Actions tab ("Disable workflow") once the auction is over.
 name: Live auction feed
 
+# The IPL 2027 auction finished on 16 Dec 2026, so the schedule and the self-restart are off; run it by hand if ever needed.
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       minutes:
@@ -47,8 +46,3 @@ jobs:
             node scripts/live-feed.mjs --push || echo "refresh failed, retrying"
             sleep 30
           done
-      - name: Start the next run
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run live-feed.yml --repo "${{ github.repository }}" --ref main

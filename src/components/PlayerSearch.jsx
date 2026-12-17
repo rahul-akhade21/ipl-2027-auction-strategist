@@ -6,7 +6,7 @@ import RivalBids from './RivalBids';
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '');
 
-/** Header search box over all shortlisted players. Picking one opens their full profile. */
+/** Header search box over every player (squads + auction pool). Picking one opens their profile or directory entry. */
 export function PlayerSearchBox({ players, onOpen }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -15,35 +15,35 @@ export function PlayerSearchBox({ players, onOpen }) {
     if (!n) return [];
     const words = n.split(/\s+/);
     return players
-      .filter((p) => { const pn = norm(p.name); return words.every((w) => pn.includes(w)); })
+      .filter((p) => { const pn = norm(`${p.name} ${p.aka || ''}`); return words.every((w) => pn.includes(w)); })
       .sort((a, b) => (norm(a.name).startsWith(n) ? 0 : 1) - (norm(b.name).startsWith(n) ? 0 : 1) || a.name.localeCompare(b.name))
       .slice(0, 10);
   }, [q, players]);
-  const pick = (p) => { onOpen(p.id); setQ(''); setOpen(false); };
+  const pick = (p) => { onOpen(p.id, p); setQ(''); setOpen(false); };
   return (
     <div className="relative w-full min-w-0 xl:w-72">
       <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
       <input
         className="field !pl-9"
         placeholder="Search players…"
-        title={`Search all ${players.length} auction players by name`}
+        title={`Search all ${players.length} players by name`}
         value={q}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onKeyDown={(e) => { if (e.key === 'Enter' && hits[0]) pick(hits[0]); if (e.key === 'Escape') setOpen(false); }}
-        aria-label="Search auction players by name"
+        aria-label="Search players by name"
       />
       {open && q.trim() && (
         <ul className="absolute right-0 z-50 mt-1 max-h-96 w-full overflow-auto rounded-xl border border-ink-600 bg-ink-900 p-1 shadow-2xl">
           {hits.length ? hits.map((p) => (
-            <li key={p.id}>
+            <li key={p.key || p.id}>
               <button className="w-full rounded-lg px-2 py-1.5 text-left hover:bg-ink-800" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(p)}>
                 <div className="text-sm font-semibold text-slate-100">{p.name} {p.nationality === 'Overseas' && <span className="text-sky">✈</span>}</div>
-                <div className="text-[11px] text-slate-500">{p.primaryRole} · {p.country} · base {fmtL(p.basePriceLakh)}</div>
+                <div className="text-[11px] text-slate-500">{p.sub || `${p.primaryRole} · ${p.country} · base ${fmtL(p.basePriceLakh)}`}</div>
               </button>
             </li>
-          )) : <li className="px-2 py-1.5 text-xs text-slate-500">No shortlisted player by that name.</li>}
+          )) : <li className="px-2 py-1.5 text-xs text-slate-500">No player by that name.</li>}
         </ul>
       )}
     </div>

@@ -1,0 +1,847 @@
+{
+ "_meta": {
+  "final": true,
+  "auctionDate": "2026-12-16",
+  "finalisedAt": "2026-12-17T04:11:22Z",
+  "source": "ESPNcricinfo sold / unsold lists, IPL 2027 auction (id 1565567)",
+  "sold": 68,
+  "unsold": 62,
+  "spentL": 22325,
+  "officialPurses": {
+   "CSK": {
+    "purseLeftCr": 19.35,
+    "squadSize": 25,
+    "overseas": 6
+   },
+   "DC": {
+    "purseLeftCr": 2.7,
+    "squadSize": 25,
+    "overseas": 7
+   },
+   "GT": {
+    "purseLeftCr": 5.25,
+    "squadSize": 25,
+    "overseas": 7
+   },
+   "KKR": {
+    "purseLeftCr": 10.25,
+    "squadSize": 25,
+    "overseas": 8
+   },
+   "LSG": {
+    "purseLeftCr": 16.8,
+    "squadSize": 25,
+    "overseas": 6
+   },
+   "MI": {
+    "purseLeftCr": 0.15,
+    "squadSize": 24,
+    "overseas": 7
+   },
+   "PBKS": {
+    "purseLeftCr": 11.95,
+    "squadSize": 25,
+    "overseas": 8
+   },
+   "RR": {
+    "purseLeftCr": 1.35,
+    "squadSize": 25,
+    "overseas": 8
+   },
+   "RCB": {
+    "purseLeftCr": 9.65,
+    "squadSize": 25,
+    "overseas": 8
+   },
+   "SRH": {
+    "purseLeftCr": 10.6,
+    "squadSize": 25,
+    "overseas": 8
+   }
+  }
+ },
+ "sales": [
+  {
+   "playerId": "P020",
+   "teamId": "SRH",
+   "priceL": 200,
+   "name": "Shimron Hetmyer"
+  },
+  {
+   "playerId": "P045",
+   "teamId": "CSK",
+   "priceL": 200,
+   "name": "Nathan Smith"
+  },
+  {
+   "playerId": "P001",
+   "teamId": "KKR",
+   "priceL": 1400,
+   "name": "Ben Stokes"
+  },
+  {
+   "playerId": "P006",
+   "teamId": "SRH",
+   "priceL": 200,
+   "name": "Rachin Ravindra"
+  },
+  {
+   "playerId": "P021",
+   "teamId": "SRH",
+   "priceL": 380,
+   "name": "Shai Hope"
+  },
+  {
+   "playerId": "P053",
+   "teamId": "KKR",
+   "priceL": 75,
+   "name": "Rahul Tripathi"
+  },
+  {
+   "playerId": "P024",
+   "teamId": "CSK",
+   "priceL": 320,
+   "name": "Avesh Khan"
+  },
+  {
+   "playerId": "P018",
+   "teamId": "MI",
+   "priceL": 2800,
+   "name": "Matheesha Pathirana"
+  },
+  {
+   "playerId": "P036",
+   "teamId": "DC",
+   "priceL": 100,
+   "name": "Jaydev Unadkat"
+  },
+  {
+   "playerId": "P035",
+   "teamId": "PBKS",
+   "priceL": 320,
+   "name": "Akash Deep"
+  },
+  {
+   "playerId": "P015",
+   "teamId": "GT",
+   "priceL": 320,
+   "name": "Anrich Nortje"
+  },
+  {
+   "playerId": "P005",
+   "teamId": "PBKS",
+   "priceL": 520,
+   "name": "Trent Boult"
+  },
+  {
+   "playerId": "P025",
+   "teamId": "LSG",
+   "priceL": 400,
+   "name": "Deepak Chahar"
+  },
+  {
+   "playerId": "P037",
+   "teamId": "CSK",
+   "priceL": 320,
+   "name": "Tushar Deshpande"
+  },
+  {
+   "playerId": "P110",
+   "teamId": "RR",
+   "priceL": 30,
+   "name": "Pukhraj Mann"
+  },
+  {
+   "playerId": "P077",
+   "teamId": "CSK",
+   "priceL": 50,
+   "name": "Nitish Rana"
+  },
+  {
+   "playerId": "P111",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Sahil Parakh"
+  },
+  {
+   "playerId": "P093",
+   "teamId": "LSG",
+   "priceL": 640,
+   "name": "Uday Saharan"
+  },
+  {
+   "playerId": "P091",
+   "teamId": "RCB",
+   "priceL": 160,
+   "name": "Shahrukh Khan"
+  },
+  {
+   "playerId": "P094",
+   "teamId": "KKR",
+   "priceL": 600,
+   "name": "Nehal Wadhera"
+  },
+  {
+   "playerId": "P088",
+   "teamId": "CSK",
+   "priceL": 30,
+   "name": "Prashant Veer"
+  },
+  {
+   "playerId": "P113",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Krish Bhagat"
+  },
+  {
+   "playerId": "P089",
+   "teamId": "RR",
+   "priceL": 260,
+   "name": "Vikalp Tiwari"
+  },
+  {
+   "playerId": "P116",
+   "teamId": "DC",
+   "priceL": 100,
+   "name": "Sukhdeep Singh Bajwa"
+  },
+  {
+   "playerId": "P115",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Manvanth Kumar"
+  },
+  {
+   "playerId": "P119",
+   "teamId": "SRH",
+   "priceL": 320,
+   "name": "Ravi Singh"
+  },
+  {
+   "playerId": "P122",
+   "teamId": "PBKS",
+   "priceL": 80,
+   "name": "Tejasvi Dahiya"
+  },
+  {
+   "playerId": "P121",
+   "teamId": "LSG",
+   "priceL": 1975,
+   "name": "Siddharth Joon"
+  },
+  {
+   "playerId": "P084",
+   "teamId": "SRH",
+   "priceL": 300,
+   "name": "Abishek Porel"
+  },
+  {
+   "playerId": "P120",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "SDNV Prasad"
+  },
+  {
+   "playerId": "P124",
+   "teamId": "SRH",
+   "priceL": 30,
+   "name": "Abhilash Shetty"
+  },
+  {
+   "playerId": "P129",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Pratyush Kumar"
+  },
+  {
+   "playerId": "P128",
+   "teamId": "KKR",
+   "priceL": 30,
+   "name": "Onkar Tarmale"
+  },
+  {
+   "playerId": "P130",
+   "teamId": "LSG",
+   "priceL": 30,
+   "name": "Raj Limbani"
+  },
+  {
+   "playerId": "P132",
+   "teamId": "SRH",
+   "priceL": 1525,
+   "name": "Bailapudi Yeswanth"
+  },
+  {
+   "playerId": "P134",
+   "teamId": "PBKS",
+   "priceL": 65,
+   "name": "Kartik Chadha"
+  },
+  {
+   "playerId": "P090",
+   "teamId": "RCB",
+   "priceL": 30,
+   "name": "Badal Rawat"
+  },
+  {
+   "playerId": "P049",
+   "teamId": "PBKS",
+   "priceL": 100,
+   "name": "Nikhil Chaudhary"
+  },
+  {
+   "playerId": "P070",
+   "teamId": "RR",
+   "priceL": 720,
+   "name": "James Coles"
+  },
+  {
+   "playerId": "P002",
+   "teamId": "RCB",
+   "priceL": 200,
+   "name": "Tom Curran"
+  },
+  {
+   "playerId": "P003",
+   "teamId": "KKR",
+   "priceL": 900,
+   "name": "Dan Lawrence"
+  },
+  {
+   "playerId": "P004",
+   "teamId": "DC",
+   "priceL": 2400,
+   "name": "Sonny Baker"
+  },
+  {
+   "playerId": "P014",
+   "teamId": "DC",
+   "priceL": 440,
+   "name": "Mahli Beardman"
+  },
+  {
+   "playerId": "P069",
+   "teamId": "KKR",
+   "priceL": 75,
+   "name": "Shamar Joseph"
+  },
+  {
+   "playerId": "P013",
+   "teamId": "LSG",
+   "priceL": 200,
+   "name": "Spencer Johnson"
+  },
+  {
+   "playerId": "P142",
+   "teamId": "LSG",
+   "priceL": 30,
+   "name": "Emanjot Singh Chahal"
+  },
+  {
+   "playerId": "P137",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Ashwin Hebbar"
+  },
+  {
+   "playerId": "P145",
+   "teamId": "GT",
+   "priceL": 30,
+   "name": "Md Kounain Quraishi"
+  },
+  {
+   "playerId": "P147",
+   "teamId": "CSK",
+   "priceL": 520,
+   "name": "Samant Jakhar"
+  },
+  {
+   "playerId": "P149",
+   "teamId": "KKR",
+   "priceL": 30,
+   "name": "Yudhvir Singh"
+  },
+  {
+   "playerId": "P159",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Vivek Shelar"
+  },
+  {
+   "playerId": "P161",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Jhathavedh Subramanyan"
+  },
+  {
+   "playerId": "P081",
+   "teamId": "DC",
+   "priceL": 520,
+   "name": "Paul Walter"
+  },
+  {
+   "playerId": "P172",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Rahul Kumar"
+  },
+  {
+   "playerId": "P042",
+   "teamId": "LSG",
+   "priceL": 100,
+   "name": "Dushmantha Chameera"
+  },
+  {
+   "playerId": "P214",
+   "teamId": "DC",
+   "priceL": 30,
+   "name": "Aryaman Singh"
+  },
+  {
+   "playerId": "P032",
+   "teamId": "PBKS",
+   "priceL": 150,
+   "name": "Richard Gleeson"
+  },
+  {
+   "playerId": "P234",
+   "teamId": "CSK",
+   "priceL": 30,
+   "name": "Daksh Kamra"
+  },
+  {
+   "playerId": "P238",
+   "teamId": "KKR",
+   "priceL": 30,
+   "name": "Sairaj Patil"
+  },
+  {
+   "playerId": "P248",
+   "teamId": "PBKS",
+   "priceL": 30,
+   "name": "Aman Khan"
+  },
+  {
+   "playerId": "P260",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Divyansh Joshi"
+  },
+  {
+   "playerId": "P274",
+   "teamId": "GT",
+   "priceL": 30,
+   "name": "Yash Rathod"
+  },
+  {
+   "playerId": "P286",
+   "teamId": "RR",
+   "priceL": 1500,
+   "name": "Nahid Rana"
+  },
+  {
+   "playerId": "P139",
+   "teamId": "RR",
+   "priceL": 30,
+   "name": "Kodimela Himateja"
+  },
+  {
+   "playerId": "P176",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Kartik Yadav"
+  },
+  {
+   "playerId": "P191",
+   "teamId": "MI",
+   "priceL": 30,
+   "name": "Navpreet Singh"
+  },
+  {
+   "playerId": "P224",
+   "teamId": "RR",
+   "priceL": 30,
+   "name": "JJ Basson"
+  },
+  {
+   "playerId": "P280",
+   "teamId": "LSG",
+   "priceL": 30,
+   "name": "Rohan Rana"
+  }
+ ],
+ "unsold": [
+  {
+   "playerId": "P244",
+   "teamId": null,
+   "priceL": 0,
+   "name": "S Sooraj Varma"
+  },
+  {
+   "playerId": "P229",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Anmol Sharma"
+  },
+  {
+   "playerId": "P182",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Aditya Raval"
+  },
+  {
+   "playerId": "P144",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mangesh Yadav"
+  },
+  {
+   "playerId": "P087",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Aaryavir Sehwag"
+  },
+  {
+   "playerId": "P301",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Towhid Hridoy"
+  },
+  {
+   "playerId": "P290",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Pavan Rathnayake"
+  },
+  {
+   "playerId": "P292",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Jordan Hermann"
+  },
+  {
+   "playerId": "P297",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Utkarsh Singh"
+  },
+  {
+   "playerId": "P287",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Taskin Ahmed"
+  },
+  {
+   "playerId": "P288",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Hasan Mahmud"
+  },
+  {
+   "playerId": "P289",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shamim Hossain"
+  },
+  {
+   "playerId": "P219",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Kadam"
+  },
+  {
+   "playerId": "P204",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Aarya Desai"
+  },
+  {
+   "playerId": "P065",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Kwena Maphaka"
+  },
+  {
+   "playerId": "P034",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Billy Stanlake"
+  },
+  {
+   "playerId": "P173",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Arjun Rajput"
+  },
+  {
+   "playerId": "P010",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Will O'Rourke"
+  },
+  {
+   "playerId": "P044",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Ottneil Baartman"
+  },
+  {
+   "playerId": "P076",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Blessing Muzarabani"
+  },
+  {
+   "playerId": "P062",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Nqobani Mokoena"
+  },
+  {
+   "playerId": "P164",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rahul Bhutra"
+  },
+  {
+   "playerId": "P163",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mohit Rathee"
+  },
+  {
+   "playerId": "P158",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Safvan Patel"
+  },
+  {
+   "playerId": "P155",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Harsh Raj"
+  },
+  {
+   "playerId": "P151",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Harvik Desai"
+  },
+  {
+   "playerId": "P055",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shivam Mavi"
+  },
+  {
+   "playerId": "P054",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Kuldeep Sen"
+  },
+  {
+   "playerId": "P056",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Umran Malik"
+  },
+  {
+   "playerId": "P016",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Wiaan Mulder"
+  },
+  {
+   "playerId": "P027",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Keemo Paul"
+  },
+  {
+   "playerId": "P133",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Gurdeep Singh Sodhi"
+  },
+  {
+   "playerId": "P097",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Kumar Kartikeya"
+  },
+  {
+   "playerId": "P136",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shivam Shukla"
+  },
+  {
+   "playerId": "P098",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mayank Markande"
+  },
+  {
+   "playerId": "P135",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Satvik Deswal"
+  },
+  {
+   "playerId": "P127",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Naman Tiwari"
+  },
+  {
+   "playerId": "P125",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mohammed Izhar"
+  },
+  {
+   "playerId": "P131",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Satyanarayana Raju"
+  },
+  {
+   "playerId": "P126",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Money Grewal"
+  },
+  {
+   "playerId": "P123",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Dalal"
+  },
+  {
+   "playerId": "P117",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Bipin Saurabh"
+  },
+  {
+   "playerId": "P118",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mohammed Azharuddeen"
+  },
+  {
+   "playerId": "P112",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Khilan Patel"
+  },
+  {
+   "playerId": "P114",
+   "teamId": null,
+   "priceL": 0,
+   "name": "M Hemanth Reddy"
+  },
+  {
+   "playerId": "P109",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Himmat Singh"
+  },
+  {
+   "playerId": "P083",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mahipal Lomror"
+  },
+  {
+   "playerId": "P092",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Yash Dhull"
+  },
+  {
+   "playerId": "P026",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Allah Mohammad Ghazanfar"
+  },
+  {
+   "playerId": "P022",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mujeeb Ur Rahman"
+  },
+  {
+   "playerId": "P075",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Arab Gul"
+  },
+  {
+   "playerId": "P040",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Maheesh Theekshana"
+  },
+  {
+   "playerId": "P061",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Connor Esterhuizen"
+  },
+  {
+   "playerId": "P285",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Rahmanullah Gurbaz"
+  },
+  {
+   "playerId": "P043",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Duan Jansen"
+  },
+  {
+   "playerId": "P067",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Shamar Springer"
+  },
+  {
+   "playerId": "P052",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Deepak Hooda"
+  },
+  {
+   "playerId": "P060",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Dian Forrester"
+  },
+  {
+   "playerId": "P051",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Karun Nair"
+  },
+  {
+   "playerId": "P058",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Sineth Jayawardena"
+  },
+  {
+   "playerId": "P283",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Mayank Agarwal"
+  },
+  {
+   "playerId": "P284",
+   "teamId": null,
+   "priceL": 0,
+   "name": "Devon Conway"
+  }
+ ]
+}

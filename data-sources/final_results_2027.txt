@@ -1,0 +1,145 @@
+# Final IPL 2027 auction result, ESPNcricinfo auction 1565567 (marked FINISHED, data generated 2026-12-17 03:35 UTC).
+# Read from the sold / unsold pages in a browser on 17 Dec 2026. Prices in lakh.
+SOLD
+Shimron Hetmyer | SRH | 200
+Nathan Smith | CSK | 200
+Ben Stokes | KKR | 1400
+Rachin Ravindra | SRH | 200
+Shai Hope | SRH | 380
+Rahul Tripathi | KKR | 75
+Avesh Khan | CSK | 320
+Matheesha Pathirana | MI | 2800
+Jaydev Unadkat | DC | 100
+Akash Deep | PBKS | 320
+Anrich Nortje | GT | 320
+Trent Boult | PBKS | 520
+Deepak Chahar | LSG | 400
+Tushar Deshpande | CSK | 320
+Pukhraj Mann | RR | 30
+Nitish Rana | CSK | 50
+Sahil Parakh | DC | 30
+Uday Saharan | LSG | 640
+M Shahrukh Khan | RCB | 160
+Nehal Wadhera | KKR | 600
+Prashant Veer | CSK | 30
+Krish Bhagat | MI | 30
+Vikalp Tiwari | RR | 260
+Sukhdeep Singh Bajwa | DC | 100
+Manvanth Kumar | RCB | 30
+Ravi Singh | SRH | 320
+Tejasvi Dahiya | PBKS | 80
+Siddharth Joon | LSG | 1975
+Abishek Porel | SRH | 300
+SDNV Prasad | MI | 30
+Abhilash Shetty | SRH | 30
+Pratyush Kumar | RCB | 30
+Onkar Tarmale | KKR | 30
+Raj Limbani | LSG | 30
+Bailapudi Yeswanth | SRH | 1525
+Kartik Chadha | PBKS | 65
+Badal Rawat | RCB | 30
+Nikhil Chaudhary | PBKS | 100
+James Coles | RR | 720
+Tom Curran | RCB | 200
+Dan Lawrence | KKR | 900
+Sonny Baker | DC | 2400
+Mahli Beardman | DC | 440
+Shamar Joseph | KKR | 75
+Spencer Johnson | LSG | 200
+Emanjot Singh Chahal | LSG | 30
+Ashwin Hebbar | DC | 30
+Md Kounain Quraishi | GT | 30
+Samant Jakhar | CSK | 520
+Yudhvir Singh | KKR | 30
+Vivek Shelar | DC | 30
+Jhathavedh Subramanyan | MI | 30
+Paul Walter | DC | 520
+Rahul Kumar | MI | 30
+Dushmantha Chameera | LSG | 100
+Aryaman Singh | DC | 30
+Richard Gleeson | PBKS | 150
+Daksh Kamra | CSK | 30
+Sairaj Patil | KKR | 30
+Aman Khan | PBKS | 30
+Divyansh Joshi | MI | 30
+Yash Rathod | GT | 30
+Nahid Rana | RR | 1500
+Kodimela Himateja | RR | 30
+Kartik Yadav | MI | 30
+Navpreet Singh | MI | 30
+JJ Basson | RR | 30
+Rohan Rana | LSG | 30
+UNSOLD
+Sooraj Sangaraju
+Anmol Sharma
+Aditya Raval
+Mangesh Yadav
+Aaryavir Sehwag
+Towhid Hridoy
+Pavan Rathnayake
+Jordan Hermann
+Utkarsh Singh
+Taskin Ahmed
+Hasan Mahmud
+Shamim Hossain
+Yash Kadam
+Aarya Desai
+Kwena Maphaka
+Billy Stanlake
+Arjun Rajput
+Will O'Rourke
+Ottneil Baartman
+Blessing Muzarabani
+Nqobani Mokoena
+Rahul Bhutra
+Mohit Rathee
+Safvan Patel
+Harsh Raj
+Harvik Desai
+Shivam Mavi
+Kuldeep Sen
+Umran Malik
+Wiaan Mulder
+Keemo Paul
+Gurdeep Singh Sodhi
+Kumar Kartikeya
+Shivam Shukla
+Mayank Markande
+Satvik Deswal
+Naman Tiwari
+Mohammed Izhar
+Satyanarayana Raju
+Money Grewal
+Yash Dalal
+Bipin Saurabh
+Mohammed Azharuddeen
+Khilan Patel
+M Hemanth Reddy
+Himmat Singh
+Mahipal Lomror
+Yash Dhull
+AM Ghazanfar
+Mujeeb Ur Rahman
+Arab Gul
+Maheesh Theekshana
+Connor Esterhuizen
+Rahmanullah Gurbaz
+Duan Jansen
+Shamar Springer
+Deepak Hooda
+Dian Forrester
+Karun Nair
+Sineth Jayawardena
+Mayank Agarwal
+Devon Conway
+PURSES
+CSK | 19.35 | 25 | 6
+DC | 2.70 | 25 | 7
+GT | 5.25 | 25 | 7
+KKR | 10.25 | 25 | 8
+LSG | 16.80 | 25 | 6
+MI | 0.15 | 24 | 7
+PBKS | 11.95 | 25 | 8
+RR | 1.35 | 25 | 8
+RCB | 9.65 | 25 | 8
+SRH | 10.60 | 25 | 8
