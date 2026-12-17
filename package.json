@@ -8,6 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "test": "vitest run",
+    "backtest": "node scripts/evaluate_model.mjs",
     "import:csv": "node scripts/csv-to-pool.mjs",
     "export:csv": "node scripts/pool-to-csv.mjs"
   },
@@ -25,7 +27,8 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "description": "IPL 2027 Mini-Auction scouting, valuation and mock-bidding strategist"
 }

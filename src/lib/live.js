@@ -23,8 +23,13 @@ export function saveSales(sales) {
 
 /** sales: [{ id, playerId, teamId|null (null = unsold), priceL, at }] */
 export function applySales(teams, sales, poolById) {
+  // One outcome per player: a later entry (re-logged lot, correction, feed update) replaces an earlier one,
+  // so a player logged twice is never counted twice against a purse.
+  const latest = new Map();
+  for (const s of sales) latest.set(s.playerId, s);
+  const outcomes = [...latest.values()];
   return teams.map((t) => {
-    const mine = sales.filter((s) => s.teamId === t.id && poolById[s.playerId]);
+    const mine = outcomes.filter((s) => s.teamId === t.id && poolById[s.playerId]);
     if (!mine.length) return { ...t, bought: [] };
     const spentL = mine.reduce((a, s) => a + s.priceL, 0);
     const bought = mine.map((s) => ({ ...s, player: poolById[s.playerId] }));

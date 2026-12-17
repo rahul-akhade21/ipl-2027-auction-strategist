@@ -1,60 +1,79 @@
-# IPL 2027 Auction Squad & Scouting Strategist
+# IPL 2027 Auction Strategist
 
-**Live app: https://iplauctionsquad.netlify.app/**
+A scouting and valuation dashboard for the TATA IPL 2027 mini-auction: it priced all 297 available players for each
+of the 10 franchises before the auction, then followed the 16 Dec 2026 auction live and now shows the final result.
 
-A live scouting and valuation dashboard for the **TATA IPL 2027 Mini-Auction** (16 December 2026, ITC Grand Goa,
-from 11:00 AM IST). It follows the auction as it happens: every sale updates purses, slots, squads, rankings and
-each team's Best XI. Pick a franchise, see the gaps in its squad, and get a ranked shortlist with a
-**Smart Bid Range** for every target.
+**Live app: https://iplauctionsquad.netlify.app/** · [Changelog](CHANGELOG.md)
 
-Built with **React 19 + Vite + Tailwind CSS v4 + Lucide icons**. No backend: everything runs in the browser.
-The sales log is saved to `localStorage`, and live results arrive through `live_sales.json` (see below).
+React 19 · Vite · Tailwind CSS v4 · no backend (everything runs in the browser).
 
-## Final result (17 Dec 2026)
+## Engineering highlights
 
-The auction is over and the app now opens on the **final result** instead of the live log:
+* **Stats pipeline over 13 T20 competitions.** `scripts/build_stats.py` uses **DuckDB** to pool Cricsheet
+  ball-by-ball data per player (by Cricsheet registry ID) across men's IPL, Full-Member T20Is and 11 leagues
+  (BBL, BPL, CPL, Hundred, ILT20, LPL, MLC, Blast, PSL, SA20, SMAT). 219 of the 297 players have real data;
+  rates are adjusted for league strength and shrunk toward a role average by sample size.
+* **Valuation engine as pure functions** (`src/lib/engine.js`): impact score, scarcity, team need, venue fit and a
+  purse-guarded **Smart Bid Range** for every player and team. No React inside, so it is unit-tested and reused by the backtest.
+* **Live feed decoupled from deploys.** During the auction a GitHub Actions job scraped the sold/unsold lists into
+  `live_sales.json` on a separate `live-data` branch. The deployed app polled it every 30 s through
+  raw.githubusercontent.com, so live results never triggered a Netlify build.
+* **Layout audit at 13 viewports.** `scripts/ui-audit.cjs` drives Playwright across 13 widths (320 to 1920 px), plus
+  a wide-fallback-font pass, and reports page scroll, clipped or escaping text, split money values and overlaps.
+* **Dependency-free PDF and PNG export** (`src/lib/export.js`): a hand-written PDF writer and canvas renderer for squad plans and results.
+* **Vitest + GitHub Actions CI.** Unit tests cover the purse guard, overseas slots, sample-size shrinkage, the paste
+  parser and live purse updates; CI runs tests and a production build on every push and PR to `main`.
 
-- **Auction Result** tab: 68 players sold for ₹223.25 Cr, 62 unsold, the top 10 buys, every team's haul,
-  final purse, squad size and overseas count, and the unsold list. Exports to CSV, PDF and PNG.
-- **All Players** tab: every one of the 249 players in an IPL 2027 squad (166 retained, 15 traded in,
-  68 bought), searchable by name, team or country and filterable by team, role, how they joined and
-  nationality, with 2027 contract prices. The header search box covers all of them too, plus the unsold players.
-- **Best XI** uses each team's final 25 (MI 24). **Unsold Scout** ranks the unsold players, who are the
-  pool for injury replacements.
-- Source: ESPNcricinfo's sold, unsold and squad lists for auction 1565567 (marked finished, 17 Dec 2026),
-  kept in `data-sources/final_results_2027.txt`. `python3 scripts/finalise_results.py` turns that file into
-  `src/data/auction_results_2027.json`. Every team's computed purse matches Cricinfo's to the lakh.
-- Rosters were checked against Cricinfo's squad list: Rahul Chahar added to CSK, and Gurnoor Brar (PBKS) /
-  Suryansh Shedge (GT) swapped to match the completed trade. Retained players now carry their contract
-  price (`contractL`), `acquired: "traded"` for the 15 trades, and Cricinfo's spelling as `aka` where it differs.
-- The live feed is switched off: the app ignores `live_sales.json` and the saved sales log while
-  `_meta.final` is `true` in the results file, and the GitHub Actions feed no longer runs on a schedule.
+## Backtest: model vs. actual auction
 
-## What changed on auction day (16 Dec 2026)
+`npm run backtest` (`scripts/evaluate_model.mjs`) values each of the 68 sold players for the team that bought him,
+using the pre-auction purses and squads, and compares that with the hammer price. Full output in
+`src/data/model_backtest_2027.json`; the app shows it under **Model vs. actual** in the Auction Result tab.
 
-* **Auction board** at the top of the Live Auction tab: the player on the block (with the current bid when the
-  source shows it), the last player sold, and a **Sold so far** table (player, team, price, base price).
-* **Live feed.** The page checks `live_sales.json` (next to `index.html`) every 60 seconds and adds any new
-  lot, so purses and rankings move without a reload. During the auction the file is refreshed from the
-  ESPNcricinfo and MyKhel live pages every few minutes. On Netlify the app reads it from this repo's
-  **`live-data` branch** (raw.githubusercontent.com, cached up to 5 minutes), so live results never trigger a
-  Netlify build; `netlify.toml` also skips builds for any branch other than `main`. Expect a lag of a few minutes. The **Live feed** switch in the paste panel turns it off.
-* **Paste results in bulk.** Copy lines from any live blog or results table (for example
-  `Rishabh Pant sold to LSG for ₹27 crore`, `Pant, LSG, 27`, `Rahul Tripathi unsold`) and the app finds the
-  player, team and price, shows a preview, and adds them in one go. A new result for a player replaces the old one.
-* **Pool now 301 players, 297 shown.** 19 late additions named by ESPNcricinfo (15-16 Dec, incl. Tim Robinson and
-  Towhid Hridoy) were added, with real Cricsheet stats for 18 of them (Ajay Kookana has none). Their base prices weren't published, so they are
-  estimated (Set 1 ₹2 Cr, other capped ₹1 Cr, uncapped ₹30 L), except Nahid Rana ₹2 Cr and Taskin Ahmed,
-  Hasan Mahmud and Shamim Hossain ₹75 L (MyKhel). Roles and ages for the additions are not from the official list.
-* **Opted out, hidden:** Jake Fraser-McGurk, David Wiese, Michael Bracewell and Kusal Mendis carry a
-  `withdrawn` note in the pool JSON and don't appear in any list (a sale is still logged if one comes up).
-  Daryl Mitchell stays (BCCI: available after 7 May). Late availability shows on the cards of Mitchell,
-  Nissanka (2 May), Hasaranga (4 May) and Jacobs (5 May).
-* **Liam Livingstone retired from the IPL** on auction morning: CSK start on ₹34.05 Cr with 7 slots (3 overseas).
-* **Auction-day purses** from MyKhel's table: LSG ₹50.85 Cr (Marsh's ₹3.4 Cr refunded), PBKS ₹24.60 Cr,
-  GT ₹9.05 Cr. Total ₹305.30 Cr, 68 slots, 27 overseas.
-* **Leaner app:** the Scenarios tab and the mock-auction cart were removed. The app opens on Live Auction, and the
-  right column shows the selected team's **buys today** (players, spend, purse and slots left).
+| Metric (68 sold, 62 unsold) | Result |
+|---|---|
+| Spearman ρ, model fair value vs. price | **0.63** |
+| Spearman ρ, impact score vs. price | 0.55 |
+| Spearman ρ, base price alone vs. price (naive baseline) | 0.66 |
+| Price inside the Smart Bid Range | 9 / 68 (13%): 46 below the range, 13 above |
+| Mean / median absolute error, fair value | ₹3.12 Cr / ₹1.14 Cr (median price ₹0.90 Cr) |
+| Sold vs. unsold, average impact score | 46.2 vs. 41.0 (AUC 0.61) |
+| Sold vs. unsold, average market fair value | ₹3.35 Cr vs. ₹2.82 Cr (AUC 0.55) |
+
+* **Biggest value steals:** Shimron Hetmyer (SRH, ₹2 Cr vs. model ₹9.8 Cr), Rachin Ravindra (SRH, ₹2 Cr vs. ₹9.8 Cr),
+  Anrich Nortje (GT, ₹3.2 Cr vs. ₹10.8 Cr), Jaydev Unadkat (DC, ₹1 Cr vs. ₹8.0 Cr), Spencer Johnson (LSG, ₹2 Cr vs. ₹7.9 Cr).
+* **Biggest bidding wars:** Matheesha Pathirana (MI, ₹28 Cr vs. ₹6.7 Cr), Siddharth Joon (LSG, ₹19.75 Cr vs. ₹0.6 Cr),
+  Sonny Baker (DC, ₹24 Cr vs. ₹6.5 Cr), Bailapudi Yeswanth (SRH, ₹15.25 Cr vs. ₹2.3 Cr), Nahid Rana (RR, ₹15 Cr vs. ₹6.0 Cr).
+* **What it says:** the model ranks players about as well as the base-price tiers do, but its ranges are too narrow
+  and too high for the many players who went at or near base, and it cannot foresee bidding wars for young
+  uncapped players. It is a decision-support tool, not a price predictor.
+
+## Quick start
+
+```bash
+# Node 18+ (CI uses Node 22)
+npm ci
+npm run dev        # http://localhost:5173
+npm test           # Vitest unit tests
+npm run backtest   # model vs. actual report, rewrites src/data/model_backtest_2027.json
+npm run build      # production build in dist/
+npm run preview    # serve the production build
+```
+
+## The app today
+
+The auction is over, so the app opens on the final result (`_meta.final: true` in
+`src/data/auction_results_2027.json` makes it ignore the live feed and any saved sales log):
+
+* **Auction Result:** 68 players sold for ₹223.25 Cr, 62 unsold, the top 10 buys with their model delta, the
+  Model vs. actual card, every team's haul, final purse, squad size and overseas count, and the unsold list. Exports to CSV, PDF and PNG.
+* **All Players:** all 249 players in an IPL 2027 squad (166 retained, 15 traded in, 68 bought), searchable and
+  filterable, with 2027 contract prices.
+* **Best XI** for each team's final squad, and **Unsold Scout**, which ranks the unsold players as the injury-replacement pool.
+* Source: ESPNcricinfo's sold, unsold and squad lists (auction 1565567), kept in `data-sources/final_results_2027.txt`
+  and converted by `python3 scripts/finalise_results.py`. Every team's computed purse matches Cricinfo's to the lakh.
+
+Auction-week history (live feed, late additions, opt-outs, purse changes) is in the [changelog](CHANGELOG.md).
 
 ---
 
@@ -64,9 +83,9 @@ The auction is over and the app now opens on the **final result** instead of the
 |---|---|---|
 | Retained / traded squads for all 10 teams | Real, as reported on 14 Dec 2026 | Team-wise retention wraps (newsdrum.in, crictracker.com, Dec 2026) |
 | Remaining purse, slots and overseas slots | Real, auction-day figures (16 Dec 2026) | MyKhel's auction-day purse table |
-| Auction pool: names, sets, countries, base prices, DOB/age, batting hand, bowling style, state, capped status | **Real for the 282 shortlisted players**; 17 late additions from ESPNcricinfo (base prices partly estimated) | Official TATA IPL 2027 Auction List PDF (iplt20.com, 3 Dec 2026), cross-checked with CricTracker's published table. Copies in `data-sources/` |
-| **Batting & bowling stats (205 players)** | **Real** | Cricsheet ball-by-ball, pooled per player: men's **IPL** + **T20Is between ICC Full Members** (Kaggle "international-cricket-data-latest", to 12 Dec 2026) and Cricsheet's own league downloads: **SMAT, BBL, CPL, SA20, The Hundred, ILT20, MLC, T20 Blast, PSL, BPL, LPL** (latest matches: BBL/ILT20 12 Dec 2026, SMAT 6 Dec 2026) |
-| **77 players with no ball in any Cricsheet source** | **No data**: rated as a T20 role average (×0.85), stats show “—”, tagged on every card | Mostly uncapped Indians with no recorded SMAT game, plus Tom Balkin, JJ Basson, Khairullah Nikmal, Matthew de Villiers. Full list: players with `statsSource: "estimated"` |
+| Auction pool: names, sets, countries, base prices, DOB/age, batting hand, bowling style, state, capped status | **Real for the 282 shortlisted players**; 19 late additions from ESPNcricinfo (base prices estimated where unpublished). 301 in the JSON, 297 shown after 4 opt-outs | Official TATA IPL 2027 Auction List PDF (iplt20.com, 3 Dec 2026), cross-checked with CricTracker's published table. Copies in `data-sources/` |
+| **Batting & bowling stats (223 of 301 players; 219 of the 297 shown)** | **Real** | Cricsheet ball-by-ball, pooled per player: men's **IPL** + **T20Is between ICC Full Members** (Kaggle "international-cricket-data-latest", to 12 Dec 2026) and Cricsheet's own league downloads: **SMAT, BBL, CPL, SA20, The Hundred, ILT20, MLC, T20 Blast, PSL, BPL, LPL** (latest matches: BBL/ILT20 12 Dec 2026, SMAT 6 Dec 2026) |
+| **78 players with no ball in any Cricsheet source** | **No data**: rated as a T20 role average (×0.85), stats show “—”, tagged on every card | Mostly uncapped Indians with no recorded SMAT game, plus Tom Balkin, JJ Basson, Khairullah Nikmal, Matthew de Villiers. Full list: players with `statsSource: "estimated"` |
 | Batting order (Top / Middle / Finisher) and pace phase (Powerplay / Middle / Death) | Derived | For the 108 originally published names: hand-tagged. For the other 174: from Cricsheet (share of balls faced in overs 1-6 / 16-20; share of balls bowled in the powerplay / at the death), default Middle when there's too little data |
 
 * Each `batting` / `bowlingStats` block carries `"source": "cricsheet" | "estimated"` plus a `competitions` map of
@@ -88,7 +107,7 @@ The auction is over and the app now opens on the **final result** instead of the
 * **PBKS purse.** ₹24.60 Cr on auction day (MyKhel). Jansen is off the roster, which frees 1 squad slot and 1 overseas slot.
 * **MI purse.** ₹32.60 Cr at the deadline, later reported as ₹30.25 Cr. The app uses ₹30.25 Cr.
 * **Pending swap.** Gurnoor Brar (to GT) and Suryansh Shedge (to PBKS) await BCCI approval and are shown on their new teams.
-* **Pool coverage.** All 282 shortlisted players plus 17 late additions (4 who opted out are hidden). Roles follow the official set (BA/AL/WK/FA/SP), so a few players changed
+* **Pool coverage.** All 282 shortlisted players plus 19 late additions = 301 in the pool JSON; the 4 who opted out are hidden, so 297 are shown. Roles follow the official set (BA/AL/WK/FA/SP), so a few players changed
   role versus the earlier hand tagging (e.g. Paul Walter is listed as a batter, Divansh Rawat and Jakeem Pollard as bowlers).
   The official list also marks Ishant Sharma and Nitish Rana as uncapped, and the app follows it.
 * **Name matching for domestic players** uses the player's state association from the auction list, so a Cricsheet
@@ -124,18 +143,10 @@ npm run build
 
 ---
 
-## Quick start
+## Deploying
 
-```bash
-# Node 18+ (tested on Node 22)
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build in dist/
-npm run preview    # serve the production build
-```
-
-The zip also includes a prebuilt `dist/` folder. You can deploy it to any static host
-(Netlify, Vercel, GitHub Pages, S3). It uses relative paths, so it works from a sub-folder too.
+`npm run build` writes a static site to `dist/`. It uses relative paths, so it works on any static host
+(Netlify, Vercel, GitHub Pages, S3) and from a sub-folder. Netlify builds only `main` (`netlify.toml`).
 
 ---
 
@@ -146,7 +157,7 @@ Picking any of the 10 teams loads its retained/traded roster, remaining purse, s
 (max 25) and overseas slots left (max 8), plus a role count (keepers, pacers, spinners, all-rounders)
 that drives the "fit" logic.
 
-### Mode A: Single Role Deep-Dive
+### Mode A: Single Role Deep-Dive (the Unsold Scout tab after the auction)
 Filter by **primary role**, **batting order** (Top 1–3, Middle 4–5, Finisher 6–7), **bowling style**
 (Pace → arm and phase: Powerplay / Middle / Death; Spin → wrist/finger and variety: leg-break,
 off-break, left-arm orthodox, left-arm wrist-spin) and **nationality** (Indian capped / uncapped, or overseas).
@@ -160,10 +171,10 @@ Fonts (Inter and JetBrains Mono) are bundled with the app via `@fontsource-varia
 **UI audit** (`scripts/ui-audit.cjs`): opens every tab, compare, search and a player profile at 13 widths (320–1920 px) and reports page scroll, clipped or cut-off text, cut-off select/input text, ellipsis, text escaping its box, money values split over two lines and overlapping text. Run `npm run build && npm run preview`, then in another terminal `npm i -D playwright && npx playwright install chromium && node scripts/ui-audit.cjs`. `FONT=wide` repeats it with wide fallback fonts; `WIDTHS=360,1024` limits widths.
 
 ### Player search and full profiles
-The search box in the header covers all 295 players still in the pool (type any part of a name, Enter opens the top match). Clicking a name on any player card opens the same profile. It shows date of birth, capped/uncapped status, state association, batting hand and order, bowling style, IPL caps, 2026 team, base price and auction set/lot number, plus every batting and bowling stat with the ball count per competition. It also shows live status (available, sold to whom and for how much, unsold, or opted out) and any late-availability date, the valuation for the selected franchise, who can bid and how high, and a backup chain. Escape closes it.
+The search box in the header covers all 249 squad players plus the 229 pool players who were not bought (unsold or never called) (type any part of a name, Enter opens the top match). Clicking a name on any player card opens the same profile. It shows date of birth, capped/uncapped status, state association, batting hand and order, bowling style, IPL caps, 2026 team, base price and auction set/lot number, plus every batting and bowling stat with the ball count per competition. It also shows live status (available, sold to whom and for how much, unsold, or opted out) and any late-availability date, the valuation for the selected franchise, who can bid and how high, and a backup chain. Escape closes it.
 
-### Mode C: Live Auction (opens first)
-The **Auction board**, **live feed** and **Paste results in bulk** are described above. You can also log each lot as it happens: pick the player (type-ahead over everyone still to come), the buying team and the price, then **Sold** or **Unsold**. Every sale is applied on top of the pre-auction data, so purses, slots, overseas slots, rosters, the eligible pool, scarcity, bid ranges and every team's XI update immediately. Each lot shows our bid range, a backup chain and a **who can bid** table (every franchise's likely ceiling, team need and venue fit, or why they're out). Undo any lot; the log is saved in the browser (`ipl2027-live-auction-v1`) and exports as CSV, PDF or PNG. A checkbox puts unsold players back in the pool for the accelerated round.
+### Mode C: Live Auction (auction day only)
+Shown while `_meta.final` is `false`. The **Auction board**, **live feed** and **Paste results in bulk** are described in the [changelog](CHANGELOG.md). You can also log each lot as it happens: pick the player (type-ahead over everyone still to come), the buying team and the price, then **Sold** or **Unsold**. Every sale is applied on top of the pre-auction data, so purses, slots, overseas slots, rosters, the eligible pool, scarcity, bid ranges and every team's XI update immediately. Each lot shows our bid range, a backup chain and a **who can bid** table (every franchise's likely ceiling, team need and venue fit, or why they're out). Undo any lot; the log is saved in the browser (`ipl2027-live-auction-v1`) and exports as CSV, PDF or PNG. A checkbox puts unsold players back in the pool for the accelerated round.
 
 ### Rival purse tracker
 In the Live tab: all 10 teams' purse left, auction spend, slots, overseas slots and maximum single bid (purse minus ₹30 L for each other open slot), sorted by firepower.
@@ -226,6 +237,10 @@ Every weight is a plain constant in `engine.js`, so tune them freely.
 
 ```
 ipl-2027-auction-strategist/
+├── .github/workflows/
+│   ├── ci.yml                     # npm ci → npm test → npm run build on push/PR to main
+│   └── live-feed.yml              # auction-day live feed (manual dispatch only now)
+├── CHANGELOG.md
 ├── index.html
 ├── package.json
 ├── vite.config.js                 # React + Tailwind v4 plugin, relative base path
@@ -235,10 +250,13 @@ ipl-2027-auction-strategist/
 ├── scripts/
 │   ├── import_shortlist.py        # official 282-player list (data-sources/) → pool JSON
 │   ├── build_stats.py             # Cricsheet IPL/T20I parquet + league CSV zips → real stats in the pool JSON
-│   ├── add_late_players.py        # the 17 late additions (run build_stats.py afterwards)
+│   ├── add_late_players.py        # late additions (run build_stats.py afterwards)
 │   ├── import_shortlist_helpers.py
 │   ├── ui-audit.cjs               # layout audit at 13 widths
 │   ├── name_map.json              # pool name → Cricsheet name
+│   ├── evaluate_model.mjs         # model vs. actual backtest → src/data/model_backtest_2027.json
+│   ├── finalise_results.py        # Cricinfo final lists → src/data/auction_results_2027.json
+│   ├── live-feed.mjs              # auction-day scraper used by .github/workflows/live-feed.yml
 │   ├── csv-to-pool.mjs            # CSV → src/data/auction_pool_2027.json (validates columns)
 │   └── pool-to-csv.mjs            # current JSON → CSV
 ├── data-sources/                  # official auction list extract + CricTracker table
@@ -252,9 +270,13 @@ ipl-2027-auction-strategist/
     ├── data/
     │   ├── teams_2027.json
     │   ├── auction_pool_2027.json
-    │   └── venues_2027.json       # home grounds: Cricsheet scoring + editorial pace/spin/size tags
+    │   ├── venues_2027.json       # home grounds: Cricsheet scoring + editorial pace/spin/size tags
+    │   ├── auction_results_2027.json   # final 68 sold + 62 unsold
+    │   └── model_backtest_2027.json    # backtest summary + per-player deltas
     ├── lib/
     │   ├── engine.js              # scoring, scarcity, fit, bid range, scenarios, cart rules, venue fit, backups, rival bids
+    │   ├── backtest.js            # Spearman, AUC and the model-vs-actual comparison
+    │   ├── __tests__/             # Vitest unit tests
     │   ├── filters.js             # filter helpers shared by the modes
     │   ├── live.js                # live auction sales log -> live purses/slots/rosters
     │   ├── bulkImport.js          # parses pasted results (player, team, price, unsold)
@@ -272,6 +294,8 @@ ipl-2027-auction-strategist/
         ├── TeamBuys.jsx           # selected team's buys today
         ├── RivalTracker.jsx / RivalBids.jsx
         ├── SquadView.jsx
+        ├── AuctionResults.jsx     # final result tab
+        ├── ModelBacktest.jsx      # Model vs. actual card + per-player delta chip
         ├── ComparePanel.jsx
         ├── PlayerSearch.jsx       # header search + full player profile
         └── ExportButtons.jsx
@@ -308,7 +332,7 @@ roster summary that misses a name cannot skew the purse math.
 ### `src/data/auction_pool_2027.json`
 ```jsonc
 {
-  "_meta": { "statsDisclaimer": "...", "auction": { "date": "2026-12-16", "shortlisted": 282, ... } },
+  "_meta": { "statsDisclaimer": "...", "auction": { "date": "2026-12-16", "shortlisted": 301, ... } },
   "players": [{
     "id": "P001",
     "name": "Ben Stokes", "age": 35, "country": "England",
@@ -368,4 +392,4 @@ To update purses or rosters after a BCCI ruling, edit `src/data/teams_2027.json`
 * This is a decision-support tool, not a prediction of real auction prices. Accelerated rounds and bidding-war
   dynamics are not modelled.
 * Prices are rounded to ₹5 L steps below ₹1 Cr and ₹25 L steps above it.
-* Data is as of 14 Dec 2026. Check the official BCCI/IPLT20 release before the auction.
+* Data is final as of 17 Dec 2026: pre-auction squads, purses and stats from 14-16 Dec 2026, and the completed auction result from ESPNcricinfo (finalised 17 Dec 2026).

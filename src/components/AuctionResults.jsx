@@ -3,6 +3,7 @@ import { Trophy, ChevronDown, Ban, Users } from 'lucide-react';
 import { fmtL, teamState } from '../lib/engine';
 import { salesDoc, toCsv } from '../lib/reports';
 import ExportButtons from './ExportButtons';
+import ModelBacktest, { ModelDelta } from './ModelBacktest';
 
 /** Final auction result: headline numbers, the top buys, every team's haul and purse, and the unsold list. */
 export default function AuctionResults({ teams, sales, poolById, meta, onOpen, onTeam, onToast }) {
@@ -57,6 +58,7 @@ export default function AuctionResults({ teams, sales, poolById, meta, onOpen, o
                     <span className="stat mr-1.5 text-slate-500">{i + 1}</span>
                     <span className="font-semibold text-slate-100">{p?.name}</span>
                     <span className="text-slate-500"> · {p?.primaryRole}</span>
+                    <span className="block"><ModelDelta playerId={s.playerId} /></span>
                   </span>
                   <span className="stat flex shrink-0 items-center gap-1.5 font-bold text-white"><span className="h-2.5 w-2.5 rounded-full" style={{ background: t?.color }} />{s.teamId} {fmtL(s.priceL)}</span>
                 </button>
@@ -65,6 +67,8 @@ export default function AuctionResults({ teams, sales, poolById, meta, onOpen, o
           })}
         </ol>
       </section>
+
+      <ModelBacktest onOpen={onOpen} />
 
       <section className="panel p-4">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white">

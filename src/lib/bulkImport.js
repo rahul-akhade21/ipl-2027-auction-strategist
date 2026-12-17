@@ -60,7 +60,11 @@ export function findPricesL(line) {
 }
 
 function buildIndex(pool) {
-  const full = pool.map((p) => ({ p, key: normName(p.name) })).filter((x) => x.key.length >= 5).sort((a, b) => b.key.length - a.key.length);
+  // Full names plus any alternative spelling in `aka` (string or list), longest first so "Abhishek Sharma" beats "Sharma".
+  const full = pool
+    .flatMap((p) => [p.name, ...[].concat(p.aka || [])].map((n) => ({ p, key: normName(n) })))
+    .filter((x) => x.key.length >= 5)
+    .sort((a, b) => b.key.length - a.key.length);
   // Surname index for "V Iyer" / "Iyer, Venkatesh" style lines
   const bySurname = {};
   for (const p of pool) {
